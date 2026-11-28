@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wydrukowo.pl</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 21l7 4 7-4V11l-7-4-7 4z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --r:14px; --font:"Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --accent:#7c5cff; --accent2:#22d3ee; --grad:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+[data-theme=dark]{
+  --bg:#0a0c11; --bg2:#0f121a; --card:#141822; --card2:#1a1f2b; --ink:#eaedf3; --muted:#8a93a7; --line:#232938;
+  --good:#34d399; --bad:#f87171; --warn:#fbbf24; --shadow:0 12px 40px rgba(0,0,0,.45); color-scheme:dark;
+}
+[data-theme=light]{
+  --bg:#f3f4f8; --bg2:#eceef4; --card:#ffffff; --card2:#f6f7fb; --ink:#151821; --muted:#69728a; --line:#e2e5ee;
+  --good:#0f9b62; --bad:#dc3d3d; --warn:#c27c00; --shadow:0 12px 34px rgba(30,40,80,.10); color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 var(--font);background:var(--bg);color:var(--ink);display:grid;grid-template-columns:236px 1fr;min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-30% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(124,92,255,.13),transparent);pointer-events:none;z-index:-1}
+body::after{content:"";position:fixed;inset:auto auto -30% -10%;width:50vw;height:50vw;background:radial-gradient(closest-side,rgba(34,211,238,.09),transparent);pointer-events:none;z-index:-1}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- sidebar ---------- */
+aside{position:sticky;top:0;height:100vh;padding:20px 14px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 80%,transparent);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:6px;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 20px rgba(124,92,255,.4)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;align-items:center;gap:11px;border:0;background:none;padding:9px 12px;border-radius:10px;color:var(--muted);cursor:pointer;text-align:left;position:relative;transition:.15s}
+nav button:hover{background:var(--card);color:var(--ink)}
+nav button.active{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+nav button.active::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--grad)}
+nav .badge{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:rgba(251,191,36,.16);color:var(--warn)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.cloud-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.cloud-chip:hover{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.cdot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.cloud-chip.ok .cdot{background:var(--good);box-shadow:0 0 10px var(--good)}
+.cloud-chip.sync .cdot{background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation:blink 1s infinite}
+.cloud-chip.err .cdot{background:#f87171;box-shadow:0 0 10px #f87171}
+.cl-members{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.cl-members span{padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px}
+.cl-code{font:600 18px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;padding:8px 12px;border:1px dashed var(--accent);border-radius:10px}
+.cl-sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.kbd{font-size:11px;color:var(--muted);padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
+kbd{font:600 11px var(--font);padding:1px 6px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+
+/* ---------- main ---------- */
+main{padding:22px 34px 60px;min-width:0;max-width:1480px;width:100%}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.topbar h1{font-size:24px;letter-spacing:-.02em;margin:0;margin-right:auto}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 10px;min-width:260px;cursor:text;color:var(--muted)}
+.search span{padding:9px 0;flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));transform:translateY(-1px)}
+.btn.primary{background:var(--grad);border:0;color:#fff;font-weight:600;box-shadow:0 6px 18px rgba(124,92,255,.35)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:5px 9px;font-size:12px;border-radius:9px}
+.btn.icon{padding:8px}
+.btn.sm.icon{padding:5px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.pos{color:var(--good)} .neg{color:var(--bad)} .warn{color:var(--warn)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.card h3{margin:0 0 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card h3 .spacer+*{font-weight:400}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--card2);color:var(--ink);box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line)}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
+.kpi .lbl{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.kpi .val{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .delta{font-size:12px;margin-top:2px}
+.kpi.hero{background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(34,211,238,.10)),var(--card);border-color:rgba(124,92,255,.35)}
+.kpi .ico{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--card2);color:var(--muted)}
+
+/* alerts */
+.alerts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.alert{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.alert .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.alert.warn .dot{background:var(--warn);box-shadow:0 0 12px var(--warn)}
+.alert.bad .dot{background:var(--bad);box-shadow:0 0 12px var(--bad)}
+.alert.info .dot{background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+.alert span{flex:1}
+
+/* forms */
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);min-width:0}
+input,select,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0;transition:.15s}
+input[type=color]{padding:3px;height:40px;cursor:pointer}
+input[type=checkbox]{width:auto;accent-color:var(--accent)}
+textarea{resize:vertical;min-height:42px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.2)}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.fsec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 10px;display:flex;align-items:center;gap:10px}
+.fsec::after{content:"";flex:1;height:1px;background:var(--line)}
+.fsec:first-child{margin-top:0}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);cursor:pointer;padding-top:18px}
+.input-suffix{position:relative}
+.input-suffix input{padding-right:42px}
+.input-suffix b{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:500;color:var(--muted);pointer-events:none}
+
+/* tables */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;user-select:none}
+th[data-sort]{cursor:pointer}
+th[data-sort]:hover{color:var(--ink)}
+.num{text-align:right}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:var(--card2)}
+tfoot th{color:var(--ink);font-size:13px;text-transform:none;letter-spacing:0;border-bottom:0}
+td .t-name{font-weight:600}
+td .t-sub{font-size:12px;color:var(--muted)}
+.cell{display:flex;align-items:center;gap:10px}
+.thumb{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:none;background:var(--card2);display:grid;place-items:center;border:1px solid var(--line)}
+.thumb .sw{width:14px;height:14px;border-radius:50%}
+.acts{display:flex;gap:4px;justify-content:flex-end;opacity:.55;transition:.15s}
+tr:hover .acts,.pcard:hover .acts{opacity:1}
+
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-paid{background:rgba(52,211,153,.13);color:var(--good)}
+.c-unpaid{background:rgba(251,191,36,.15);color:var(--warn)}
+.c-gift{background:rgba(138,147,167,.16);color:var(--muted)}
+.c-failed{background:rgba(248,113,113,.14);color:var(--bad)}
+.c-queue{background:rgba(138,147,167,.16);color:var(--muted)}
+.c-printing{background:rgba(124,92,255,.16);color:#a48bff}
+.c-done{background:rgba(34,211,238,.14);color:var(--accent2)}
+.c-delivered{background:rgba(52,211,153,.13);color:var(--good)}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters input,.filters select{width:auto}
+.filters input{min-width:220px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.pcard .img{aspect-ratio:4/3;background:var(--card2);display:grid;place-items:center;overflow:hidden}
+.pcard .img img{width:100%;height:100%;object-fit:cover}
+.pcard .img .big{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 10px color-mix(in srgb,currentColor 12%,transparent)}
+.pcard .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard .meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.pcard .money{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto}
+.pcard .money b{font-size:17px}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-height:300px;display:flex;flex-direction:column;gap:10px;transition:.15s}
+.col.over{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 0 30px rgba(124,92,255,.15)}
+.col h4{margin:2px 4px 4px;font-size:13px;display:flex;align-items:center;gap:8px}
+.col h4 .n{margin-left:auto;font-size:11px;color:var(--muted);background:var(--card);padding:1px 8px;border-radius:99px}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:grab;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.kcard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.kcard.dragging{opacity:.4}
+.kcard .top{display:flex;gap:10px;align-items:center}
+.kcard .thumb{width:34px;height:34px}
+.kcard .foot{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.empty-col{font-size:12px;color:var(--muted);text-align:center;padding:20px 6px;border:1px dashed var(--line);border-radius:10px}
+
+/* clients */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;transition:.18s}
+.ccard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.avatar{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.ccard .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ccard .stats div{background:var(--bg2);border-radius:10px;padding:8px}
+.ccard .stats span{display:block;font-size:11px;color:var(--muted)}
+.ccard .stats b{font-size:13px}
+
+/* filaments */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.spool{--p:50;--c:#888;width:74px;height:74px;border-radius:50%;flex:none;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;position:relative}
+.spool::after{content:"";width:46px;height:46px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 7px var(--card2)}
+.spool i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;z-index:1}
+.fcard .kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12px}
+.fcard .kv span{color:var(--muted)}
+.fcard .kv b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* charts */
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font:11px var(--font)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:400}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.list{display:flex;flex-direction:column;gap:4px}
+.li{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:10px;cursor:pointer}
+.li:hover{background:var(--card2)}
+.li .grow{flex:1;min-width:0}
+.li .grow b,.li .grow span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .grow span{font-size:12px;color:var(--muted)}
+.mini-bar{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.mini-bar i{display:block;height:100%;background:var(--grad);border-radius:5px}
+
+/* calc view */
+.calc-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.breakdown{display:flex;height:12px;border-radius:8px;overflow:hidden;background:var(--line);margin:10px 0 12px}
+.breakdown i{display:block;height:100%}
+.bd-legend{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:13px}
+.bd-legend span{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.bd-legend span i{width:9px;height:9px;border-radius:3px}
+.price-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.popt{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.15s}
+.popt:hover,.popt.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+.popt span{font-size:11px;color:var(--muted);display:block}
+.popt b{font-size:18px;display:block;margin:2px 0}
+.popt small{font-size:11px;color:var(--muted)}
+.big-number{font-size:34px;font-weight:800;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* dialog */
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:0;box-shadow:var(--shadow);width:min(1000px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog::backdrop{background:rgba(5,7,12,.6);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.dlg-head{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+.dlg-head h2{margin:0;font-size:18px;margin-right:auto}
+.dlg-body{padding:20px 22px}
+.dlg-foot{display:flex;gap:10px;padding:14px 22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card);flex-wrap:wrap}
+.pf-layout{display:grid;grid-template-columns:1fr 290px;gap:22px}
+.live{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.live .r{display:flex;justify-content:space-between;font-size:13px}
+.live .r span{color:var(--muted)}
+.live hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
+.photo-drop{border:1.5px dashed var(--line);border-radius:14px;display:grid;place-items:center;aspect-ratio:4/3;cursor:pointer;color:var(--muted);font-size:12px;text-align:center;overflow:hidden;position:relative;transition:.15s}
+.photo-drop:hover{border-color:var(--accent);color:var(--ink)}
+.photo-drop img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-drop .rm{position:absolute;top:8px;right:8px;z-index:2}
+
+/* palette */
+#cmdDlg{width:min(620px,calc(100vw - 24px));margin-top:12vh}
+#cmdInput{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:18px 20px;font-size:16px;box-shadow:none}
+#cmdList{max-height:50vh;overflow:auto;padding:8px}
+.cmd{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.cmd.sel{background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
+.cmd small{margin-left:auto;color:var(--muted);font-size:11px}
+.cmd-group{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 12px 4px}
+
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;display:flex;align-items:center;gap:14px;z-index:100;box-shadow:var(--shadow);font-weight:500}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{border:0;background:rgba(124,92,255,.25);color:inherit;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+#toast:not(:has(button)){padding-right:18px}
+
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty .em{font-size:40px;margin-bottom:6px}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+section > .card + .card{margin-top:16px}
+
+/* paragon termiczny */
+.rc-layout{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.paper{background:#fff;padding:14px 10px 18px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.35);position:relative;width:308px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
+.paper canvas{width:288px;display:block;image-rendering:pixelated}
+.rc-side{display:flex;flex-direction:column;gap:12px}
+.bt-status{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:13px}
+.bt-status .dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.bt-status.on .dot{background:var(--good);box-shadow:0 0 12px var(--good)}
+.bt-status.busy .dot{background:var(--accent2);box-shadow:0 0 12px var(--accent2);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.upd-hero{display:flex;gap:14px;align-items:center}
+.upd-ic{width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:22px;font-weight:700;flex:none;box-shadow:0 8px 24px rgba(124,92,255,.35)}
+.upd-notes{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;white-space:pre-wrap;max-height:220px;overflow:auto;line-height:1.5}
+.progress{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--grad);transition:width .15s}
+@media (max-width:760px){.rc-layout{grid-template-columns:1fr}.paper{margin:0 auto}}
+
+/* program wydrukowo.pl (.exe): własny pasek tytułu */
+.native aside .brand{-webkit-app-region:drag}
+.native .topbar{position:sticky;top:0;z-index:15;margin:-22px -34px 22px;padding:12px 150px 12px 34px;min-height:56px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);-webkit-app-region:drag}
+.native .topbar .search,.native .topbar .btn{-webkit-app-region:no-drag}
+.native .topbar h1{font-size:20px}
+
+#printArea{display:none}
+@media print{
+  body{display:block;background:#fff;color:#000}
+  body>*:not(#printArea){display:none!important}
+  body::before,body::after{display:none}
+  #printArea{display:block;font:13px/1.5 system-ui,sans-serif;color:#000;padding:10mm}
+  #printArea table{border-collapse:collapse;width:100%;margin:18px 0}
+  #printArea th,#printArea td{border-bottom:1px solid #ccc;padding:8px;text-align:left;color:#000;text-transform:none;font-size:13px;letter-spacing:0}
+  #printArea .num{text-align:right}
+}
+@media (max-width:1100px){.g2,.g3,.calc-layout{grid-template-columns:1fr}.pf-layout{grid-template-columns:1fr}.live{position:static}}
+@media (max-width:820px){
+  body{grid-template-columns:1fr}
+  aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--line)}
+  .brand,.side-foot{display:none}
+  nav{flex-direction:row;justify-content:space-around;width:100%}
+  nav button{flex-direction:column;gap:2px;font-size:10px;padding:6px}
+  nav button.active::before{display:none}
+  nav .badge{position:absolute;top:0;right:0}
+  main{padding:16px 14px 90px}
+  .search{min-width:0;flex:1}
+  .board{grid-template-columns:repeat(4,80vw)}
+}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="brand">
+    <div class="logo"><svg class="i" style="color:#fff" viewBox="0 0 24 24"><path d="M5 16.5l7 4 7-4v-9l-7-4-7 4z"/><path d="M5 7.5l7 4 7-4M12 11.5v9"/></svg></div>
+    <div>wydrukowo.pl<small>spis wydruków</small></div>
+  </div>
+  <nav id="nav">
+    <button data-view="dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Pulpit</button>
+    <button data-view="prints"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Wydruki</button>
+    <button data-view="board"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1.5"/><rect x="10" y="3" width="5" height="12" rx="1.5"/><rect x="17" y="3" width="4" height="8" rx="1.5"/></svg>Zlecenia<span class="badge hidden" id="bdgBoard"></span></button>
+    <button data-view="clients"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/></svg>Klienci<span class="badge hidden" id="bdgClients"></span></button>
+    <button data-view="filaments"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></svg>Filamenty<span class="badge hidden" id="bdgFil"></span></button>
+    <button data-view="calc"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>Kalkulator</button>
+    <button data-view="settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ustawienia</button>
+  </nav>
+  <div class="side-foot">
+    <button class="cloud-chip hidden" id="cloudChip" type="button"><span class="cdot"></span><span id="cloudChipTxt">Chmura</span></button>
+    <div class="kbd"><kbd>Ctrl</kbd>+<kbd>K</kbd> szukaj i akcje<br><kbd>N</kbd> nowy wydruk</div>
+    <button class="btn ghost sm" id="themeBtn"></button>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <h1 id="pageTitle">Pulpit</h1>
+    <div class="search" id="openCmd"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Szukaj wydruków, klientów, akcji…</span><kbd>Ctrl K</kbd></div>
+    <button class="btn primary" data-act="new"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nowy wydruk</button>
+  </div>
+
+  <!-- ============ PULPIT ============ -->
+  <section id="view-dashboard">
+    <div class="row" style="margin-bottom:16px">
+      <div><div style="font-size:15px;font-weight:600" id="greet"></div><div class="muted" style="font-size:13px" id="todayStr"></div></div>
+      <div class="spacer"></div>
+      <div class="seg" id="dashPeriod">
+        <button data-p="month">Ten miesiąc</button><button data-p="30d">30 dni</button><button data-p="year">Ten rok</button><button data-p="all">Wszystko</button>
+      </div>
+    </div>
+    <div class="alerts" id="alerts"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="g2">
+      <div class="card chart"><h3>Ostatnie 12 miesięcy <span class="spacer"></span><span class="legend"><span><i style="background:color-mix(in srgb,var(--accent2) 45%,transparent)"></i>Przychód</span><span><i style="background:var(--accent)"></i>Zysk</span></span></h3><div id="chartMonths"></div></div>
+      <div class="card"><h3>Cel miesięczny <span class="spacer"></span><button class="btn sm ghost" data-goto="settings">zmień</button></h3><div id="goal" class="ring-wrap"></div></div>
+    </div>
+    <div class="g3">
+      <div class="card chart"><h3>Filament wg typu</h3><div id="donut"></div></div>
+      <div class="card"><h3>Najlepsi klienci <span class="spacer"></span><button class="btn sm ghost" data-goto="clients">wszyscy</button></h3><div class="list" id="topClients"></div></div>
+      <div class="card"><h3>Ostatnie wydruki <span class="spacer"></span><button class="btn sm ghost" data-goto="prints">wszystkie</button></h3><div class="list" id="recent"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ WYDRUKI ============ -->
+  <section id="view-prints" class="hidden">
+    <div class="filters">
+      <input id="pSearch" placeholder="Szukaj: klient, model, notatki…">
+      <select id="pMonth"></select>
+      <select id="pStatus"><option value="">Każda płatność</option><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option><option value="gift">Gratis</option><option value="failed">Nieudane</option></select>
+      <select id="pStage"><option value="">Każdy etap</option></select>
+      <div class="spacer"></div>
+      <div class="seg" id="pViewSeg"><button data-v="table" title="Tabela">☰ Tabela</button><button data-v="grid" title="Galeria">▦ Galeria</button></div>
+    </div>
+    <div class="card" id="pTableWrap" style="padding:6px 8px">
+      <div class="tw"><table>
+        <thead><tr>
+          <th data-sort="date">Data</th><th data-sort="name">Wydruk</th><th data-sort="client">Klient</th><th>Etap</th>
+          <th data-sort="weight" class="num">Waga</th><th data-sort="minutesTotal" class="num">Czas</th>
+          <th data-sort="cost" class="num">Koszt</th><th data-sort="price" class="num">Cena</th><th data-sort="profit" class="num">Zysk</th>
+          <th>Płatność</th><th></th>
+        </tr></thead>
+        <tbody id="pRows"></tbody><tfoot id="pFoot"></tfoot>
+      </table></div>
+    </div>
+    <div class="gallery hidden" id="pGallery"></div>
+    <div class="empty hidden" id="pEmpty"><div class="em">🧊</div>Brak wydruków dla tych filtrów.<br><br><button class="btn primary" data-act="new">Dodaj wydruk</button></div>
+  </section>
+
+  <!-- ============ ZLECENIA ============ -->
+  <section id="view-board" class="hidden">
+    <p class="muted" style="margin-top:-8px">Przeciągaj karty między kolumnami albo używaj strzałki →. W kolumnie „Wydane” widać 15 ostatnich.</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- ============ KLIENCI ============ -->
+  <section id="view-clients" class="hidden">
+    <div class="filters"><input id="cSearch" placeholder="Szukaj klienta…"><select id="cSort"><option value="rev">Wg przychodu</option><option value="last">Wg ostatniego zamówienia</option><option value="name">Alfabetycznie</option><option value="unpaid">Wg zaległości</option></select><div class="spacer"></div><button class="btn" data-act="newClient">+ Klient</button></div>
+    <div class="cgrid" id="cGrid"></div>
+  </section>
+
+  <!-- ============ FILAMENTY ============ -->
+  <section id="view-filaments" class="hidden">
+    <div class="filters"><span class="muted">Stan magazynu liczy się sam: każdy zapisany wydruk zdejmuje gramy z wybranej szpuli.</span><div class="spacer"></div><button class="btn primary" data-act="newFil">+ Filament</button></div>
+    <div class="fgrid" id="fGrid"></div>
+  </section>
+
+  <!-- ============ KALKULATOR ============ -->
+  <section id="view-calc" class="hidden">
+    <div class="calc-layout">
+      <div class="card">
+        <h3>Szybka wycena <span class="spacer"></span><span class="muted" style="font-size:12px">nic się nie zapisuje, dopóki nie klikniesz „Zapisz jako wydruk”</span></h3>
+        <form id="qForm" class="fg" autocomplete="off" onsubmit="return false">
+          <label class="f" style="grid-column:1/-1">Nazwa (opcjonalnie)<input name="name" placeholder="np. Figurka smoka"></label>
+          <label class="f">Filament<select name="filamentId" class="filSelect"></select></label>
+          <label class="f">Cena filamentu<div class="input-suffix"><input type="number" name="pricePerKg" step="0.01" min="0"><b>zł/kg</b></div></label>
+          <label class="f">Waga (łącznie)<div class="input-suffix"><input type="number" name="weight" step="0.1" min="0" value="100"><b>g</b></div></label>
+          <label class="f">Odpad / podpory<div class="input-suffix"><input type="number" name="wastePct" step="1" min="0"><b>%</b></div></label>
+          <label class="f">Czas – godziny<input type="number" name="hours" min="0" value="4"></label>
+          <label class="f">Czas – minuty<input type="number" name="minutes" min="0" max="59" value="0"></label>
+          <label class="f">Ilość sztuk<input type="number" name="qty" min="1" value="1"></label>
+          <label class="f">Inne koszty<div class="input-suffix"><input type="number" name="extra" min="0" step="0.01" value="0"><b>zł</b></div></label>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Koszt i propozycje ceny</h3>
+        <div class="muted" style="font-size:12px">Koszt całkowity</div>
+        <div class="big-number" id="qCost">0 zł</div>
+        <div class="breakdown" id="qBar"></div>
+        <div class="bd-legend" id="qLegend"></div>
+        <div class="price-opts" id="qOpts"></div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn primary" id="qSave">Zapisz jako wydruk</button>
+          <button class="btn" id="qCopy">Kopiuj wycenę dla klienta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ USTAWIENIA ============ -->
+  <section id="view-settings" class="hidden">
+    <form id="setForm" autocomplete="off" onsubmit="return false">
+      <div class="card">
+        <h3>💰 Koszty druku</h3>
+        <div class="fg">
+          <label class="f">Domyślna cena filamentu<div class="input-suffix"><input type="number" name="defaultPricePerKg" min="0" step="0.01"><b>zł/kg</b></div></label>
+          <label class="f">Cena prądu<div class="input-suffix"><input type="number" name="kwhPrice" min="0" step="0.01"><b>zł/kWh</b></div></label>
+          <label class="f">Pobór mocy drukarki<div class="input-suffix"><input type="number" name="printerWatts" min="0" step="1"><b>W</b></div></label>
+          <label class="f">Zużycie drukarki<div class="input-suffix"><input type="number" name="wearPerHour" min="0" step="0.01"><b>zł/h</b></div></label>
+          <label class="f">Domyślny odpad / podpory<div class="input-suffix"><input type="number" name="wastePct" min="0" step="1"><b>%</b></div></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🎯 Wycena i cele</h3>
+        <div class="fg">
+          <label class="f">Docelowa marża<div class="input-suffix"><input type="number" name="targetMargin" min="0" step="1"><b>%</b></div></label>
+          <label class="f">Twoja stawka za godzinę druku<div class="input-suffix"><input type="number" name="laborPerHour" min="0" step="0.01"><b>zł/h</b></div></label>
+          <label class="f">Miesięczny cel zysku<div class="input-suffix"><input type="number" name="monthlyGoal" min="0" step="10"><b>zł</b></div></label>
+          <label class="f">Ostrzegaj, gdy na szpuli zostaje mniej niż<div class="input-suffix"><input type="number" name="lowStockG" min="0" step="10"><b>g</b></div></label>
+        </div>
+        <p class="hint">Sugerowana cena = (koszt całkowity + stawka × czas druku) × (1 + marża). Zmiany zapisują się od razu.</p>
+      </div>
+      <div class="card">
+        <h3>🧾 Dane na potwierdzeniu dla klienta</h3>
+        <div class="fg">
+          <label class="f">Nazwa (Twoja / firmy)<input name="shopName" placeholder="np. wydrukowo.pl"></label>
+          <label class="f" style="grid-column:span 2">Kontakt<input name="shopContact" placeholder="telefon, e-mail, Instagram…"></label>
+        </div>
+      </div>
+    </form>
+    <div class="card" id="cloudCard">
+      <h3>☁️ Chmura i zespół</h3>
+      <div id="cloudBox"></div>
+    </div>
+    <div class="card">
+      <h3>🖨️ Drukarka termiczna (MX06 / „kotek”)</h3>
+      <div class="fg">
+        <label class="f">Intensywność druku<select name="printerEnergy" form="setForm"><option value="light">Jaśniej (oszczędza papier i baterię)</option><option value="normal">Normalnie</option><option value="dark">Ciemniej</option></select></label>
+        <label class="f" style="grid-column:span 2">Tekst na dole paragonu<input name="receiptFooter" form="setForm" placeholder="Dziękuję za zamówienie!"></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="btTest">Wydrukuj test</button><button class="btn ghost" data-act="btForget">Rozłącz drukarkę</button></div>
+      <p class="hint">Działa w Chrome i Edge na komputerze z Bluetooth. Drukarki nie trzeba parować w Windows – przy pierwszym druku wybierz ją z listy (nazwa zaczyna się od „MX06”).</p>
+    </div>
+    <div class="card">
+      <h3>🛟 Kopia zapasowa i dane</h3>
+      <p class="muted" style="margin-top:0">Wszystko jest zapisane w tej przeglądarce na tym komputerze. Rób kopię, żeby nic nie przepadło.</p>
+      <div id="fsBox" class="alert info hidden" style="margin-bottom:12px"></div>
+      <div class="row">
+        <button class="btn primary" id="exportJson">⬇ Pobierz kopię (JSON)</button>
+        <button class="btn" id="importBtn">⬆ Wczytaj kopię</button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+        <button class="btn" id="exportCsv">📊 Eksport do Excela (CSV)</button>
+        <div class="spacer"></div>
+        <button class="btn danger" id="wipe">Usuń wszystkie dane</button>
+      </div>
+      <p class="hint" id="backupInfo"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ DIALOG: WYDRUK ============ -->
+<dialog id="printDlg">
+  <form id="pForm" method="dialog" autocomplete="off">
+    <div class="dlg-head"><h2 id="pfTitle">Nowy wydruk</h2><button class="btn ghost icon" type="button" data-close>✕</button></div>
+    <div class="dlg-body pf-layout">
+      <div>
+        <div class="fsec">Zlecenie</div>
+        <div class="fg">
+          <label class="f" style="grid-column:span 2">Nazwa wydruku / model<input name="name" required placeholder="np. Uchwyt na telefon"></label>
+          <label class="f">Klient<input name="client" list="clientList" placeholder="np. Jan Kowalski"></label>
+          <label class="f">Data<input type="date" name="date" required></label>
+          <label class="f">Ilość sztuk<input type="number" name="qty" min="1" step="1"></label>
+          <label class="f">Termin oddania<input type="date" name="deadline"></label>
+          <label class="f">Etap<select name="stage"></select></label>
+        </div>
+        <div class="fsec">Materiał i czas</div>
+        <div class="fg">
+          <label class="f" style="grid-column:span 2">Filament<select name="filamentId" class="filSelect"></select></label>
+          <label class="f">Cena filamentu<div class="input-suffix"><input type="number" name="pricePerKg" min="0" step="0.01"><b>zł/kg</b></div></label>
+          <label class="f">Waga (łącznie)<div class="input-suffix"><input type="number" name="weight" min="0" step="0.1" required><b>g</b></div></label>
+          <label class="f">Odpad / podpory<div class="input-suffix"><input type="number" name="wastePct" min="0" step="1"><b>%</b></div></label>
+          <label class="f">Czas – godziny<input type="number" name="hours" min="0" step="1"></label>
+          <label class="f">Czas – minuty<input type="number" name="minutes" min="0" max="59" step="1"></label>
+        </div>
+        <div class="fsec">Rozliczenie</div>
+        <div class="fg">
+          <label class="f">Inne koszty<div class="input-suffix"><input type="number" name="extra" min="0" step="0.01" title="farba, magnesy, wysyłka, opakowanie"><b>zł</b></div></label>
+          <label class="f">Cena dla klienta<div class="input-suffix"><input type="number" name="price" min="0" step="0.01"><b>zł</b></div></label>
+          <label class="f">Płatność<select name="status"><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option><option value="gift">Gratis / własny</option></select></label>
+          <label class="check"><input type="checkbox" name="failed"> Nieudany wydruk (strata)</label>
+        </div>
+        <div class="fsec">Zdjęcie i notatki</div>
+        <div class="fg" style="grid-template-columns:200px 1fr">
+          <div class="photo-drop" id="photoDrop"><span>📷 Dodaj zdjęcie<br><small>kliknij lub wklej Ctrl+V</small></span></div>
+          <label class="f">Notatki<textarea name="notes" rows="5" placeholder="kolor, ustawienia slicera, uwagi…"></textarea></label>
+        </div>
+        <input type="file" id="photoFile" accept="image/*" class="hidden">
+      </div>
+      <div class="live" id="pfLive"></div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger hidden" type="button" id="pfDelete">Usuń</button>
+      <button class="btn hidden" type="button" id="pfThermal">🖨️ Paragon</button>
+      <div class="spacer"></div>
+      <button class="btn" type="button" data-close>Anuluj</button>
+      <button class="btn primary" type="submit" id="pfSave">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ DIALOG: FILAMENT ============ -->
+<dialog id="filDlg" style="width:min(620px,calc(100vw - 24px))">
+  <form id="fForm" method="dialog" autocomplete="off">
+    <div class="dlg-head"><h2 id="ffTitle">Nowy filament</h2><button class="btn ghost icon" type="button" data-close>✕</button></div>
+    <div class="dlg-body fg">
+      <label class="f" style="grid-column:span 2">Nazwa / producent<input name="name" required placeholder="np. Devil Design PLA"></label>
+      <label class="f">Typ<input name="type" list="typeList" placeholder="PLA, PETG…"></label>
+      <label class="f">Kolor (nazwa)<input name="color" placeholder="czarny"></label>
+      <label class="f">Kolor (próbka)<input type="color" name="colorHex"></label>
+      <label class="f">Cena szpuli<div class="input-suffix"><input type="number" name="spoolPrice" min="0" step="0.01" required><b>zł</b></div></label>
+      <label class="f">Waga szpuli<div class="input-suffix"><input type="number" name="spoolWeight" min="1" step="1" required><b>g</b></div></label>
+      <label class="f">Zostało na stanie<div class="input-suffix"><input type="number" name="remaining" step="1"><b>g</b></div></label>
+    </div>
+    <div class="dlg-foot"><span class="muted" style="font-size:12px;align-self:center">Cena/kg liczy się sama.</span><div class="spacer"></div><button class="btn" type="button" data-close>Anuluj</button><button class="btn primary" type="submit">Zapisz</button></div>
+  </form>
+</dialog>
+
+<!-- ============ DIALOG: KLIENT ============ -->
+<dialog id="cliDlg" style="width:min(760px,calc(100vw - 24px))">
+  <form id="cForm" method="dialog" autocomplete="off">
+    <div class="dlg-head"><div class="avatar" id="cfAvatar"></div><h2 id="cfTitle">Klient</h2><button class="btn ghost icon" type="button" data-close>✕</button></div>
+    <div class="dlg-body">
+      <div class="fg">
+        <label class="f">Imię i nazwisko / nazwa<input name="name" required></label>
+        <label class="f">Telefon<input name="phone"></label>
+        <label class="f">E-mail<input name="email"></label>
+        <label class="f" style="grid-column:1/-1">Notatka<input name="note" placeholder="np. odbiór osobisty, lubi PETG…"></label>
+      </div>
+      <div class="kpis" id="cfStats" style="margin:16px 0 6px"></div>
+      <div class="fsec">Historia zamówień</div>
+      <div class="tw"><table id="cfHistory"></table></div>
+    </div>
+    <div class="dlg-foot"><button class="btn" type="button" id="cfNewPrint">+ Wydruk dla klienta</button><button class="btn" type="button" id="cfDebt">🖨️ Paragon zaległości</button><div class="spacer"></div><button class="btn" type="button" data-close>Zamknij</button><button class="btn primary" type="submit">Zapisz</button></div>
+  </form>
+</dialog>
+
+<!-- ============ DIALOG: PARAGON TERMICZNY ============ -->
+<dialog id="rcDlg" style="width:min(760px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2 id="rcTitle">Paragon</h2><button class="btn ghost icon" type="button" data-close>✕</button></div>
+  <div class="dlg-body rc-layout">
+    <div class="paper"><canvas id="rcCanvas" width="384" height="400"></canvas></div>
+    <div class="rc-side">
+      <div class="bt-status" id="btStatus"><div class="dot"></div><span>Drukarka niepołączona</span></div>
+      <div class="progress hidden" id="btProgress"><i></i></div>
+      <div id="rcOpts" class="list" style="gap:8px"></div>
+      <label class="f">Intensywność<select id="rcEnergy"><option value="light">Jaśniej</option><option value="normal">Normalnie</option><option value="dark">Ciemniej</option></select></label>
+      <label class="f">Kopie<input type="number" id="rcCopies" min="1" max="5" value="1"></label>
+      <button class="btn primary" id="rcPrint">🖨️ Drukuj na MX06</button>
+      <button class="btn" id="rcPng">⬇ Pobierz jako obrazek (PNG)</button>
+      <p class="hint" style="margin:0">Obrazek możesz też wydrukować z telefonu w aplikacji do drukarki (np. iPrint / Fun Print), gdyby Bluetooth w komputerze nie działał.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ DIALOG: AKTUALIZACJA (tylko program .exe) ============ -->
+<dialog id="updDlg" style="width:min(480px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2 id="updTitle">Dostępna aktualizacja</h2><button class="btn ghost icon" type="button" data-close>✕</button></div>
+  <div class="dlg-body">
+    <div class="upd-hero"><div class="upd-ic">⬆</div><div><b id="updVer"></b><div class="muted" id="updSub" style="font-size:13px"></div></div></div>
+    <div class="upd-notes hidden" id="updNotes"></div>
+    <div class="progress hidden" id="updProg" style="margin-top:14px"><i></i></div>
+    <p class="hint" id="updHint">Twoje dane zostają bez zmian – aktualizacja wymienia tylko sam program.</p>
+  </div>
+  <div class="dlg-foot"><div class="spacer"></div><button class="btn" type="button" id="updLater">Później</button><button class="btn primary" type="button" id="updGo">Pobierz i zainstaluj</button></div>
+</dialog>
+
+<!-- ============ DIALOG: PALETA ============ -->
+<dialog id="cmdDlg"><input id="cmdInput" placeholder="Wpisz, czego szukasz albo co chcesz zrobić…" autocomplete="off"><div id="cmdList"></div></dialog>
+
+<datalist id="clientList"></datalist>
+<datalist id="typeList"><option>PLA</option><option>PLA+</option><option>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option><option>Nylon</option><option>PC</option><option>Żywica</option></datalist>
+<div id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+(() => {
+'use strict';
+/* =========================================================
+   DANE – ten sam klucz co w poprzedniej wersji, więc stare
+   wpisy wczytują się automatycznie i zostają nienaruszone.
+   ========================================================= */
+const KEY = 'druk3d-data-v1';
+// W programie wydrukowo.pl (.exe) dane trafiają do pliku na dysku zamiast do pamięci przeglądarki.
+const NATIVE = window.druk3dNative || null;
+const UPD = NATIVE?.update || null;   // aktualizacje programu (tylko .exe)
+let updManual = false, updLast = { type: 'idle' }, updDismissed = null;
+let cloudKick = () => {};             // chmura: wywoływane po każdym zapisie (ustawiane niżej)
+if (NATIVE) document.documentElement.classList.add('native');
+const DEF = { defaultPricePerKg: 80, kwhPrice: 1.0, printerWatts: 150, wearPerHour: 0.5, targetMargin: 50, laborPerHour: 0,
+  wastePct: 0, monthlyGoal: 1000, lowStockG: 200, shopName: '', shopContact: '', theme: 'dark',
+  printerEnergy: 'normal', receiptFooter: 'Dziękuję za zamówienie!' };
+const STAGES = [['queue','Do zrobienia'],['printing','W druku'],['done','Gotowe'],['delivered','Wydane']];
+const STAGE = Object.fromEntries(STAGES);
+const STATUS = { paid: 'Zapłacone', unpaid: 'Do zapłaty', gift: 'Gratis' };
+const PALETTE = ['#7c5cff','#22d3ee','#34d399','#fbbf24','#f87171','#f472b6','#60a5fa','#a3e635'];
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zl = (n, d = 2) => (n || 0).toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' zł';
+const zl0 = n => zl(n, Math.abs(n) >= 1000 ? 0 : 2);
+const grams = g => Math.abs(g) >= 1000 ? (g/1000).toLocaleString('pl-PL', { maximumFractionDigits: 2 }) + ' kg' : Math.round(g).toLocaleString('pl-PL') + ' g';
+const dur = m => { const h = Math.floor(m/60), mm = Math.round(m%60); return h ? `${h} h${mm ? ' ' + mm + ' min' : ''}` : `${mm} min`; };
+const isoDate = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0,10); };
+const today = () => isoDate(new Date());
+const fmtDate = s => s ? new Date(s + 'T12:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const monthName = ym => { const [y,m] = ym.split('-'); return new Date(+y, +m-1, 1).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' }); };
+const cls = n => n > 0.004 ? 'pos' : n < -0.004 ? 'neg' : '';
+const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const initials = s => String(s).trim().split(/\s+/).slice(0,2).map(w => w[0] || '').join('').toUpperCase() || '?';
+const avatarBg = s => `linear-gradient(135deg,hsl(${hue(s)} 70% 58%),hsl(${(hue(s)+50)%360} 75% 48%))`;
+
+const COLORS = { czarn:'#1b1b1f', biał:'#f2f2f2', bial:'#f2f2f2', czerw:'#e23b3b', niebiesk:'#2f6fed', granat:'#1e3a8a', zielon:'#22a559', żółt:'#f5c518', zolt:'#f5c518',
+  szar:'#8a8f98', pomarańcz:'#f97316', pomarancz:'#f97316', fiolet:'#8b5cf6', róż:'#ec4899', roz:'#ec4899', srebr:'#c0c4cc', złot:'#d4a72c', zlot:'#d4a72c',
+  brąz:'#8b5a2b', braz:'#8b5a2b', przezr:'#cfe8ff', natural:'#e8dcc0', beż:'#d9c6a5', bez:'#d9c6a5', błękit:'#38bdf8', turkus:'#14b8a6', black:'#1b1b1f', white:'#f2f2f2', red:'#e23b3b', blue:'#2f6fed', green:'#22a559' };
+function guessColor(name){ const n = String(name || '').toLowerCase(); for (const k in COLORS) if (n.includes(k)) return COLORS[k]; return '#8a8f98'; }
+
+function migrate(d){
+  d = d && typeof d === 'object' ? d : {};
+  d.settings = { ...DEF, ...(d.settings || {}) };
+  d.filaments = (d.filaments || []).map(f => ({ bought: num(f.spoolWeight) || 1000, colorHex: guessColor(f.color), ...f }));
+  d.prints = (d.prints || []).map(p => ({ stage: 'delivered', failed: false, wastePct: 0, deadline: '', photo: '', qty: 1, ...p }));
+  d.clients = d.clients || {};
+  d.lastBackup = d.lastBackup || null;
+  d.receiptSeq = num(d.receiptSeq);
+  d.version = 2;
+  return d;
+}
+function load(){ try { const raw = NATIVE ? NATIVE.load() : localStorage.getItem(KEY); if (raw) return migrate(JSON.parse(raw)); } catch(e) { console.error(e); } return migrate({}); }
+let db = load();
+function persist(){   // zapis tylko na tym urządzeniu
+  if (NATIVE){ NATIVE.save(JSON.stringify(db, null, 1)); return; }
+  try { localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch(e){ toast('⚠ Brak miejsca w pamięci przeglądarki – usuń część zdjęć albo zrób kopię'); }
+  scheduleFileSave();
+}
+function save(){ persist(); cloudKick(); }
+NATIVE?.onError?.(m => toast('⚠ Nie udało się zapisać danych do pliku: ' + m));
+
+/* ======================= OBLICZENIA ======================= */
+function calc(p){
+  const s = db.settings;
+  const minutesTotal = num(p.hours) * 60 + num(p.minutes);
+  const h = minutesTotal / 60;
+  const usedG = num(p.weight) * (1 + num(p.wastePct) / 100);
+  const filament = usedG / 1000 * num(p.pricePerKg);
+  const electricity = h * num(s.printerWatts) / 1000 * num(s.kwhPrice);
+  const wear = h * num(s.wearPerHour);
+  const extra = num(p.extra);
+  const cost = filament + electricity + wear + extra;
+  const price = (p.status === 'gift' || p.failed) ? 0 : num(p.price);
+  const profit = price - cost;
+  const margin = price > 0 ? profit / price * 100 : null;
+  const base = cost + h * num(s.laborPerHour);
+  const suggest = base * (1 + num(s.targetMargin) / 100);
+  return { minutesTotal, h, usedG, filament, electricity, wear, extra, cost, price, profit, margin, base, suggest };
+}
+const filPPK = f => num(f.spoolWeight) > 0 ? num(f.spoolPrice) / num(f.spoolWeight) * 1000 : 0;
+const filLabel = f => [f.name, f.type, f.color].filter(Boolean).join(' · ');
+const filById = id => db.filaments.find(f => f.id === id);
+const filUsed = id => db.prints.filter(p => p.filamentId === id).reduce((a, p) => a + calc(p).usedG, 0);
+const filRemaining = f => num(f.bought) - filUsed(f.id);
+const printColor = p => { const f = filById(p.filamentId); return f ? f.colorHex : '#8a8f98'; };
+
+function agg(list){
+  const a = { n: 0, rev: 0, cost: 0, profit: 0, g: 0, mins: 0, unpaid: 0, failed: 0 };
+  for (const p of list){ const c = calc(p); a.n++; a.rev += c.price; a.cost += c.cost; a.profit += c.profit; a.g += c.usedG; a.mins += c.minutesTotal;
+    if (p.status === 'unpaid') a.unpaid += c.price; if (p.failed) a.failed++; }
+  return a;
+}
+
+/* ======================= UI WSPÓLNE ======================= */
+function toast(msg, action){
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>` + (action ? `<button>${esc(action.label)}</button>` : '');
+  if (action) t.querySelector('button').onclick = () => { action.fn(); t.classList.remove('show'); };
+  t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), action ? 7000 : 2400);
+}
+const thumbHTML = p => p.photo ? `<img class="thumb" src="${p.photo}" alt="">` : `<div class="thumb"><div class="sw" style="background:${printColor(p)}"></div></div>`;
+const payChip = p => p.failed ? '<span class="chip c-failed">Nieudany</span>' : `<span class="chip c-${p.status}">${STATUS[p.status] || ''}</span>`;
+const stageChip = p => `<span class="chip c-${p.stage}">${STAGE[p.stage] || ''}</span>`;
+
+const VIEWS = { dashboard: 'Pulpit', prints: 'Wydruki', board: 'Zlecenia', clients: 'Klienci', filaments: 'Filamenty', calc: 'Kalkulator', settings: 'Ustawienia' };
+let view = 'dashboard';
+try { view = localStorage.getItem('druk3d-view') || 'dashboard'; } catch {}
+if (!VIEWS[view]) view = 'dashboard';
+function go(v){
+  view = v;
+  try { localStorage.setItem('druk3d-view', v); } catch {}
+  $$('#nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  $$('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'view-' + v));
+  $('#pageTitle').textContent = VIEWS[v];
+  renderView(); window.scrollTo(0, 0);
+}
+$$('#nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) go(g.dataset.goto); });
+
+function applyTheme(){
+  document.documentElement.dataset.theme = db.settings.theme === 'light' ? 'light' : 'dark';
+  $('#themeBtn').textContent = db.settings.theme === 'light' ? '🌙 Tryb ciemny' : '☀️ Tryb jasny';
+  NATIVE?.setTheme(db.settings.theme === 'light' ? 'light' : 'dark');
+}
+function toggleTheme(){ db.settings.theme = db.settings.theme === 'light' ? 'dark' : 'light'; save(); applyTheme(); }
+$('#themeBtn').addEventListener('click', toggleTheme);
+
+function fillFilSelects(){
+  const opts = '<option value="">— własna cena —</option>' + db.filaments.map(f => `<option value="${f.id}">${esc(filLabel(f))} · ${zl(filPPK(f))}/kg</option>`).join('');
+  $$('.filSelect').forEach(s => { const v = s.value; s.innerHTML = opts; s.value = filById(v) ? v : ''; });
+}
+function months(){ return [...new Set(db.prints.map(p => (p.date || '').slice(0,7)).filter(Boolean))].sort().reverse(); }
+function fillMonthSelect(sel, first){
+  const cur = sel.value, ms = months();
+  sel.innerHTML = `<option value="">${first}</option>` + [...new Set(ms.map(m => m.slice(0,4)))].map(y => `<option value="${y}">Rok ${y}</option>`).join('') +
+    ms.map(m => `<option value="${m}">${monthName(m)}</option>`).join('');
+  sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+}
+
+/* ======================= PULPIT ======================= */
+let period = 'month';
+$('#dashPeriod').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ period = b.dataset.p; renderDashboard(); } });
+function ranges(per){
+  const t = new Date();
+  if (per === 'month') return { from: isoDate(new Date(t.getFullYear(), t.getMonth(), 1)), to: '9999', pf: isoDate(new Date(t.getFullYear(), t.getMonth()-1, 1)), pt: isoDate(new Date(t.getFullYear(), t.getMonth(), 0)), lbl: 'vs poprz. miesiąc' };
+  if (per === '30d'){ const a = new Date(t); a.setDate(a.getDate()-29); const pt = new Date(a); pt.setDate(pt.getDate()-1); const pf = new Date(pt); pf.setDate(pf.getDate()-29);
+    return { from: isoDate(a), to: '9999', pf: isoDate(pf), pt: isoDate(pt), lbl: 'vs poprz. 30 dni' }; }
+  if (per === 'year'){ const y = t.getFullYear(); return { from: y + '-01-01', to: '9999', pf: (y-1) + '-01-01', pt: (y-1) + '-12-31', lbl: 'vs poprz. rok' }; }
+  return { from: '0000', to: '9999' };
+}
+const inR = (p, a, b) => (p.date || '') >= a && (p.date || '') <= b;
+
+function delta(cur, prev, lbl, invert){
+  if (prev == null) return '';
+  if (!prev) return cur ? `<div class="delta muted">nowe ${lbl}</div>` : `<div class="delta muted">${lbl}</div>`;
+  const d = (cur - prev) / Math.abs(prev) * 100; const good = invert ? d < 0 : d > 0;
+  return `<div class="delta ${Math.abs(d) < .5 ? 'muted' : good ? 'pos' : 'neg'}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(0)}% <span class="muted">${lbl}</span></div>`;
+}
+
+function renderDashboard(){
+  $$('#dashPeriod button').forEach(b => b.classList.toggle('on', b.dataset.p === period));
+  const h = new Date().getHours();
+  $('#greet').textContent = (h < 5 ? 'Dobranoc' : h < 12 ? 'Dzień dobry' : h < 18 ? 'Cześć' : 'Dobry wieczór') + (db.settings.shopName ? ', ' + db.settings.shopName : '') + ' 👋';
+  $('#todayStr').textContent = new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  const r = ranges(period);
+  const cur = agg(db.prints.filter(p => inR(p, r.from, r.to)));
+  const prev = r.pf ? agg(db.prints.filter(p => inR(p, r.pf, r.pt))) : null;
+  const P = k => prev ? prev[k] : null;
+  const marg = cur.rev > 0 ? cur.profit / cur.rev * 100 : null;
+  const pmarg = prev && prev.rev > 0 ? prev.profit / prev.rev * 100 : null;
+  const ico = d => `<div class="ico"><svg class="i" viewBox="0 0 24 24">${d}</svg></div>`;
+  $('#kpis').innerHTML = [
+    `<div class="kpi hero">${ico('<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>')}<div class="lbl">Zysk</div><div class="val ${cls(cur.profit)}">${zl0(cur.profit)}</div>${delta(cur.profit, P('profit'), r.lbl)}</div>`,
+    `<div class="kpi">${ico('<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>')}<div class="lbl">Przychód</div><div class="val">${zl0(cur.rev)}</div>${delta(cur.rev, P('rev'), r.lbl)}</div>`,
+    `<div class="kpi">${ico('<path d="M3 3v18h18M7 14l3-3 3 3 5-6"/>')}<div class="lbl">Koszty</div><div class="val">${zl0(cur.cost)}</div>${delta(cur.cost, P('cost'), r.lbl, true)}</div>`,
+    `<div class="kpi">${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<div class="lbl">Marża</div><div class="val">${marg == null ? '–' : marg.toFixed(0) + '%'}</div>${pmarg != null && marg != null ? `<div class="delta ${marg >= pmarg ? 'pos' : 'neg'}">${marg >= pmarg ? '▲' : '▼'} ${Math.abs(marg - pmarg).toFixed(0)} pkt <span class="muted">${r.lbl}</span></div>` : ''}</div>`,
+    `<div class="kpi">${ico('<path d="M5 16.5l7 4 7-4v-9l-7-4-7 4z"/>')}<div class="lbl">Wydruki</div><div class="val">${cur.n}</div>${delta(cur.n, P('n'), r.lbl)}</div>`,
+    `<div class="kpi">${ico('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>')}<div class="lbl">Filament · czas</div><div class="val">${grams(cur.g)}</div><div class="delta muted">${dur(cur.mins)} druku${cur.mins ? ' · ' + zl(cur.profit / (cur.mins/60)) + '/h' : ''}</div></div>`,
+  ].join('');
+
+  // alerty
+  const al = [];
+  const unpaid = db.prints.filter(p => p.status === 'unpaid' && !p.failed);
+  if (unpaid.length) al.push(['warn', `<b>${unpaid.length}</b> ${unpaid.length === 1 ? 'zamówienie czeka' : 'zamówień czeka'} na zapłatę – razem <b>${zl(unpaid.reduce((a,p) => a + calc(p).price, 0))}</b>`, `<button class="btn sm" data-act="showUnpaid">Pokaż</button>`]);
+  const t = today(), soon = isoDate(Date.now() + 3 * 864e5);
+  const due = db.prints.filter(p => p.deadline && !['done','delivered'].includes(p.stage) && p.deadline <= soon);
+  for (const p of due.slice(0, 3)) al.push([p.deadline < t ? 'bad' : 'warn', `${p.deadline < t ? 'Po terminie' : 'Termin ' + fmtDate(p.deadline)}: <b>${esc(p.name)}</b>${p.client ? ' dla ' + esc(p.client) : ''}`, `<button class="btn sm" data-act="edit" data-id="${p.id}">Otwórz</button>`]);
+  for (const f of db.filaments){ const rem = filRemaining(f); if (rem < num(db.settings.lowStockG)) al.push([rem <= 0 ? 'bad' : 'warn', `Kończy się filament <b>${esc(filLabel(f))}</b> – zostało ${grams(Math.max(0, rem))}`, `<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button>`]); }
+  if (fsHandle && !fsReady) al.push(['info', 'Autozapis do pliku jest wstrzymany (przeglądarka wymaga potwierdzenia po ponownym otwarciu).', `<button class="btn sm" data-act="resumeFs">Wznów</button>`]);
+  else if (NATIVE && !db.prints.length && !db.filaments.length)
+    al.push(['info', '<b>Witaj w wydrukowo.pl!</b> Masz już wpisy w wersji przeglądarkowej? Tam: Ustawienia → „Pobierz kopię”, a tutaj wczytaj ten plik.', `<button class="btn sm primary" data-act="importNow">Wczytaj kopię</button>`]);
+  else if (!NATIVE && db.prints.length && !fsReady && (!db.lastBackup || Date.now() - new Date(db.lastBackup) > 7 * 864e5))
+    al.push(['info', db.lastBackup ? `Ostatnia kopia zapasowa: ${new Date(db.lastBackup).toLocaleDateString('pl-PL')}. Warto zrobić nową.` : 'Nie masz jeszcze kopii zapasowej danych.', `<button class="btn sm" data-act="backup">Zrób kopię</button>`]);
+  $('#alerts').innerHTML = al.map(([k, m, b]) => `<div class="alert ${k}"><div class="dot"></div><span>${m}</span>${b || ''}</div>`).join('');
+
+  // wykres 12 miesięcy
+  const now = new Date(), data = [];
+  for (let i = 11; i >= 0; i--){
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1), ym = isoDate(d).slice(0,7);
+    const a = agg(db.prints.filter(p => (p.date || '').startsWith(ym)));
+    data.push({ label: d.toLocaleDateString('pl-PL', { month: 'short' }).replace('.', ''), full: monthName(ym), rev: a.rev, profit: a.profit });
+  }
+  $('#chartMonths').innerHTML = barChart(data);
+
+  // cel
+  const m0 = isoDate(new Date(now.getFullYear(), now.getMonth(), 1));
+  const mp = agg(db.prints.filter(p => (p.date || '') >= m0)).profit, goal = num(db.settings.monthlyGoal);
+  const pct = goal > 0 ? Math.max(0, mp / goal) : 0;
+  const daysIn = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), day = now.getDate();
+  const proj = mp / day * daysIn;
+  $('#goal').innerHTML = ring(pct, `${Math.round(pct * 100)}%`, 'celu') +
+    `<div><b style="font-size:18px">${zl0(mp)}</b> <span class="muted">z ${zl0(goal)}</span></div>
+     <div class="muted" style="font-size:12px">Prognoza na koniec miesiąca: <b class="${proj >= goal ? 'pos' : ''}">${zl0(proj)}</b><br>${goal > mp ? `Brakuje ${zl0(goal - mp)} – ok. ${zl0((goal - mp) / Math.max(1, daysIn - day + 1))} dziennie` : '🎉 Cel osiągnięty!'}</div>`;
+
+  // donut
+  const byType = new Map();
+  for (const p of db.prints.filter(p => inR(p, r.from, r.to))){ const f = filById(p.filamentId); const k = f ? (f.type || 'Inny') : 'Bez szpuli'; byType.set(k, (byType.get(k) || 0) + calc(p).usedG); }
+  $('#donut').innerHTML = donut([...byType.entries()].sort((a,b) => b[1] - a[1]));
+
+  // top klienci
+  const cs = clientStats().filter(c => c.n).sort((a,b) => b.rev - a.rev).slice(0, 5); const maxR = Math.max(1, ...cs.map(c => c.rev));
+  $('#topClients').innerHTML = cs.map(c => `<div class="li" data-act="client" data-id="${esc(c.name)}"><div class="avatar" style="width:34px;height:34px;border-radius:10px;font-size:12px;background:${avatarBg(c.name)}">${esc(initials(c.name))}</div>
+    <div class="grow"><b>${esc(c.name)}</b><div class="mini-bar"><i style="width:${c.rev / maxR * 100}%"></i></div></div><b>${zl0(c.rev)}</b></div>`).join('') || '<div class="muted" style="font-size:13px">Jeszcze nikogo tu nie ma.</div>';
+
+  // ostatnie
+  const rec = [...db.prints].sort((a,b) => (b.date + (b.created||'')).localeCompare(a.date + (a.created||''))).slice(0, 6);
+  $('#recent').innerHTML = rec.map(p => { const c = calc(p); return `<div class="li" data-act="edit" data-id="${p.id}">${thumbHTML(p)}<div class="grow"><b>${esc(p.name)}</b><span>${esc(p.client || '—')} · ${fmtDate(p.date)}</span></div><b class="${cls(c.profit)}">${zl(c.profit)}</b></div>`; }).join('') ||
+    '<div class="muted" style="font-size:13px">Dodaj pierwszy wydruk przyciskiem „Nowy wydruk”.</div>';
+}
+
+function nice(v){ if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+function barChart(data){
+  const W = 720, H = 250, L = 52, R = 8, T = 12, B = 28;
+  const max = Math.max(...data.map(d => Math.max(d.rev, d.profit)), 0), min = Math.min(...data.map(d => d.profit), 0);
+  const top = max > 0 ? nice(max) : 100, bot = min < 0 ? -nice(-min) : 0;
+  const y = v => T + (top - v) / (top - bot) * (H - T - B);
+  const bw = (W - L - R) / data.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#5b3fe0"/></linearGradient></defs>`;
+  for (let i = 0; i <= 4; i++){ const v = bot + (top - bot) * i / 4, yy = y(v);
+    s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--line)" ${v === 0 ? '' : 'stroke-dasharray="3 4"'}/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${Math.round(v).toLocaleString('pl-PL')}</text>`; }
+  data.forEach((d, i) => {
+    const x = L + i * bw, w = bw * .32;
+    const rv = Math.max(d.rev, 0), y0 = y(0);
+    s += `<g><title>${d.full}\nPrzychód: ${zl(d.rev)}\nZysk: ${zl(d.profit)}</title>
+      <rect x="${x}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"/>
+      <rect x="${x + bw * .16}" y="${y(rv)}" width="${w}" height="${Math.max(0, y0 - y(rv))}" rx="4" fill="color-mix(in srgb,var(--accent2) 45%,transparent)"/>
+      <rect x="${x + bw * .16 + w + 3}" y="${y(Math.max(d.profit, 0))}" width="${w}" height="${Math.abs(y(d.profit) - y0)}" rx="4" fill="${d.profit < 0 ? 'var(--bad)' : 'url(#gp)'}"/>
+      <text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${d.label}</text></g>`;
+  });
+  return s + '</svg>';
+}
+function ring(pct, big, small){
+  const r = 64, C = 2 * Math.PI * r, p = Math.min(1, pct);
+  return `<svg viewBox="0 0 160 160" width="170" height="170"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+    <circle cx="80" cy="80" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/>
+    <circle cx="80" cy="80" r="${r}" fill="none" stroke="url(#gr)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C * p} ${C}" transform="rotate(-90 80 80)" style="transition:stroke-dasharray .6s"/>
+    <text x="80" y="82" text-anchor="middle" style="fill:var(--ink);font:800 28px var(--font)">${big}</text><text x="80" y="104" text-anchor="middle" style="fill:var(--muted);font:12px var(--font)">${small}</text></svg>`;
+}
+function donut(entries){
+  const total = entries.reduce((a, [,v]) => a + v, 0);
+  if (!total) return '<div class="muted" style="font-size:13px">Brak danych w tym okresie.</div>';
+  const r = 54, C = 2 * Math.PI * r; let off = 0;
+  const arcs = entries.map(([k, v], i) => { const len = v / total * C; const s = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${PALETTE[i % PALETTE.length]}" stroke-width="18" stroke-dasharray="${Math.max(0, len - 2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${esc(k)}: ${grams(v)}</title></circle>`; off += len; return s; }).join('');
+  return `<div class="row" style="gap:18px;flex-wrap:nowrap"><svg viewBox="0 0 140 140" width="140" height="140" style="flex:none">${arcs}<text x="70" y="70" text-anchor="middle" style="fill:var(--ink);font:700 16px var(--font)">${grams(total)}</text><text x="70" y="88" text-anchor="middle">razem</text></svg>
+    <div class="list" style="flex:1;min-width:0">${entries.map(([k, v], i) => `<div class="row" style="justify-content:space-between;font-size:13px;flex-wrap:nowrap"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${PALETTE[i % PALETTE.length]};margin-right:7px"></i>${esc(k)}</span><b>${Math.round(v / total * 100)}%</b></div>`).join('')}</div></div>`;
+}
+
+/* ======================= WYDRUKI ======================= */
+let sortKey = 'date', sortDir = -1, pView = 'table';
+try { pView = localStorage.getItem('druk3d-pview') || 'table'; } catch {}
+$('#pStage').innerHTML += STAGES.map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+['#pSearch', '#pMonth', '#pStatus', '#pStage'].forEach(s => $(s).addEventListener('input', renderPrints));
+$('#pViewSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pView = b.dataset.v; try { localStorage.setItem('druk3d-pview', pView); } catch {} renderPrints(); });
+$$('th[data-sort]').forEach(th => { th.dataset.label = th.textContent; th.addEventListener('click', () => {
+  const k = th.dataset.sort; if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = (k === 'client' || k === 'name') ? 1 : -1; } renderPrints(); }); });
+
+function filteredPrints(){
+  const q = $('#pSearch').value.trim().toLowerCase(), mf = $('#pMonth').value, sf = $('#pStatus').value, gf = $('#pStage').value;
+  return db.prints.filter(p => (!mf || (p.date || '').startsWith(mf)) && (!gf || p.stage === gf) &&
+    (!sf || (sf === 'failed' ? p.failed : (p.status === sf && !p.failed))) &&
+    (!q || [p.client, p.name, p.notes, p.filamentLabel].join(' ').toLowerCase().includes(q)));
+}
+function renderPrints(){
+  fillMonthSelect($('#pMonth'), 'Wszystkie miesiące');
+  $$('#pViewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === pView));
+  const rows = filteredPrints().map(p => ({ p, c: calc(p) }));
+  const val = ({p, c}) => ({ date: (p.date || '') + (p.created || ''), client: (p.client || '').toLowerCase(), name: (p.name || '').toLowerCase(), weight: num(p.weight), minutesTotal: c.minutesTotal, cost: c.cost, price: c.price, profit: c.profit })[sortKey];
+  rows.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+  $$('th[data-sort]').forEach(th => th.textContent = th.dataset.label + (th.dataset.sort === sortKey ? (sortDir > 0 ? ' ↑' : ' ↓') : ''));
+
+  const empty = !rows.length;
+  $('#pEmpty').classList.toggle('hidden', !empty);
+  $('#pTableWrap').classList.toggle('hidden', empty || pView !== 'table');
+  $('#pGallery').classList.toggle('hidden', empty || pView !== 'grid');
+  const acts = p => `<div class="acts">
+      ${p.status === 'unpaid' && !p.failed ? `<button class="btn sm" data-act="pay" data-id="${p.id}" title="Oznacz jako zapłacone">✓ zapłacone</button>` : ''}
+      <button class="btn sm icon" data-act="thermal" data-id="${p.id}" title="Paragon na drukarkę termiczną (MX06)">🖨️</button>
+      <button class="btn sm icon" data-act="receipt" data-id="${p.id}" title="Potwierdzenie dla klienta (drukuj / PDF)">🧾</button>
+      <button class="btn sm icon" data-act="dup" data-id="${p.id}" title="Powiel">⧉</button>
+      <button class="btn sm icon danger" data-act="del" data-id="${p.id}" title="Usuń">✕</button></div>`;
+
+  if (pView === 'table'){
+    $('#pRows').innerHTML = rows.map(({p, c}) => `<tr data-act="edit" data-id="${p.id}" style="cursor:pointer">
+      <td>${fmtDate(p.date)}</td>
+      <td><div class="cell">${thumbHTML(p)}<div><div class="t-name">${esc(p.name)}${p.qty > 1 ? ` <span class="muted">×${p.qty}</span>` : ''}</div><div class="t-sub">${esc(p.filamentLabel || filLabel(filById(p.filamentId) || {}) || num(p.pricePerKg).toFixed(0) + ' zł/kg')}</div></div></div></td>
+      <td>${p.client ? `<span class="cell" style="gap:8px"><span class="avatar" style="width:24px;height:24px;border-radius:7px;font-size:10px;background:${avatarBg(p.client)}">${esc(initials(p.client))}</span>${esc(p.client)}</span>` : '<span class="muted">—</span>'}</td>
+      <td>${stageChip(p)}</td>
+      <td class="num">${grams(num(p.weight))}</td><td class="num">${dur(c.minutesTotal)}</td>
+      <td class="num">${zl(c.cost)}</td><td class="num">${zl(c.price)}</td>
+      <td class="num ${cls(c.profit)}"><b>${zl(c.profit)}</b></td>
+      <td>${payChip(p)}</td><td>${acts(p)}</td></tr>`).join('');
+    const t = agg(rows.map(r => r.p));
+    $('#pFoot').innerHTML = rows.length ? `<tr><th colspan="4">Razem: ${rows.length} ${rows.length === 1 ? 'wydruk' : 'wydruków'}</th><th class="num">${grams(t.g)}</th><th class="num">${dur(t.mins)}</th><th class="num">${zl(t.cost)}</th><th class="num">${zl(t.rev)}</th><th class="num ${cls(t.profit)}">${zl(t.profit)}</th><th colspan="2"></th></tr>` : '';
+  } else {
+    $('#pGallery').innerHTML = rows.map(({p, c}) => `<div class="pcard" data-act="edit" data-id="${p.id}">
+      <div class="img">${p.photo ? `<img src="${p.photo}" alt="">` : `<div class="big" style="background:${printColor(p)};color:${printColor(p)}"></div>`}</div>
+      <div class="body"><div class="meta"><span>${fmtDate(p.date)}</span>${stageChip(p)}</div>
+        <b>${esc(p.name)}${p.qty > 1 ? ` <span class="muted">×${p.qty}</span>` : ''}</b>
+        <div class="muted" style="font-size:12px">${esc(p.client || '—')} · ${grams(num(p.weight))} · ${dur(c.minutesTotal)}</div>
+        <div class="money"><span>${payChip(p)}</span><b class="${cls(c.profit)}">${zl(c.profit)}</b></div>
+        ${acts(p)}</div></div>`).join('');
+  }
+}
+
+/* ======================= ZLECENIA (kanban) ======================= */
+function renderBoard(){
+  const t = today();
+  $('#board').innerHTML = STAGES.map(([k, label], si) => {
+    let list = db.prints.filter(p => p.stage === k);
+    list.sort((a, b) => k === 'delivered' ? (b.date || '').localeCompare(a.date || '') : ((a.deadline || '9999') + a.date).localeCompare((b.deadline || '9999') + b.date));
+    const total = list.length; if (k === 'delivered') list = list.slice(0, 15);
+    return `<div class="col" data-stage="${k}"><h4><span class="chip c-${k}">${label}</span><span class="n">${total}</span></h4>
+      ${list.map(p => { const c = calc(p); const late = p.deadline && p.deadline < t && si < 2;
+        return `<div class="kcard" draggable="true" data-id="${p.id}" data-act="edit">
+          <div class="top">${thumbHTML(p)}<div style="min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}${p.qty > 1 ? ` ×${p.qty}` : ''}</b><span class="muted" style="font-size:12px">${esc(p.client || '—')}</span></div></div>
+          <div class="foot">${p.deadline ? `<span class="${late ? 'neg' : ''}">📅 ${fmtDate(p.deadline)}</span>` : `<span>${dur(c.minutesTotal)}</span>`}<span class="spacer"></span>${payChip(p)}
+          ${si < 3 ? `<button class="btn sm icon" data-act="next" data-id="${p.id}" title="Następny etap: ${STAGES[si+1][1]}">→</button>` : ''}</div></div>`; }).join('') || '<div class="empty-col">Upuść tutaj</div>'}
+    </div>`; }).join('');
+}
+let dragId = null;
+$('#board').addEventListener('dragstart', e => { const c = e.target.closest('.kcard'); if (!c) return; dragId = c.dataset.id; c.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId); });
+$('#board').addEventListener('dragend', e => { e.target.closest?.('.kcard')?.classList.remove('dragging'); $$('.col').forEach(c => c.classList.remove('over')); });
+$('#board').addEventListener('dragover', e => { const col = e.target.closest('.col'); if (!col) return; e.preventDefault(); $$('.col').forEach(c => c.classList.toggle('over', c === col)); });
+$('#board').addEventListener('drop', e => { const col = e.target.closest('.col'); if (!col || !dragId) return; e.preventDefault(); setStage(dragId, col.dataset.stage); dragId = null; });
+function setStage(id, stage){
+  const p = db.prints.find(x => x.id === id); if (!p || p.stage === stage) { renderAll(); return; }
+  p.stage = stage; save(); renderAll();
+  if (stage === 'delivered' && p.status === 'unpaid' && !p.failed) toast(`„${p.name}” wydane, ale nie zapłacone`, { label: 'Oznacz zapłacone', fn: () => { p.status = 'paid'; save(); renderAll(); } });
+  else toast(`${p.name} → ${STAGE[stage]}`);
+}
+
+/* ======================= KLIENCI ======================= */
+function clientStats(){
+  const m = new Map();
+  const get = k => m.get(k) || (m.set(k, { name: k, n: 0, rev: 0, profit: 0, unpaid: 0, last: '' }), m.get(k));
+  for (const p of db.prints){ if (!p.client) continue; const c = calc(p), g = get(p.client);
+    g.n++; g.rev += c.price; g.profit += c.profit; if (p.status === 'unpaid') g.unpaid += c.price; if ((p.date || '') > g.last) g.last = p.date; }
+  for (const k in db.clients) get(k);
+  return [...m.values()];
+}
+['#cSearch', '#cSort'].forEach(s => $(s).addEventListener('input', renderClients));
+function renderClients(){
+  const q = $('#cSearch').value.trim().toLowerCase(), srt = $('#cSort').value;
+  const list = clientStats().filter(c => !q || (c.name + ' ' + JSON.stringify(db.clients[c.name] || {})).toLowerCase().includes(q));
+  list.sort((a, b) => srt === 'name' ? a.name.localeCompare(b.name, 'pl') : srt === 'last' ? b.last.localeCompare(a.last) : srt === 'unpaid' ? b.unpaid - a.unpaid : b.rev - a.rev);
+  $('#cGrid').innerHTML = list.map(c => { const info = db.clients[c.name] || {};
+    return `<div class="ccard" data-act="client" data-id="${esc(c.name)}">
+      <div class="row" style="flex-wrap:nowrap"><div class="avatar" style="background:${avatarBg(c.name)}">${esc(initials(c.name))}</div>
+      <div style="min-width:0;flex:1"><b style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</b><span class="muted" style="font-size:12px">${esc(info.phone || info.email || (c.last ? 'ostatnio ' + fmtDate(c.last) : 'brak zamówień'))}</span></div>
+      ${c.unpaid > 0 ? '<span class="chip c-unpaid">dłużnik</span>' : ''}</div>
+      <div class="stats"><div><span>Zamówienia</span><b>${c.n}</b></div><div><span>Przychód</span><b>${zl0(c.rev)}</b></div><div><span>${c.unpaid > 0 ? 'Do zapłaty' : 'Zysk'}</span><b class="${c.unpaid > 0 ? 'warn' : cls(c.profit)}">${zl0(c.unpaid > 0 ? c.unpaid : c.profit)}</b></div></div></div>`; }).join('') ||
+    '<div class="empty" style="grid-column:1/-1"><div class="em">👥</div>Klienci pojawią się tu automatycznie, gdy wpiszesz ich przy wydruku.</div>';
+}
+let editingClient = null;
+function openClient(name){
+  editingClient = name || null;
+  const f = $('#cForm'), info = (name && db.clients[name]) || {};
+  f.name.value = name || ''; f.phone.value = info.phone || ''; f.email.value = info.email || ''; f.note.value = info.note || '';
+  $('#cfTitle').textContent = name || 'Nowy klient';
+  $('#cfAvatar').textContent = initials(name || '+'); $('#cfAvatar').style.background = avatarBg(name || 'x');
+  const ps = name ? db.prints.filter(p => p.client === name).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
+  const a = agg(ps);
+  $('#cfStats').innerHTML = name ? `<div class="kpi"><div class="lbl">Zamówienia</div><div class="val">${a.n}</div></div><div class="kpi"><div class="lbl">Przychód</div><div class="val">${zl0(a.rev)}</div></div><div class="kpi"><div class="lbl">Zysk</div><div class="val ${cls(a.profit)}">${zl0(a.profit)}</div></div><div class="kpi"><div class="lbl">Do zapłaty</div><div class="val ${a.unpaid ? 'warn' : ''}">${zl0(a.unpaid)}</div></div>` : '';
+  $('#cfHistory').innerHTML = ps.length ? ps.map(p => { const c = calc(p); return `<tr data-act="edit" data-id="${p.id}" style="cursor:pointer"><td>${fmtDate(p.date)}</td><td><b>${esc(p.name)}</b>${p.qty > 1 ? ' ×' + p.qty : ''}</td><td>${stageChip(p)}</td><td class="num">${zl(c.price)}</td><td>${payChip(p)}</td></tr>`; }).join('') : '<tr><td class="muted">Brak zamówień.</td></tr>';
+  $('#cfNewPrint').classList.toggle('hidden', !name);
+  $('#cfDebt').classList.toggle('hidden', !name || !db.prints.some(p => p.client === name && p.status === 'unpaid' && !p.failed));
+  $('#cliDlg').showModal();
+}
+$('#cForm').addEventListener('submit', e => {
+  const f = e.target, nn = f.name.value.trim(); if (!nn) { e.preventDefault(); return; }
+  const info = { phone: f.phone.value.trim(), email: f.email.value.trim(), note: f.note.value.trim() };
+  if (editingClient && editingClient !== nn){
+    db.prints.forEach(p => { if (p.client === editingClient) p.client = nn; });
+    delete db.clients[editingClient];
+  }
+  db.clients[nn] = { ...(db.clients[nn] || {}), ...info };
+  save(); renderAll(); toast('Zapisano klienta');
+});
+$('#cfNewPrint').addEventListener('click', () => { const n = editingClient; $('#cliDlg').close(); openPrint(null, { client: n }); });
+
+/* ======================= FILAMENTY ======================= */
+function renderFilaments(){
+  const low = num(db.settings.lowStockG);
+  $('#fGrid').innerHTML = db.filaments.map(f => { const used = filUsed(f.id), rem = filRemaining(f), sw = num(f.spoolWeight) || 1000;
+    const pct = Math.max(0, Math.min(100, rem / sw * 100)), spools = rem / sw;
+    return `<div class="fcard">
+      <div class="row" style="flex-wrap:nowrap;gap:14px"><div class="spool" style="--c:${esc(f.colorHex)};--p:${pct}"><i>${Math.round(pct)}%</i></div>
+      <div style="min-width:0;flex:1"><b style="display:block">${esc(f.name)}</b><span class="muted" style="font-size:12px">${esc([f.type, f.color].filter(Boolean).join(' · '))}</span>
+      <div style="margin-top:6px;font-size:13px" class="${rem < low ? (rem <= 0 ? 'neg' : 'warn') : ''}"><b>${grams(Math.max(0, rem))}</b> na stanie${spools > 1.05 ? ` <span class="muted">(${spools.toLocaleString('pl-PL', { maximumFractionDigits: 1 })} szpuli)</span>` : ''}</div></div></div>
+      <div class="kv"><span>Cena / kg</span><b>${zl(filPPK(f))}</b><span>Szpula</span><b>${zl(num(f.spoolPrice))} / ${grams(sw)}</b><span>Zużyto łącznie</span><b>${grams(used)}</b><span>Wydruki</span><b>${db.prints.filter(p => p.filamentId === f.id).length}</b></div>
+      <div class="row"><button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button><button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button><button class="btn sm icon" data-act="thermalFil" data-id="${f.id}" title="Etykieta na szpulę (MX06)">🏷️</button><span class="spacer"></span><button class="btn sm icon danger" data-act="delFil" data-id="${f.id}" title="Usuń">✕</button></div>
+    </div>`; }).join('') || '<div class="empty" style="grid-column:1/-1"><div class="em">🧵</div>Dodaj swoje szpule – aplikacja sama policzy cenę za kg i będzie pilnować, ile zostało.</div>';
+}
+let editingFil = null;
+function openFil(id){
+  const f = id ? filById(id) : null; editingFil = id || null;
+  const F = $('#fForm');
+  F.name.value = f?.name || ''; F.type.value = f?.type || ''; F.color.value = f?.color || ''; F.colorHex.value = f?.colorHex || '#7c5cff';
+  F.spoolPrice.value = f ? f.spoolPrice : ''; F.spoolWeight.value = f ? f.spoolWeight : 1000;
+  F.remaining.value = f ? Math.round(filRemaining(f)) : 1000;
+  $('#ffTitle').textContent = f ? 'Edycja filamentu' : 'Nowy filament';
+  $('#filDlg').showModal();
+}
+$('#fForm').color.addEventListener('input', e => { const g = guessColor(e.target.value); if (g !== '#8a8f98') $('#fForm').colorHex.value = g; });
+$('#fForm').spoolWeight.addEventListener('input', e => { if (!editingFil) $('#fForm').remaining.value = e.target.value; });
+$('#fForm').addEventListener('submit', () => {
+  const F = $('#fForm');
+  const data = { name: F.name.value.trim(), type: F.type.value.trim(), color: F.color.value.trim(), colorHex: F.colorHex.value, spoolPrice: num(F.spoolPrice.value), spoolWeight: num(F.spoolWeight.value) || 1000 };
+  if (editingFil){ const f = filById(editingFil); Object.assign(f, data); f.bought = filUsed(f.id) + num(F.remaining.value);
+    db.prints.forEach(p => { if (p.filamentId === f.id) p.filamentLabel = filLabel(f); }); }
+  else { const id = uid(); db.filaments.push({ id, ...data, bought: num(F.remaining.value) }); }
+  save(); renderAll(); toast(editingFil ? 'Zapisano filament' : 'Dodano filament');
+});
+function addSpool(id){ const f = filById(id); if (!f) return; f.bought = num(f.bought) + num(f.spoolWeight); save(); renderAll();
+  toast(`+1 szpula: ${filLabel(f)}`, { label: 'Cofnij', fn: () => { f.bought -= num(f.spoolWeight); save(); renderAll(); } }); }
+function delFil(id){ const i = db.filaments.findIndex(f => f.id === id); if (i < 0) return; const [f] = db.filaments.splice(i, 1); save(); renderAll();
+  toast(`Usunięto ${f.name}`, { label: 'Cofnij', fn: () => { db.filaments.splice(i, 0, f); save(); renderAll(); } }); }
+
+/* ======================= DIALOG WYDRUKU ======================= */
+const PF = $('#pForm');
+PF.stage.innerHTML = STAGES.map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+let editingId = null, photoData = '';
+function setPhoto(d){ photoData = d || '';
+  $('#photoDrop').innerHTML = photoData ? `<img src="${photoData}" alt=""><button type="button" class="btn sm icon rm" id="photoRm" title="Usuń zdjęcie">✕</button>` : '<span>📷 Dodaj zdjęcie<br><small>kliknij lub wklej Ctrl+V</small></span>'; }
+function openPrint(id, preset = {}, dup = false){
+  const p = id ? db.prints.find(x => x.id === id) : null;
+  editingId = p && !dup ? p.id : null;
+  fillFilSelects();
+  const s = db.settings;
+  const v = p ? { ...p } : { date: today(), qty: 1, hours: 0, minutes: 0, extra: 0, pricePerKg: num(s.defaultPricePerKg).toFixed(2), wastePct: num(s.wastePct), status: 'paid', stage: 'delivered', client: '', name: '', weight: '', price: '', notes: '', deadline: '', filamentId: '', failed: false, photo: '' };
+  Object.assign(v, preset);
+  if (dup){ v.date = today(); v.stage = 'queue'; v.status = 'unpaid'; }
+  for (const k of ['date','client','name','qty','deadline','stage','pricePerKg','weight','wastePct','hours','minutes','extra','price','status','notes']) PF[k].value = v[k] ?? '';
+  PF.filamentId.value = filById(v.filamentId) ? v.filamentId : '';
+  PF.failed.checked = !!v.failed;
+  setPhoto(v.photo);
+  $('#pfTitle').textContent = editingId ? 'Edycja wydruku' : dup ? 'Nowy wydruk (kopia)' : 'Nowy wydruk';
+  $('#pfDelete').classList.toggle('hidden', !editingId);
+  $('#pfThermal').classList.toggle('hidden', !editingId);
+  $('#pfSave').textContent = editingId ? 'Zapisz zmiany' : 'Zapisz wydruk';
+  updateLive();
+  $('#printDlg').showModal();
+  setTimeout(() => (editingId ? PF.price : PF.name).focus(), 50);
+}
+function readPF(){
+  const f = filById(PF.filamentId.value);
+  return { date: PF.date.value, client: PF.client.value.trim(), name: PF.name.value.trim(), qty: Math.max(1, Math.round(num(PF.qty.value)) || 1),
+    deadline: PF.deadline.value, stage: PF.stage.value, filamentId: f ? f.id : '', filamentLabel: f ? filLabel(f) : '',
+    pricePerKg: num(PF.pricePerKg.value), weight: num(PF.weight.value), wastePct: num(PF.wastePct.value), hours: num(PF.hours.value), minutes: num(PF.minutes.value),
+    extra: num(PF.extra.value), price: num(PF.price.value), status: PF.status.value, failed: PF.failed.checked, notes: PF.notes.value.trim(), photo: photoData };
+}
+function updateLive(){
+  const p = readPF(), c = calc(p);
+  const seg = [[c.filament, '#7c5cff', 'Filament'], [c.electricity, '#22d3ee', 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne']];
+  const f = filById(p.filamentId), old = editingId ? db.prints.find(x => x.id === editingId) : null;
+  const remAfter = f ? filRemaining(f) + (old && old.filamentId === f.id ? calc(old).usedG : 0) - c.usedG : null;
+  $('#pfLive').innerHTML = `<div class="muted" style="font-size:12px">Zysk</div><div class="big-number" style="${c.profit < 0 ? 'background:none;color:var(--bad)' : ''}">${zl(c.profit)}</div>
+    <div class="muted" style="font-size:12px;margin-bottom:6px">${c.margin == null ? (p.failed ? 'nieudany wydruk – koszt to strata' : p.status === 'gift' ? 'gratis – bez przychodu' : 'wpisz cenę dla klienta') : 'marża ' + c.margin.toFixed(0) + '%'}${p.qty > 1 && c.price ? ' · ' + zl(c.price / p.qty) + '/szt.' : ''}</div>
+    <div class="breakdown" style="margin:4px 0 8px">${seg.map(([v, col]) => `<i style="width:${c.cost ? v / c.cost * 100 : 0}%;background:${col}"></i>`).join('')}</div>
+    ${seg.map(([v, col, l]) => `<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${col};margin-right:6px"></i>${l}</span><b>${zl(v)}</b></div>`).join('')}
+    <hr><div class="r"><span>Koszt całkowity</span><b>${zl(c.cost)}</b></div>
+    <div class="r"><span>Cena</span><b>${zl(c.price)}</b></div>
+    ${c.usedG ? `<div class="r"><span>Zużyje</span><b>${grams(c.usedG)}</b></div>` : ''}
+    ${remAfter != null ? `<div class="r"><span>Zostanie na szpuli</span><b class="${remAfter < 0 ? 'neg' : remAfter < num(db.settings.lowStockG) ? 'warn' : ''}">${grams(remAfter)}</b></div>` : ''}
+    <hr><div class="r"><span>Sugerowana cena</span><b>${zl(c.suggest)}</b></div>
+    <button class="btn sm" type="button" id="useSuggest" style="margin-top:4px">Wstaw sugerowaną cenę</button>
+    <div class="row" style="gap:6px;margin-top:2px">${[30, 50, 100].map(m => `<button type="button" class="btn sm" data-margin="${m}" style="flex:1">+${m}%</button>`).join('')}</div>`;
+}
+PF.addEventListener('input', updateLive);
+PF.filamentId.addEventListener('change', () => { const f = filById(PF.filamentId.value); if (f) PF.pricePerKg.value = filPPK(f).toFixed(2); updateLive(); });
+$('#pfLive').addEventListener('click', e => {
+  if (e.target.id === 'useSuggest'){ PF.price.value = calc(readPF()).suggest.toFixed(2); updateLive(); }
+  const m = e.target.dataset.margin; if (m){ PF.price.value = (calc(readPF()).base * (1 + m / 100)).toFixed(2); updateLive(); }
+});
+PF.addEventListener('submit', e => {
+  if (!PF.name.value.trim() || !PF.date.value) return;
+  const p = readPF();
+  if (editingId){ const i = db.prints.findIndex(x => x.id === editingId); db.prints[i] = { ...db.prints[i], ...p }; toast('Zapisano zmiany'); }
+  else { const nid = uid(); db.prints.push({ id: nid, created: Date.now(), ...p }); toast('Zapisano wydruk ✓', { label: '🖨️ Paragon', fn: () => openThermal({ type: 'print', ids: [nid] }) }); }
+  save(); renderAll();
+});
+$('#pfThermal').addEventListener('click', () => { const id = editingId; $('#printDlg').close(); openThermal({ type: 'print', ids: [id] }); });
+$('#pfDelete').addEventListener('click', () => { const id = editingId; $('#printDlg').close(); deletePrint(id); });
+
+// zdjęcie
+$('#photoDrop').addEventListener('click', e => { if (e.target.closest('#photoRm')) { setPhoto(''); return; } $('#photoFile').click(); });
+$('#photoFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) setPhoto(await resizeImage(f)); e.target.value = ''; });
+$('#photoDrop').addEventListener('dragover', e => e.preventDefault());
+$('#photoDrop').addEventListener('drop', async e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) setPhoto(await resizeImage(f)); });
+$('#printDlg').addEventListener('paste', async e => { const it = [...e.clipboardData.items].find(i => i.type.startsWith('image/')); if (it){ e.preventDefault(); setPhoto(await resizeImage(it.getAsFile())); toast('Wklejono zdjęcie'); } });
+function resizeImage(file, max = 360){
+  return new Promise((res, rej) => { const img = new Image();
+    img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', .78)); };
+    img.onerror = rej; img.src = URL.createObjectURL(file); });
+}
+
+function deletePrint(id){
+  const i = db.prints.findIndex(p => p.id === id); if (i < 0) return;
+  const [p] = db.prints.splice(i, 1); save(); renderAll();
+  toast(`Usunięto „${p.name}”`, { label: 'Cofnij', fn: () => { db.prints.splice(i, 0, p); save(); renderAll(); } });
+}
+
+/* ======================= POTWIERDZENIE / WYCENA ======================= */
+function receipt(id){
+  const p = db.prints.find(x => x.id === id); if (!p) return; const c = calc(p), s = db.settings;
+  $('#printArea').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><h1 style="margin:0;font-size:22px">${esc(s.shopName || 'Druk 3D')}</h1><div>${esc(s.shopContact)}</div></div>
+      <div style="text-align:right"><b>${p.status === 'paid' ? 'Potwierdzenie zakupu' : 'Zamówienie / wycena'}</b><br>Data: ${fmtDate(p.date)}${p.deadline ? '<br>Termin: ' + fmtDate(p.deadline) : ''}</div></div>
+    ${p.client ? `<p style="margin-top:24px">Klient: <b>${esc(p.client)}</b>${db.clients[p.client]?.phone ? ' · ' + esc(db.clients[p.client].phone) : ''}</p>` : ''}
+    <table><thead><tr><th>Pozycja</th><th class="num">Ilość</th><th class="num">Cena jedn.</th><th class="num">Wartość</th></tr></thead>
+    <tbody><tr><td>${esc(p.name)}<br><small>${esc(p.filamentLabel || '')}</small></td><td class="num">${p.qty}</td><td class="num">${zl(c.price / p.qty)}</td><td class="num">${zl(c.price)}</td></tr></tbody>
+    <tfoot><tr><th colspan="3" class="num">Razem</th><th class="num">${zl(c.price)}</th></tr></tfoot></table>
+    <p>Status płatności: <b>${STATUS[p.status]}</b></p>${p.photo ? `<img src="${p.photo}" style="max-width:220px;border-radius:8px">` : ''}
+    <p style="margin-top:40px;color:#666;font-size:12px">Dziękuję za zamówienie!</p>`;
+  window.print();
+}
+
+/* =========================================================
+   PARAGONY NA DRUKARKĘ TERMICZNĄ MX06 („kotek”, 384 px / 58 mm)
+   Protokół BLE: usługa 0xAE30, zapis 0xAE01, powiadomienia 0xAE02,
+   pakiety 51 78 [cmd] 00 [len lo] [len hi] [dane] [crc8] FF
+   ========================================================= */
+const RW = 384;
+const CAT_SVC = '0000ae30-0000-1000-8000-00805f9b34fb', CAT_TX = '0000ae01-0000-1000-8000-00805f9b34fb', CAT_RX = '0000ae02-0000-1000-8000-00805f9b34fb';
+const ENERGY = { light: 0x4000, normal: 0x7fff, dark: 0xffff };
+const CRC = (() => { const t = new Uint8Array(256); for (let i = 0; i < 256; i++){ let c = i; for (let j = 0; j < 8; j++) c = c & 0x80 ? ((c << 1) ^ 0x07) & 0xff : (c << 1) & 0xff; t[i] = c; } return t; })();
+const crc8 = d => { let c = 0; for (const b of d) c = CRC[(c ^ b) & 0xff]; return c; };
+const pkt = (cmd, data) => [0x51, 0x78, cmd, 0x00, data.length & 0xff, data.length >> 8, ...data, crc8(data), 0xff];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const bt = { dev: null, tx: null, paused: false, busy: false, chunk: 128 };
+function btSetStatus(state, msg){
+  const el = $('#btStatus'); el.className = 'bt-status ' + (state || '');
+  el.querySelector('span').innerHTML = msg;
+}
+function btRefreshStatus(){
+  if (!navigator.bluetooth) return btSetStatus('', 'Ta przeglądarka nie obsługuje Bluetooth – otwórz aplikację w <b>Chrome</b> lub <b>Edge</b>.');
+  if (bt.busy) return;
+  btSetStatus(bt.dev?.gatt?.connected ? 'on' : '', bt.dev?.gatt?.connected ? `Połączono z <b>${esc(bt.dev.name || 'drukarką')}</b>` : bt.dev ? `Drukarka <b>${esc(bt.dev.name || '')}</b> rozłączona – połączy się przy druku` : NATIVE ? 'Drukarka niepołączona – włącz <b>MX06</b>, program znajdzie ją sam' : 'Drukarka niepołączona – przy druku wybierz <b>MX06</b> z listy');
+}
+async function btConnect(){
+  if (!navigator.bluetooth) throw new Error('Ta przeglądarka nie obsługuje Bluetooth. Otwórz aplikację w Chrome lub Edge.');
+  if (!bt.dev){
+    bt.dev = await navigator.bluetooth.requestDevice({
+      filters: [{ namePrefix: 'MX' }, { namePrefix: 'GB' }, { namePrefix: 'GT' }, { namePrefix: 'YT' }, { namePrefix: 'MT' }, { services: [CAT_SVC] }],
+      optionalServices: [CAT_SVC] });
+    bt.dev.addEventListener('gattserverdisconnected', () => { bt.tx = null; btRefreshStatus(); });
+  }
+  if (!bt.dev.gatt.connected || !bt.tx){
+    btSetStatus('busy', `Łączenie z <b>${esc(bt.dev.name || 'drukarką')}</b>…`);
+    const server = await bt.dev.gatt.connect();
+    const svc = await server.getPrimaryService(CAT_SVC);
+    bt.tx = await svc.getCharacteristic(CAT_TX);
+    try {
+      const rx = await svc.getCharacteristic(CAT_RX);
+      await rx.startNotifications();
+      rx.addEventListener('characteristicvaluechanged', e => {
+        const v = new Uint8Array(e.target.value.buffer);
+        if (v[0] === 0x51 && v[2] === 0xae) bt.paused = v[6] === 0x10;   // kontrola przepływu: drukarka prosi o pauzę / wznowienie
+      });
+    } catch {}
+  }
+}
+async function btSend(bytes, onProgress){
+  const data = new Uint8Array(bytes);
+  for (let i = 0; i < data.length;){
+    let waited = 0; while (bt.paused && waited < 5000){ await sleep(30); waited += 30; }
+    const part = data.slice(i, i + bt.chunk);
+    try {
+      if (bt.tx.writeValueWithoutResponse) await bt.tx.writeValueWithoutResponse(part); else await bt.tx.writeValue(part);
+    } catch(e){
+      if (bt.chunk > 20){ bt.chunk = 20; continue; }   // starsze BLE: mniejsze paczki
+      throw e;
+    }
+    i += part.length;
+    onProgress?.(i / data.length);
+    await sleep(bt.chunk > 20 ? 14 : 6);
+  }
+}
+function catJob(bits, rows, energy){
+  const out = [];
+  out.push(...pkt(0xa3, [0x00]));                                   // stan urządzenia
+  out.push(...pkt(0xa4, [0x32]));                                   // jakość 200 dpi
+  out.push(...pkt(0xaf, [energy & 0xff, (energy >> 8) & 0xff]));    // energia (ciemność)
+  out.push(...pkt(0xbe, [0x01]));                                   // zastosuj energię
+  out.push(...pkt(0xa6, [0xaa, 0x55, 0x17, 0x38, 0x44, 0x5f, 0x5f, 0x5f, 0x44, 0x38, 0x2c])); // start
+  for (let y = 0; y < rows; y++){
+    const row = bits.subarray(y * 48, y * 48 + 48);
+    if (row.every(b => b === 0)){                                   // pusta linia → przesuw papieru (szybciej)
+      let n = 1; while (y + n < rows && n < 255 && bits.subarray((y + n) * 48, (y + n) * 48 + 48).every(b => b === 0)) n++;
+      out.push(...pkt(0xa1, [n, 0x00])); y += n - 1; continue;
+    }
+    out.push(...pkt(0xa2, [...row]));                               // linia bitmapy
+  }
+  out.push(...pkt(0xa1, [0x60, 0x00]), ...pkt(0xa1, [0x30, 0x00]), ...pkt(0xa1, [0x30, 0x00])); // wysuw do oderwania
+  out.push(...pkt(0xa6, [0xaa, 0x55, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17])); // koniec
+  out.push(...pkt(0xa3, [0x00]));
+  return out;
+}
+function btForget(){ try { bt.dev?.gatt?.disconnect(); } catch {} bt.dev = null; bt.tx = null; btRefreshStatus(); toast('Rozłączono drukarkę'); }
+
+/* ---- rysowanie paragonu na kanwie 384 px ---- */
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+function dither(g, x, y, w, h){
+  const d = g.getImageData(x, y, w, h), p = d.data, gr = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++){ const v = p[i*4] * .299 + p[i*4+1] * .587 + p[i*4+2] * .114; gr[i] = Math.min(255, Math.max(0, (v - 128) * 1.15 + 140)); }
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++){
+    const k = j * w + i, o = gr[k], n = o < 128 ? 0 : 255, e = o - n; gr[k] = n;
+    if (i + 1 < w) gr[k+1] += e * 7/16;
+    if (j + 1 < h){ if (i > 0) gr[k+w-1] += e * 3/16; gr[k+w] += e * 5/16; if (i + 1 < w) gr[k+w+1] += e / 16; }
+  }
+  for (let i = 0; i < w * h; i++){ p[i*4] = p[i*4+1] = p[i*4+2] = gr[i]; p[i*4+3] = 255; }
+  g.putImageData(d, x, y);
+}
+function renderPaper(draw){
+  const c = $('#rcCanvas'), H = 4000;
+  c.width = RW; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, RW, H); g.fillStyle = '#000'; g.textBaseline = 'top';
+  const M = 10, W = RW - 2 * M; let y = 6;
+  const font = (s, b) => g.font = `${b ? 700 : s < 22 ? 600 : 400} ${s}px "Segoe UI", Arial, sans-serif`;
+  const wrap = (s, w) => { const out = []; for (const para of String(s).split('\n')){ let cur = ''; for (const wd of para.split(/\s+/)){ const t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w && cur){ out.push(cur); cur = wd; } else cur = t; } out.push(cur); } return out; };
+  const L = {
+    text(s, { size = 22, bold = false, align = 'left', gap = 4 } = {}){ if (s == null || s === '') return; font(size, bold); g.textAlign = align;
+      const x = align === 'center' ? RW / 2 : align === 'right' ? RW - M : M; for (const ln of wrap(s, W)){ g.fillText(ln, x, y); y += Math.round(size * 1.22); } y += gap; },
+    lr(l, r, { size = 22, bold = false } = {}){ font(size, bold); const rw = g.measureText(r).width; g.textAlign = 'right'; g.fillText(r, RW - M, y); g.textAlign = 'left';
+      for (const ln of wrap(l, W - rw - 14)){ g.fillText(ln, M, y); y += Math.round(size * 1.22); } y += 3; },
+    dash(){ y += 5; for (let x = M; x < RW - M; x += 12) g.fillRect(x, y, 7, 2); y += 12; },
+    rule(t = 3){ y += 4; g.fillRect(M, y, W, t); y += t + 9; },
+    inverse(s, size = 26){ font(size, true); const h = Math.round(size * 1.55); g.fillRect(M, y, W, h); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(s, RW / 2, y + Math.round(size * .22)); g.fillStyle = '#000'; y += h + 10; },
+    space(n){ y += n; },
+    image(img, maxW = 300, maxH = 240){ const s = Math.min(maxW / img.width, maxH / img.height); const w = Math.round(img.width * s), h = Math.round(img.height * s), x = Math.round((RW - w) / 2);
+      g.drawImage(img, x, y, w, h); dither(g, x, y, w, h); y += h + 10; },
+    ramp(){ const w = W, h = 26; for (let i = 0; i < w; i++){ const v = Math.round(255 * i / w); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(M + i, y, 1, h); } g.fillStyle = '#000'; dither(g, M, y, w, h); y += h + 10; },
+  };
+  draw(L);
+  const h = Math.ceil(y + 6), img = g.getImageData(0, 0, RW, h), p = img.data;
+  for (let i = 0; i < p.length; i += 4){ const v = (p[i] * .299 + p[i+1] * .587 + p[i+2] * .114) < 170 ? 0 : 255; p[i] = p[i+1] = p[i+2] = v; p[i+3] = 255; }
+  c.height = h; g.putImageData(img, 0, 0);
+  return c;
+}
+function canvasBits(c){
+  const h = c.height, p = c.getContext('2d').getImageData(0, 0, RW, h).data, bits = new Uint8Array(h * 48);
+  for (let y = 0; y < h; y++) for (let x = 0; x < RW; x++) if (p[(y * RW + x) * 4] < 128) bits[y * 48 + (x >> 3)] |= 1 << (x & 7);
+  return { bits, rows: h };
+}
+const rcNo = p => `${(p.date || today()).slice(0, 4)}/${String(p.receiptNo || db.receiptSeq + 1).padStart(4, '0')}`;
+
+let rcJob = null;
+async function drawJob(){
+  const j = rcJob, s = db.settings, o = j.opts;
+  if (j.type === 'test'){
+    renderPaper(L => { L.text(s.shopName || 'wydrukowo.pl', { size: 34, bold: true, align: 'center' }); L.text('TEST DRUKARKI', { size: 24, bold: true, align: 'center' }); L.dash();
+      [16, 20, 24, 30].forEach(sz => L.text(`Tekst ${sz}px – zażółć gęślą jaźń`, { size: sz })); L.text('Pogrubiony tekst', { size: 26, bold: true }); L.ramp(); L.inverse('DZIAŁA!');
+      L.text(new Date().toLocaleString('pl-PL'), { size: 18, align: 'center' }); });
+    return;
+  }
+  if (j.type === 'spool'){
+    const f = filById(j.id); if (!f) return;
+    renderPaper(L => { L.text(f.name, { size: 36, bold: true, align: 'center', gap: 0 }); L.text([f.type, f.color].filter(Boolean).join(' · '), { size: 28, align: 'center' }); L.rule();
+      L.lr('Cena', zl(filPPK(f)) + '/kg', { size: 24 }); L.lr('Na stanie', grams(Math.max(0, filRemaining(f))), { size: 24 }); L.lr('Otwarto', fmtDate(today()), { size: 24 });
+      if (o.note) L.text('Suszyć / uwagi: ________________', { size: 20 }); });
+    return;
+  }
+  const ps = j.ids.map(id => db.prints.find(p => p.id === id)).filter(Boolean);
+  const single = ps.length === 1 ? ps[0] : null;
+  const photo = o.photo && single?.photo ? await loadImg(single.photo).catch(() => null) : null;
+  const client = ps[0]?.client || '';
+  const total = ps.reduce((a, p) => a + calc(p).price, 0);
+  renderPaper(L => {
+    L.text(s.shopName || 'DRUK 3D', { size: 38, bold: true, align: 'center', gap: 0 });
+    if (s.shopContact) L.text(s.shopContact, { size: 19, align: 'center', gap: 0 });
+    L.dash();
+    L.text(single ? 'POTWIERDZENIE ZAMÓWIENIA' : 'ZESTAWIENIE DO ZAPŁATY', { size: 23, bold: true, align: 'center', gap: 0 });
+    if (single) L.text('nr ' + rcNo(single), { size: 20, align: 'center' });
+    L.space(4);
+    L.lr('Data:', fmtDate(single ? single.date : today()), { size: 21 });
+    if (client) L.lr('Klient:', client, { size: 21 });
+    if (o.phone && client && db.clients[client]?.phone) L.lr('Tel.:', db.clients[client].phone, { size: 21 });
+    L.dash();
+    for (const p of ps){
+      const c = calc(p);
+      L.text(p.name, { size: 25, bold: true, gap: 0 });
+      if (o.details){ const det = [p.filamentLabel, grams(num(p.weight)), dur(c.minutesTotal)].filter(Boolean).join(' · '); L.text(det, { size: 17, gap: 1 }); }
+      if (!single) L.text(fmtDate(p.date), { size: 17, gap: 1 });
+      L.lr(`${p.qty} szt. × ${zl(c.price / p.qty)}`, zl(c.price), { size: 22 });
+      L.space(4);
+    }
+    L.rule();
+    L.lr('RAZEM', zl(total), { size: 34, bold: true });
+    L.space(4);
+    if (single){
+      if (single.status === 'gift') L.inverse('GRATIS');
+      else if (single.status === 'paid' && !single.failed) L.inverse('ZAPŁACONO  ✓');
+      else L.inverse('DO ZAPŁATY: ' + zl(total), 24);
+      if (single.deadline && !['delivered'].includes(single.stage)) L.lr('Odbiór do:', fmtDate(single.deadline), { size: 21 });
+    } else L.inverse('DO ZAPŁATY: ' + zl(total), 24);
+    if (o.notes && single?.notes){ L.dash(); L.text(single.notes, { size: 19 }); }
+    if (photo){ L.space(6); L.image(photo); }
+    L.dash();
+    if (s.receiptFooter) L.text(s.receiptFooter, { size: 23, bold: true, align: 'center', gap: 2 });
+    L.text('Dokument niefiskalny', { size: 15, align: 'center' });
+  });
+}
+function rcOptionsHTML(){
+  const j = rcJob, o = j.opts, cb = (k, label) => `<label class="check" style="padding:0"><input type="checkbox" data-o="${k}" ${o[k] ? 'checked' : ''}> ${label}</label>`;
+  if (j.type === 'test') return '<span class="muted" style="font-size:13px">Wzór testowy: różne rozmiary tekstu, polskie znaki i odcienie szarości.</span>';
+  if (j.type === 'spool') return cb('note', 'Linia na notatki');
+  const ps = j.ids.map(id => db.prints.find(p => p.id === id)).filter(Boolean), single = ps.length === 1 ? ps[0] : null;
+  return [cb('details', 'Filament, waga i czas druku'), single?.photo ? cb('photo', 'Zdjęcie wydruku') : '', single?.notes ? cb('notes', 'Notatki') : '',
+    db.clients[ps[0]?.client]?.phone ? cb('phone', 'Telefon klienta') : ''].join('');
+}
+async function openThermal(job){
+  rcJob = { ...job, opts: { details: false, photo: false, notes: false, phone: false, note: true } };
+  if (job.type === 'print' && job.ids.length > 1) rcJob.opts.details = false;
+  $('#rcTitle').textContent = job.type === 'spool' ? 'Etykieta na szpulę' : job.type === 'test' ? 'Test drukarki' : job.ids.length > 1 ? 'Paragon – zestawienie' : 'Paragon';
+  $('#rcOpts').innerHTML = rcOptionsHTML();
+  $('#rcEnergy').value = db.settings.printerEnergy || 'normal';
+  $('#rcCopies').value = 1;
+  $('#btProgress').classList.add('hidden');
+  btRefreshStatus();
+  await drawJob();
+  if (!$('#rcDlg').open) $('#rcDlg').showModal();
+}
+$('#rcOpts').addEventListener('change', e => { const k = e.target.dataset.o; if (k){ rcJob.opts[k] = e.target.checked; drawJob(); } });
+function commitReceiptNo(){
+  if (rcJob?.type !== 'print' || rcJob.ids.length !== 1) return false;
+  const p = db.prints.find(x => x.id === rcJob.ids[0]);
+  if (p && !p.receiptNo){ p.receiptNo = ++db.receiptSeq; save(); return true; }
+  return false;
+}
+$('#rcPrint').addEventListener('click', async () => {
+  if (bt.busy) return;
+  const btn = $('#rcPrint');
+  try {
+    await btConnect();
+    if (commitReceiptNo()) await drawJob();
+    const { bits, rows } = canvasBits($('#rcCanvas'));
+    const job = catJob(bits, rows, ENERGY[$('#rcEnergy').value] || ENERGY.normal);
+    const copies = Math.min(5, Math.max(1, Math.round(num($('#rcCopies').value)) || 1));
+    bt.busy = true; btn.disabled = true; $('#btProgress').classList.remove('hidden');
+    for (let k = 0; k < copies; k++){
+      btSetStatus('busy', `Drukowanie${copies > 1 ? ` (${k + 1}/${copies})` : ''}…`);
+      await btSend(job, f => $('#btProgress i').style.width = ((k + f) / copies * 100) + '%');
+      if (k + 1 < copies) await sleep(800);
+    }
+    toast('Wydrukowano ✓');
+  } catch(e){
+    console.warn(e);
+    if (e.name === 'NotFoundError') toast(NATIVE ? 'Nie znaleziono drukarki – włącz MX06 i spróbuj ponownie' : 'Nie wybrano drukarki');
+    else alert('Nie udało się wydrukować:\n' + e.message + '\n\nSprawdź, czy drukarka jest włączona i nie jest połączona z telefonem. Możesz też pobrać obrazek PNG i wydrukować go z telefonu.');
+    if (e.name === 'NetworkError' || /GATT|disconnect/i.test(e.message)) { bt.tx = null; }
+  } finally {
+    bt.busy = false; btn.disabled = false; setTimeout(() => $('#btProgress').classList.add('hidden'), 1200); btRefreshStatus();
+  }
+});
+$('#rcPng').addEventListener('click', async () => {
+  if (commitReceiptNo()) await drawJob();
+  $('#rcCanvas').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+    a.download = rcJob.type === 'spool' ? 'etykieta-szpula.png' : rcJob.type === 'test' ? 'test-drukarki.png' : `paragon-${today()}.png`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }, 'image/png');
+});
+$('#btTest').addEventListener('click', () => openThermal({ type: 'test' }));
+$('#cfDebt').addEventListener('click', () => {
+  const ids = db.prints.filter(p => p.client === editingClient && p.status === 'unpaid' && !p.failed).sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(p => p.id);
+  if (!ids.length){ toast('Ten klient nie ma zaległości 👍'); return; }
+  openThermal({ type: 'print', ids });
+});
+$$('[form=setForm]').forEach(el => el.addEventListener('input', () => { db.settings[el.name] = el.value; save(); }));
+
+/* ======================= KALKULATOR ======================= */
+const QF = $('#qForm');
+function qData(){ const f = filById(QF.filamentId.value); return { name: QF.name.value.trim(), filamentId: f ? f.id : '', pricePerKg: num(QF.pricePerKg.value), weight: num(QF.weight.value), wastePct: num(QF.wastePct.value),
+  hours: num(QF.hours.value), minutes: num(QF.minutes.value), qty: Math.max(1, Math.round(num(QF.qty.value)) || 1), extra: num(QF.extra.value), status: 'paid' }; }
+let qPick = null;
+function renderCalc(){
+  if (!QF.pricePerKg.value) QF.pricePerKg.value = num(db.settings.defaultPricePerKg).toFixed(2);
+  if (QF.wastePct.value === '') QF.wastePct.value = num(db.settings.wastePct);
+  const d = qData(), c = calc(d);
+  $('#qCost').textContent = zl(c.cost);
+  const seg = [[c.filament, '#7c5cff', 'Filament (' + grams(c.usedG) + ')'], [c.electricity, '#22d3ee', 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne koszty']];
+  $('#qBar').innerHTML = seg.map(([v, col]) => `<i style="width:${c.cost ? v / c.cost * 100 : 0}%;background:${col}"></i>`).join('');
+  $('#qLegend').innerHTML = seg.map(([v, col, l]) => `<span><i style="background:${col}"></i>${l}</span><b>${zl(v)}</b>`).join('') + (c.h && num(db.settings.laborPerHour) ? `<span><i style="background:var(--muted)"></i>Twoja praca</span><b>${zl(c.h * num(db.settings.laborPerHour))}</b>` : '');
+  const tm = num(db.settings.targetMargin);
+  const ms = [...new Set([25, 50, tm, 100, 150, 200])].sort((a, b) => a - b);
+  if (qPick == null) qPick = tm;
+  $('#qOpts').innerHTML = ms.map(m => { const price = c.base * (1 + m / 100);
+    return `<div class="popt ${m === qPick ? 'on' : ''}" data-m="${m}"><span>marża +${m}%${m === tm ? ' ★' : ''}</span><b>${zl(price)}</b><small>zysk ${zl(price - c.cost)}${d.qty > 1 ? ' · ' + zl(price / d.qty) + '/szt.' : ''}</small></div>`; }).join('');
+}
+QF.addEventListener('input', renderCalc);
+QF.filamentId.addEventListener('change', () => { const f = filById(QF.filamentId.value); if (f) QF.pricePerKg.value = filPPK(f).toFixed(2); renderCalc(); });
+$('#qOpts').addEventListener('click', e => { const o = e.target.closest('.popt'); if (o){ qPick = num(o.dataset.m); renderCalc(); } });
+const qPrice = () => calc(qData()).base * (1 + qPick / 100);
+$('#qSave').addEventListener('click', () => { const d = qData(); openPrint(null, { ...d, price: qPrice().toFixed(2), stage: 'queue', status: 'unpaid' }); });
+$('#qCopy').addEventListener('click', async () => {
+  const d = qData(), c = calc(d), price = qPrice();
+  const txt = `Wycena wydruku 3D${d.name ? ': ' + d.name : ''}\nIlość: ${d.qty} szt.\nCena: ${zl(price)}${d.qty > 1 ? ` (${zl(price / d.qty)} / szt.)` : ''}\nCzas druku: ok. ${dur(c.minutesTotal)}${db.settings.shopName ? '\n\n' + db.settings.shopName : ''}${db.settings.shopContact ? '\n' + db.settings.shopContact : ''}`;
+  try { await navigator.clipboard.writeText(txt); toast('Skopiowano wycenę – wklej klientowi'); } catch { prompt('Skopiuj wycenę:', txt); }
+});
+
+/* ======================= USTAWIENIA / KOPIE ======================= */
+const SF = $('#setForm');
+function renderSettings(){
+  renderCloud();
+  for (const k in DEF) if (SF[k] && document.activeElement !== SF[k]) SF[k].value = db.settings[k];
+  const kb = (JSON.stringify(db).length / 1024);
+  const box = $('#fsBox');
+  if (NATIVE){
+    const info = NATIVE.info();
+    $('#backupInfo').innerHTML = `wydrukowo.pl ${esc(info.version)} · dane zajmują ${kb < 1024 ? kb.toFixed(0) + ' KB' : (kb / 1024).toFixed(1) + ' MB'}. Program sam robi kopię danych raz dziennie (trzyma 30 ostatnich dni).` +
+      (UPD && UPD.state().enabled ? `<br><span id="updLine">${updStatusText() || 'Aktualizacje sprawdzają się same.'}</span> ` +
+        (['available', 'ready', 'progress'].includes(updLast.type) ? `<button class="btn sm primary" data-act="updShow">Pokaż aktualizację</button>` : `<button class="btn sm" data-act="updCheck">Sprawdź aktualizacje</button>`) : '');
+    box.classList.remove('hidden');
+    box.innerHTML = `<div class="dot" style="background:var(--good);box-shadow:0 0 12px var(--good)"></div><span><b>Dane zapisują się w pliku:</b><br><code style="font-size:12px;word-break:break-all">${esc(info.file)}</code></span>
+      <button class="btn sm" data-act="nOpen">Pokaż plik</button><button class="btn sm" data-act="nBackups">Kopie dzienne</button><button class="btn sm" data-act="nMove">Zmień miejsce</button>`;
+    return;
+  }
+  $('#backupInfo').innerHTML = (db.lastBackup ? 'Ostatnia kopia: <b>' + new Date(db.lastBackup).toLocaleString('pl-PL') + '</b>' : 'Nie zrobiono jeszcze żadnej kopii.') +
+    ` · Dane zajmują ${kb < 1024 ? kb.toFixed(0) + ' KB' : (kb / 1024).toFixed(1) + ' MB'} (limit przeglądarki ok. 5 MB – głównie zdjęcia).`;
+  if (!fsSupported) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = fsReady ? `<div class="dot" style="background:var(--good);box-shadow:0 0 12px var(--good)"></div><span><b>Autozapis do pliku włączony</b> – każda zmiana od razu trafia do pliku <b>${esc(fsHandle.name)}</b>. Możesz go trzymać np. na OneDrive.</span><button class="btn sm" data-act="stopFs">Wyłącz</button>`
+    : fsHandle ? `<div class="dot"></div><span>Autozapis do <b>${esc(fsHandle.name)}</b> czeka na zgodę przeglądarki.</span><button class="btn sm primary" data-act="resumeFs">Wznów</button>`
+    : `<div class="dot"></div><span><b>Autozapis do pliku</b> – wybierz plik (np. w folderze OneDrive), a każda zmiana będzie się w nim sama zapisywać. Najlepsza ochrona przed utratą danych.</span><button class="btn sm primary" data-act="connectFs">Włącz</button>`;
+}
+SF.addEventListener('input', e => {
+  const k = e.target.name; if (!(k in DEF)) return;
+  db.settings[k] = typeof DEF[k] === 'number' ? num(e.target.value) : e.target.value;
+  save(); renderBadges();
+});
+function download(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }
+function backup(){ db.lastBackup = new Date().toISOString(); save(); download(`wydrukowo-kopia-${today()}.json`, JSON.stringify(db, null, 2), 'application/json'); renderAll(); toast('Pobrano kopię zapasową'); }
+$('#exportJson').addEventListener('click', backup);
+$('#importBtn').addEventListener('click', () => $('#importFile').click());
+$('#importFile').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try { const d = JSON.parse(await file.text()); if (!Array.isArray(d.prints)) throw 0;
+    if (confirm(`Wczytać kopię z ${d.prints.length} wydrukami?\n\nOK = zastąp obecne dane\n(obecne ${db.prints.length} wydruków zostanie zastąpione)`)){
+      db = migrate(d); save(); applyTheme(); renderAll(); toast('Wczytano kopię'); }
+  } catch { alert('To nie jest poprawny plik kopii wydrukowo.pl.'); }
+  e.target.value = '';
+});
+$('#exportCsv').addEventListener('click', () => {
+  const head = ['Data','Klient','Wydruk','Ilość','Etap','Termin','Filament','Cena zł/kg','Waga g','Odpad %','Czas min','Koszt filamentu','Koszt prądu','Zużycie drukarki','Inne koszty','Koszt całkowity','Cena','Zysk','Płatność','Nieudany','Notatki'];
+  const n2 = v => v.toFixed(2).replace('.', ','), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [...db.prints].sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(p => { const c = calc(p); return [p.date, p.client, p.name, p.qty, STAGE[p.stage], p.deadline,
+    p.filamentLabel, n2(num(p.pricePerKg)), String(num(p.weight)).replace('.', ','), num(p.wastePct), Math.round(c.minutesTotal), n2(c.filament), n2(c.electricity), n2(c.wear), n2(c.extra), n2(c.cost), n2(c.price), n2(c.profit),
+    STATUS[p.status], p.failed ? 'tak' : '', p.notes].map(q).join(';'); });
+  download(`wydrukowo-${today()}.csv`, '﻿' + [head.map(q).join(';'), ...lines].join('\r\n'), 'text/csv;charset=utf-8');
+});
+$('#wipe').addEventListener('click', () => {
+  if (!confirm('Na pewno usunąć WSZYSTKIE wydruki, klientów, filamenty i ustawienia?\nTego nie da się cofnąć (chyba że masz kopię).' +
+    (cloudOn() ? '\n\nUWAGA: jesteś zalogowany do chmury – dane znikną też z chmury i u wszystkich osób w pracowni.' : ''))) return;
+  if (!confirm('Ostatnie potwierdzenie – usuwam wszystko?')) return;
+  db = migrate({}); save(); applyTheme(); renderAll(); toast('Usunięto wszystkie dane');
+});
+
+/* ---- autozapis do pliku (Chrome / Edge) ---- */
+const fsSupported = !NATIVE && 'showSaveFilePicker' in window && 'indexedDB' in window;
+let fsHandle = null, fsReady = false, fsTimer = null;
+function idb(){ return new Promise((res, rej) => { const r = indexedDB.open('druk3d', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbGet(k){ const d = await idb(); return new Promise(r => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(null); }); }
+async function idbSet(k, v){ const d = await idb(); return new Promise(r => { const t = d.transaction('kv', 'readwrite'); v == null ? t.objectStore('kv').delete(k) : t.objectStore('kv').put(v, k); t.oncomplete = () => r(); t.onerror = () => r(); }); }
+function scheduleFileSave(){ if (fsReady){ clearTimeout(fsTimer); fsTimer = setTimeout(writeFile, 700); } }
+async function writeFile(){
+  if (!fsHandle || !fsReady) return;
+  try { db.lastBackup = new Date().toISOString(); const w = await fsHandle.createWritable(); await w.write(JSON.stringify(db, null, 2)); await w.close();
+    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} }
+  catch(e){ console.warn(e); fsReady = false; renderAll(); }
+}
+async function connectFs(){
+  try { fsHandle = await window.showSaveFilePicker({ suggestedName: 'wydrukowo-dane.json', types: [{ description: 'Dane wydrukowo.pl', accept: { 'application/json': ['.json'] } }] });
+    await idbSet('fh', fsHandle); fsReady = true; await writeFile(); renderAll(); toast('Autozapis do pliku włączony ✓'); }
+  catch(e){ if (e.name !== 'AbortError') alert('Nie udało się włączyć autozapisu: ' + e.message); }
+}
+async function resumeFs(){ try { if (fsHandle && await fsHandle.requestPermission({ mode: 'readwrite' }) === 'granted'){ fsReady = true; await writeFile(); toast('Autozapis wznowiony'); } } catch {} renderAll(); }
+async function stopFs(){ fsHandle = null; fsReady = false; await idbSet('fh', null); renderAll(); toast('Autozapis wyłączony'); }
+async function initFs(){ if (!fsSupported) return; try { fsHandle = await idbGet('fh'); if (fsHandle) fsReady = await fsHandle.queryPermission({ mode: 'readwrite' }) === 'granted'; } catch { fsHandle = null; } renderAll(); }
+
+/* ======================= AKCJE GLOBALNE ======================= */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  switch (act){
+    case 'new': openPrint(null); break;
+    case 'edit': if ($('#cliDlg').open) $('#cliDlg').close(); openPrint(id); break;
+    case 'dup': openPrint(id, {}, true); break;
+    case 'del': deletePrint(id); break;
+    case 'pay': { const p = db.prints.find(x => x.id === id); p.status = 'paid'; save(); renderAll(); toast('Oznaczono jako zapłacone 💸', { label: 'Cofnij', fn: () => { p.status = 'unpaid'; save(); renderAll(); } }); break; }
+    case 'next': { const p = db.prints.find(x => x.id === id); const i = STAGES.findIndex(s => s[0] === p.stage); setStage(id, STAGES[Math.min(3, i + 1)][0]); break; }
+    case 'receipt': receipt(id); break;
+    case 'thermal': openThermal({ type: 'print', ids: [id] }); break;
+    case 'thermalFil': openThermal({ type: 'spool', id }); break;
+    case 'btForget': btForget(); break;
+    case 'importNow': $('#importFile').click(); break;
+    case 'nOpen': NATIVE?.openFolder(); break;
+    case 'updCheck': updManual = true; UPD?.check().then(ok => { if (!ok && updManual){ toast('⚠ Nie udało się sprawdzić aktualizacji – sprawdź internet'); updManual = false; } }); break;
+    case 'updShow': updOpen(); break;
+    case 'nBackups': NATIVE?.openBackups(); break;
+    case 'nMove': NATIVE?.changeLocation().then(f => { if (f){ renderSettings(); toast('Dane zapisują się teraz w nowym miejscu'); } }); break;
+    case 'client': openClient(id); break;
+    case 'newClient': openClient(null); break;
+    case 'newFil': openFil(null); break;
+    case 'editFil': openFil(id); break;
+    case 'delFil': delFil(id); break;
+    case 'addSpool': addSpool(id); break;
+    case 'showUnpaid': go('prints'); $('#pStatus').value = 'unpaid'; renderPrints(); break;
+    case 'backup': backup(); break;
+    case 'connectFs': connectFs(); break;
+    case 'resumeFs': resumeFs(); break;
+    case 'stopFs': stopFs(); break;
+  }
+});
+$$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+
+/* ======================= AKTUALIZACJE (program .exe) ======================= */
+function updStatusText(){
+  const s = updLast;
+  return s.type === 'available' ? `Dostępna nowa wersja <b>${esc(s.version)}</b>`
+    : s.type === 'progress' ? `Pobieranie aktualizacji… ${Math.round(s.percent || 0)}%`
+    : s.type === 'ready' ? `Aktualizacja <b>${esc(s.version || '')}</b> pobrana – zainstaluje się przy zamknięciu programu`
+    : s.type === 'checking' ? 'Sprawdzam aktualizacje…'
+    : s.type === 'none' ? 'Masz najnowszą wersję'
+    : s.type === 'error' ? 'Nie udało się sprawdzić aktualizacji (brak internetu?)' : '';
+}
+function updOpen(){
+  const s = updLast, d = $('#updDlg'), go = $('#updGo'), prog = $('#updProg');
+  const cur = UPD.state().current;
+  $('#updTitle').textContent = s.type === 'ready' ? 'Aktualizacja gotowa' : 'Dostępna nowa wersja';
+  $('#updVer').textContent = 'wydrukowo.pl ' + (s.version || updLast.version || '');
+  $('#updSub').textContent = s.type === 'ready' ? 'Pobrana i gotowa do instalacji' : `Masz teraz wersję ${cur}`;
+  if (s.notes){ $('#updNotes').textContent = s.notes; $('#updNotes').classList.remove('hidden'); }
+  prog.classList.toggle('hidden', s.type !== 'progress');
+  if (s.type === 'progress') prog.querySelector('i').style.width = (s.percent || 0) + '%';
+  go.disabled = s.type === 'progress';
+  go.textContent = s.type === 'ready' ? 'Uruchom ponownie i zainstaluj' : s.type === 'progress' ? `Pobieranie… ${Math.round(s.percent || 0)}%` : 'Pobierz i zainstaluj';
+  $('#updHint').textContent = s.type === 'ready' ? 'Program zamknie się na chwilę i sam uruchomi ponownie. Twoje dane zostają bez zmian.'
+    : 'Twoje dane zostają bez zmian – aktualizacja wymienia tylko sam program.';
+  if (!d.open) d.showModal();
+}
+if (UPD){
+  UPD.onEvent(ev => {
+    const prev = updLast; updLast = ev.type === 'progress' || ev.type === 'ready' ? { ...prev, ...ev } : ev;
+    if (ev.type === 'checking'){ if (updManual) toast('Sprawdzam aktualizacje…'); }
+    else if (ev.type === 'none'){ if (updManual) toast('Masz najnowszą wersję (' + UPD.state().current + ') ✓'); updManual = false; }
+    else if (ev.type === 'available'){ if (updManual || updDismissed !== ev.version) updOpen(); updManual = false; }
+    else if (ev.type === 'progress'){ if ($('#updDlg').open) updOpen(); }
+    else if (ev.type === 'ready'){ if ($('#updDlg').open) updOpen(); else toast('Aktualizacja ' + (ev.version || '') + ' gotowa', { label: 'Zainstaluj teraz', fn: () => UPD.install() }); }
+    else if (ev.type === 'error'){
+      if (updManual || prev.type === 'progress'){ toast('⚠ Aktualizacja nie powiodła się: ' + (ev.message || 'brak połączenia')); if ($('#updDlg').open) $('#updDlg').close(); }
+      updManual = false;
+    }
+    if (view === 'settings') renderSettings();
+  });
+  $('#updGo').addEventListener('click', () => {
+    if (updLast.type === 'ready') { UPD.install(); return; }
+    updLast = { ...updLast, type: 'progress', percent: 0 }; updOpen(); UPD.download();
+  });
+  $('#updLater').addEventListener('click', () => {
+    updDismissed = updLast.version; $('#updDlg').close();
+    if (updLast.type === 'progress') toast('Pobieram w tle – dam znać, gdy będzie gotowe');
+  });
+}
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+/* ======================= PALETA POLECEŃ ======================= */
+let cmdItems = [], cmdSel = 0;
+function openCmd(){ $('#cmdInput').value = ''; renderCmd(); $('#cmdDlg').showModal(); $('#cmdInput').focus(); }
+$('#openCmd').addEventListener('click', openCmd);
+function renderCmd(){
+  const q = $('#cmdInput').value.trim().toLowerCase();
+  const actions = [
+    ['➕', 'Nowy wydruk', () => openPrint(null)], ['📊', 'Pulpit', () => go('dashboard')], ['📋', 'Wydruki', () => go('prints')], ['🗂️', 'Zlecenia (tablica)', () => go('board')],
+    ['👥', 'Klienci', () => go('clients')], ['🧵', 'Filamenty', () => go('filaments')], ['🧮', 'Kalkulator wyceny', () => go('calc')], ['⚙️', 'Ustawienia', () => go('settings')],
+    ['➕', 'Nowy filament', () => openFil(null)], ['➕', 'Nowy klient', () => openClient(null)], ['💸', 'Pokaż niezapłacone', () => { go('prints'); $('#pStatus').value = 'unpaid'; renderPrints(); }],
+    ['🛟', 'Pobierz kopię zapasową', backup], ['🌓', 'Przełącz motyw jasny / ciemny', toggleTheme],
+  ].filter(a => !q || a[1].toLowerCase().includes(q)).map(a => ({ g: 'Akcje', ico: a[0], t: a[1], fn: a[2] }));
+  const prints = q ? db.prints.filter(p => [p.name, p.client, p.notes].join(' ').toLowerCase().includes(q)).slice(0, 8)
+    .map(p => ({ g: 'Wydruki', ico: '🧊', t: p.name, sub: `${p.client || '—'} · ${fmtDate(p.date)}`, fn: () => openPrint(p.id) })) : [];
+  const clients = q ? clientStats().filter(c => c.name.toLowerCase().includes(q)).slice(0, 5).map(c => ({ g: 'Klienci', ico: '👤', t: c.name, sub: `${c.n} zam.`, fn: () => openClient(c.name) })) : [];
+  cmdItems = [...prints, ...clients, ...actions]; cmdSel = 0;
+  let lastG = '';
+  $('#cmdList').innerHTML = cmdItems.map((it, i) => { const h = it.g !== lastG ? `<div class="cmd-group">${it.g}</div>` : ''; lastG = it.g;
+    return h + `<div class="cmd ${i === 0 ? 'sel' : ''}" data-i="${i}"><span>${it.ico}</span><span>${esc(it.t)}</span><small>${esc(it.sub || '')}</small></div>`; }).join('') || '<div class="muted" style="padding:14px">Nic nie znaleziono.</div>';
+}
+function runCmd(i){ const it = cmdItems[i]; if (!it) return; $('#cmdDlg').close(); it.fn(); }
+$('#cmdInput').addEventListener('input', renderCmd);
+$('#cmdInput').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); cmdSel = (cmdSel + (e.key === 'ArrowDown' ? 1 : -1) + cmdItems.length) % Math.max(1, cmdItems.length);
+    $$('.cmd').forEach(c => c.classList.toggle('sel', +c.dataset.i === cmdSel)); $(`.cmd[data-i="${cmdSel}"]`)?.scrollIntoView({ block: 'nearest' }); }
+  if (e.key === 'Enter'){ e.preventDefault(); runCmd(cmdSel); }
+});
+$('#cmdList').addEventListener('click', e => { const c = e.target.closest('.cmd'); if (c) runCmd(+c.dataset.i); });
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openCmd(); return; }
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.querySelector('dialog[open]');
+  if (typing) return;
+  if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); openPrint(null); }
+  if (e.key === '/'){ e.preventDefault(); openCmd(); }
+});
+
+/* ======================= RENDER ======================= */
+function renderBadges(){
+  const q = db.prints.filter(p => p.stage === 'queue' || p.stage === 'printing').length;
+  const debtors = new Set(db.prints.filter(p => p.status === 'unpaid' && !p.failed && p.client).map(p => p.client)).size;
+  const low = db.filaments.filter(f => filRemaining(f) < num(db.settings.lowStockG)).length;
+  const set = (id, n) => { const b = $(id); b.textContent = n; b.classList.toggle('hidden', !n); };
+  set('#bdgBoard', q); set('#bdgClients', debtors); set('#bdgFil', low);
+}
+function renderView(){
+  ({ dashboard: renderDashboard, prints: renderPrints, board: renderBoard, clients: renderClients, filaments: renderFilaments, calc: renderCalc, settings: renderSettings })[view]();
+}
+function renderAll(){
+  $('#clientList').innerHTML = clientStats().map(c => c.name).sort((a, b) => a.localeCompare(b, 'pl')).map(c => `<option value="${esc(c)}">`).join('');
+  fillFilSelects(); renderBadges(); renderView();
+}
+
+/* =====================================================================
+   CHMURA (Supabase) – konto, pracownia/zespół i synchronizacja
+   Dane dalej zapisują się najpierw na urządzeniu (działa bez internetu);
+   po zalogowaniu każda zmiana leci do chmury, a zmiany z innych urządzeń
+   i od osób z zespołu pobierają się same (co 20 s i po powrocie do okna).
+   Każdy wydruk / filament / klient / ustawienia to osobny rekord – dwie osoby
+   mogą zmieniać różne rzeczy jednocześnie bez nadpisywania się nawzajem.
+   ===================================================================== */
+var CLOUD_URL = 'https://bgljqqypotonizvljtxj.supabase.co';   // np. https://abcdefgh.supabase.co
+var CLOUD_KEY = 'sb_publishable_tzy6EREp7KSTz6ENySU_bw_VAN2SJbI';   // klucz „publishable” / „anon” (publiczny – dane chronią zasady RLS w bazie)
+var CKEY = 'wydrukowo-cloud';
+var LOCAL_SETTINGS = ['theme', 'printerEnergy'];         // tych ustawień nie synchronizujemy (każde urządzenie ma swoje)
+var cs = null, cloudWs = [], cloudBusy = false, cloudAgain = false, cloudTimer = null, cloudStatus = { t: 'off', msg: '' };
+
+function cloudConfigured(){ return !!(CLOUD_URL && CLOUD_KEY); }
+function cloudOn(){ return !!(cloudConfigured() && cs && cs.session && cs.ws); }
+function csLoad(){ try { cs = JSON.parse(localStorage.getItem(CKEY)) || {}; } catch { cs = {}; } cs.shadow = cs.shadow || {}; }
+function csSave(){ try { localStorage.setItem(CKEY, JSON.stringify(cs)); } catch {} }
+
+// stabilny zapis JSON (posortowane klucze) – baza przestawia kolejność pól, a my porównujemy treść
+function canon(v){
+  if (Array.isArray(v)) return '[' + v.map(x => x === undefined ? 'null' : canon(x)).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).filter(k => v[k] !== undefined && typeof v[k] !== 'function').sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+  const s = JSON.stringify(v); return s === undefined ? 'null' : s;
+}
+function hsh(str){ let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++){ const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
+const hashOf = data => hsh(canon(data));
+
+// wszystkie dane jako rekordy  „rodzaj:id” → { kind, id, data }
+function cloudRecords(){
+  const m = new Map(); let fixed = false;
+  for (const [arr, kind] of [[db.prints, 'print'], [db.filaments, 'filament']])
+    for (const r of arr){ if (!r.id){ r.id = uid(); fixed = true; } m.set(kind + ':' + r.id, { kind, id: String(r.id), data: r }); }
+  for (const name in db.clients) m.set('client:' + name, { kind: 'client', id: name, data: db.clients[name] });
+  const st = { ...db.settings }; LOCAL_SETTINGS.forEach(k => delete st[k]);
+  m.set('settings:main', { kind: 'settings', id: 'main', data: st });
+  m.set('meta:main', { kind: 'meta', id: 'main', data: { receiptSeq: num(db.receiptSeq) } });
+  if (fixed) persist();
+  return m;
+}
+function cloudApply(row){
+  const { kind, id, data, deleted } = row;
+  if (kind === 'print' || kind === 'filament'){
+    const arr = kind === 'print' ? db.prints : db.filaments;
+    const i = arr.findIndex(x => String(x.id) === id);
+    if (deleted){ if (i >= 0) arr.splice(i, 1); }
+    else { const rec = migrateOne(kind, { ...data, id: data.id ?? id }); if (i >= 0) arr[i] = rec; else arr.push(rec); }
+  } else if (kind === 'client'){
+    if (deleted) delete db.clients[id]; else db.clients[id] = data || {};
+  } else if (kind === 'settings' && !deleted){
+    const keep = {}; LOCAL_SETTINGS.forEach(k => keep[k] = db.settings[k]);
+    db.settings = { ...DEF, ...data, ...keep };
+  } else if (kind === 'meta' && !deleted){
+    db.receiptSeq = Math.max(num(db.receiptSeq), num(data?.receiptSeq));
+  }
+}
+function migrateOne(kind, r){ const t = migrate({ [kind === 'print' ? 'prints' : 'filaments']: [r] }); return (kind === 'print' ? t.prints : t.filaments)[0]; }
+
+/* ---- połączenie z Supabase (bez dodatkowych bibliotek) ---- */
+async function cFetch(path, { method = 'GET', body, auth = true, headers = {} } = {}){
+  if (auth) await cEnsureToken();
+  const h = { apikey: CLOUD_KEY, 'Content-Type': 'application/json', ...headers };
+  if (auth && cs.session) h.Authorization = 'Bearer ' + cs.session.access_token;
+  let r;
+  try { r = await fetch(CLOUD_URL + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) }); }
+  catch { throw new Error('Brak połączenia z internetem'); }
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch {}
+  if (!r.ok){
+    if (r.status === 401 && auth && cs.session){ cs.session.expires_at = 0; }
+    throw new Error(cErr(j, r.status));
+  }
+  return j;
+}
+function cErr(j, status){
+  const m = (j && (j.msg || j.message || j.error_description || j.error)) || ('Błąd ' + status);
+  const pl = { 'Invalid login credentials': 'Zły e-mail lub hasło', 'User already registered': 'To konto już istnieje – zaloguj się',
+    'Email not confirmed': 'Najpierw potwierdź e-mail (link w skrzynce)', 'Password should be at least 6 characters': 'Hasło musi mieć min. 6 znaków',
+    'Signup requires a valid password': 'Podaj hasło', 'Unable to validate email address: invalid format': 'Niepoprawny adres e-mail' };
+  for (const k in pl) if (String(m).includes(k)) return pl[k];
+  if (/rate limit/i.test(m)) return 'Za dużo prób – odczekaj chwilę';
+  return String(m);
+}
+function cSetSession(s){
+  cs.session = { access_token: s.access_token, refresh_token: s.refresh_token,
+    expires_at: s.expires_at || Math.floor(Date.now() / 1000) + (s.expires_in || 3600), user: { id: s.user?.id, email: s.user?.email } };
+  csSave();
+}
+async function cEnsureToken(){
+  if (!cs.session) throw new Error('Nie zalogowano');
+  if (cs.session.expires_at - 60 > Date.now() / 1000) return;
+  const r = await fetch(CLOUD_URL + '/auth/v1/token?grant_type=refresh_token', { method: 'POST',
+    headers: { apikey: CLOUD_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: cs.session.refresh_token }) })
+    .catch(() => { throw new Error('Brak połączenia z internetem'); });
+  const j = await r.json().catch(() => null);
+  if (!r.ok){
+    if (r.status >= 400 && r.status < 500){ cs.session = null; csSave(); renderCloud(); throw new Error('Sesja wygasła – zaloguj się ponownie'); }
+    throw new Error(cErr(j, r.status));
+  }
+  cSetSession(j);
+}
+
+/* ---- konto ---- */
+async function cAuth(kind){
+  const email = $('#ceEmail').value.trim(), password = $('#cePass').value;
+  if (!email || !password) return toast('Wpisz e-mail i hasło');
+  const btns = $$('#cloudBox button'); btns.forEach(b => b.disabled = true);
+  try {
+    const j = await cFetch(kind === 'signup' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email, password } });
+    if (!j || !j.access_token){ toast('Konto założone – kliknij link w e-mailu, a potem zaloguj się tutaj'); return; }
+    cSetSession(j);
+    await cLoadWs();
+    if (!cloudWs.length){ const w = await cFetch('/rest/v1/rpc/create_workspace', { method: 'POST', body: { p_name: (db.settings.shopName || 'Moja pracownia') } }); await cLoadWs(); cs.ws = w.id; }
+    else cs.ws = cloudWs.find(w => w.owner === cs.session.user.id)?.id || cloudWs[0].id;
+    cs.cursor = null; cs.shadow = {}; csSave();
+    toast(kind === 'signup' ? 'Konto założone ✓ – dane wysyłają się do chmury' : 'Zalogowano ✓ – łączę dane z chmurą');
+    renderCloud(); await cloudSync();
+  } catch (e){ toast('⚠ ' + e.message); }
+  finally { btns.forEach(b => b.disabled = false); }
+}
+async function cLogout(){
+  if (!confirm('Wylogować z chmury?\nDane zostają na tym urządzeniu, ale przestaną się synchronizować.')) return;
+  try { await cFetch('/auth/v1/logout', { method: 'POST' }); } catch {}
+  cs = { shadow: {} }; csSave(); cloudWs = []; cStatus('off'); renderCloud(); toast('Wylogowano z chmury');
+}
+
+/* ---- pracownie / zespół ---- */
+async function cLoadWs(){
+  cloudWs = await cFetch('/rest/v1/workspaces?select=id,name,owner,join_code,members(user_id,email,role)&order=created_at') || [];
+  cloudWs.loadedAt = Date.now();
+}
+async function cSwitchWs(id, askCopy){
+  if (id === cs.ws) return;
+  await cloudSync();                                    // najpierw wyślij wszystko z obecnej pracowni
+  const keepLocal = askCopy && (db.prints.length || db.filaments.length || Object.keys(db.clients).length) &&
+    confirm('Skopiować Twoje obecne wydruki, filamenty i klientów do tej pracowni?\n\nOK – zespół zobaczy też Twoje dane\nAnuluj – zobaczysz tylko dane zespołu (Twoje zostają w Twojej pracowni w chmurze)');
+  if (!keepLocal){ const keep = {}; LOCAL_SETTINGS.forEach(k => keep[k] = db.settings[k]); db = migrate({ settings: keep }); persist(); }
+  cs.ws = id; cs.cursor = null; cs.shadow = {}; csSave();
+  renderAll(); renderCloud(); await cloudSync();
+}
+async function cJoin(){
+  const code = $('#cJoinCode').value.trim(); if (!code) return toast('Wpisz kod zaproszenia');
+  try {
+    const w = await cFetch('/rest/v1/rpc/join_workspace', { method: 'POST', body: { p_code: code } });
+    await cLoadWs(); toast('Dołączono do „' + w.name + '” ✓');
+    await cSwitchWs(w.id, true);
+  } catch (e){ toast('⚠ ' + e.message); }
+}
+async function cRename(){
+  const name = $('#cWsName').value.trim(); if (!name) return;
+  try { await cFetch('/rest/v1/workspaces?id=eq.' + cs.ws, { method: 'PATCH', body: { name } }); await cLoadWs(); renderCloud(); toast('Zmieniono nazwę'); }
+  catch (e){ toast('⚠ ' + e.message); }
+}
+async function cNewCode(){
+  if (!confirm('Utworzyć nowy kod zaproszenia? Stary przestanie działać (osoby już w zespole zostają).')) return;
+  try { await cFetch('/rest/v1/rpc/new_join_code', { method: 'POST', body: { ws: cs.ws } }); await cLoadWs(); renderCloud(); }
+  catch (e){ toast('⚠ ' + e.message); }
+}
+async function cRemoveMember(userId, self){
+  if (!confirm(self ? 'Opuścić ten zespół? Stracisz dostęp do jego danych.' : 'Usunąć tę osobę z zespołu?')) return;
+  try {
+    await cFetch(`/rest/v1/members?workspace_id=eq.${cs.ws}&user_id=eq.${userId}`, { method: 'DELETE' });
+    await cLoadWs();
+    if (self){
+      let mine = cloudWs.find(w => w.owner === cs.session.user.id);
+      if (!mine){ await cFetch('/rest/v1/rpc/create_workspace', { method: 'POST', body: { p_name: 'Moja pracownia' } }); await cLoadWs(); mine = cloudWs.find(w => w.owner === cs.session.user.id); }
+      cs.ws = null; await cSwitchWs(mine.id, false); toast('Opuszczono zespół');
+    } else { renderCloud(); toast('Usunięto z zespołu'); }
+  } catch (e){ toast('⚠ ' + e.message); }
+}
+
+/* ---- synchronizacja ---- */
+async function cPush(){
+  const recs = cloudRecords(), rows = [], newHash = {};
+  for (const [key, r] of recs){ const h = hashOf(r.data); if (cs.shadow[key] !== h){ rows.push({ workspace_id: cs.ws, kind: r.kind, id: r.id, data: r.data, deleted: false }); newHash[key] = h; } }
+  for (const key in cs.shadow) if (!recs.has(key)){ const i = key.indexOf(':'); rows.push({ workspace_id: cs.ws, kind: key.slice(0, i), id: key.slice(i + 1), data: null, deleted: true }); newHash[key] = null; }
+  for (let i = 0; i < rows.length; i += 40){
+    const part = rows.slice(i, i + 40);
+    await cFetch('/rest/v1/items?on_conflict=workspace_id,kind,id', { method: 'POST', body: part, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+    for (const r of part){ const k = r.kind + ':' + r.id; if (newHash[k] === null) delete cs.shadow[k]; else cs.shadow[k] = newHash[k]; }
+    csSave();
+  }
+  return rows.length;
+}
+async function cPull(initial){
+  const since = cs.cursor ? new Date(new Date(cs.cursor).getTime() - 120000).toISOString() : null;   // 2 min zapasu na równoczesne zapisy
+  const recs = cloudRecords(); let changed = 0, offset = 0, maxTs = cs.cursor;
+  for (;;){
+    const rows = await cFetch(`/rest/v1/items?select=kind,id,data,deleted,updated_at&workspace_id=eq.${cs.ws}` +
+      (since ? `&updated_at=gt.${encodeURIComponent(since)}` : '') + `&order=updated_at.asc&limit=500&offset=${offset}`);
+    for (const row of rows){
+      const key = row.kind + ':' + row.id, local = recs.get(key);
+      const localH = local ? hashOf(local.data) : undefined, dirty = !initial && localH !== cs.shadow[key];
+      if (!maxTs || row.updated_at > maxTs) maxTs = row.updated_at;
+      if (row.deleted){
+        if (local && (initial || !dirty)){ cloudApply(row); changed++; }
+        if (!local || initial || !dirty) delete cs.shadow[key];
+        continue;
+      }
+      const h = hashOf(row.data);
+      if (h === localH){ cs.shadow[key] = h; continue; }
+      if (!local || initial || !dirty){ cloudApply(row); cs.shadow[key] = h; changed++; }
+    }
+    if (rows.length < 500) break;
+    offset += rows.length;
+  }
+  cs.cursor = maxTs; csSave();
+  if (changed){ persist(); renderAll(); applyTheme(); }
+  return changed;
+}
+async function cloudSync(){
+  if (!cloudOn()) return;
+  if (cloudBusy){ cloudAgain = true; return; }
+  cloudBusy = true; cStatus('sync');
+  try {
+    const first = !cs.cursor;
+    let got = 0;
+    if (first) got += await cPull(true);                // nowe urządzenie / pracownia: najpierw pobierz z chmury
+    await cPush();
+    got += await cPull(false);
+    cStatus('ok');
+    if (first && got) toast('Pobrano dane z chmury ✓');
+  } catch (e){ cStatus('err', e.message); }
+  finally { cloudBusy = false; if (cloudAgain){ cloudAgain = false; cloudSchedule(300); } }
+}
+function cloudSchedule(ms = 1500){ clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudSync, ms); }
+
+/* ---- wygląd ---- */
+function cStatus(t, msg = ''){
+  cloudStatus = { t, msg, at: t === 'ok' ? new Date() : cloudStatus.at };
+  const chip = $('#cloudChip');
+  chip.classList.toggle('hidden', !cloudConfigured());
+  chip.className = 'cloud-chip ' + (cloudConfigured() ? '' : 'hidden ') + ({ ok: 'ok', sync: 'sync', err: 'err' }[t] || '');
+  const txt = cStatusText(); $('#cloudChipTxt').textContent = txt; chip.title = msg || txt;
+  const line = $('#cStatusLine'); if (line) line.textContent = txt + (t === 'err' && msg ? ' – ' + msg : '');
+}
+function cStatusText(){
+  const s = cloudStatus;
+  if (!cloudOn()) return 'Chmura: niezalogowano';
+  if (s.t === 'sync') return 'Synchronizuję…';
+  if (s.t === 'err') return navigator.onLine ? 'Błąd synchronizacji' : 'Offline – wyślę później';
+  if (s.t === 'ok') return 'Zsynchronizowano ' + s.at.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+  return 'Chmura';
+}
+function renderCloud(){
+  const box = $('#cloudBox'); if (!box) return;
+  if (!cs) csLoad();
+  cloudWs = cloudWs || [];
+  if (!cloudConfigured()){ box.innerHTML = '<p class="muted" style="margin:0">Chmura nie jest jeszcze skonfigurowana w tej wersji programu.</p>'; return; }
+  if (!cs.session){
+    box.innerHTML = `<p class="muted" style="margin-top:0">Zaloguj się, a dane będą się same synchronizować między komputerami, laptopem i telefonem. Możesz też zaprosić inne osoby do wspólnej pracowni.</p>
+      <div class="fg"><label class="f">E-mail<input id="ceEmail" type="email" autocomplete="username"></label>
+      <label class="f">Hasło (min. 6 znaków)<input id="cePass" type="password" autocomplete="current-password"></label></div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" data-c="login">Zaloguj się</button><button class="btn" data-c="signup">Załóż konto</button></div>
+      <p class="hint">Dane dalej zapisują się też na tym urządzeniu, więc program działa bez internetu – zmiany wyślą się, gdy wróci połączenie.</p>`;
+    return;
+  }
+  const me = cs.session.user, w = cloudWs.find(x => x.id === cs.ws) || { name: '…', members: [], join_code: '…' };
+  const owner = w.owner === me.id, members = (w.members || []).slice().sort((a, b) => (b.role === 'owner') - (a.role === 'owner'));
+  box.innerHTML = `
+    <div class="row" style="align-items:center"><span>Zalogowano jako <b>${esc(me.email)}</b></span><div class="spacer"></div>
+      <button class="btn sm" data-c="sync">⟳ Synchronizuj teraz</button><button class="btn sm ghost" data-c="logout">Wyloguj</button></div>
+    <p class="hint" id="cStatusLine" style="margin-top:4px"></p>
+    <div class="cl-sec">
+      <div class="fg">
+        ${cloudWs.length > 1 ? `<label class="f">Pracownia<select id="cWsSel">${cloudWs.map(x => `<option value="${x.id}" ${x.id === cs.ws ? 'selected' : ''}>${esc(x.name)}${x.owner === me.id ? '' : ' (zespół)'}</option>`).join('')}</select></label>` : ''}
+        ${owner ? `<label class="f">Nazwa pracowni<div class="row" style="flex-wrap:nowrap"><input id="cWsName" value="${esc(w.name)}"><button class="btn sm" data-c="rename">Zapisz</button></div></label>`
+                : `<label class="f">Pracownia<input value="${esc(w.name)}" disabled></label>`}
+      </div>
+      <div class="muted" style="font-size:13px;margin-top:10px">Osoby z dostępem (${members.length}):</div>
+      <div class="cl-members">${members.map(m => `<span>${m.role === 'owner' ? '👑 ' : ''}${esc(m.email || 'bez e-maila')}${m.user_id === me.id ? ' (Ty)' : ''}${owner && m.user_id !== me.id ? ` <a href="#" data-c="kick" data-u="${m.user_id}" title="Usuń z zespołu">✕</a>` : ''}</span>`).join('')}</div>
+      ${!owner ? `<button class="btn sm ghost" data-c="leave">Opuść ten zespół</button>` : ''}
+    </div>
+    <div class="cl-sec">
+      <b>Zaproś do zespołu</b>
+      <p class="muted" style="margin:4px 0 10px;font-size:13px">Druga osoba instaluje program, zakłada konto i wpisuje ten kod w „Dołącz do zespołu”. Zobaczy i będzie mogła zmieniać wszystkie dane tej pracowni.</p>
+      <div class="row" style="align-items:center"><span class="cl-code">${esc(w.join_code)}</span><button class="btn sm" data-c="copy">Kopiuj kod</button>${owner ? '<button class="btn sm ghost" data-c="newcode">Nowy kod</button>' : ''}</div>
+    </div>
+    <div class="cl-sec">
+      <b>Dołącz do zespołu</b>
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="cJoinCode" placeholder="Kod od właściciela, np. 4F9A21C0" style="max-width:260px;text-transform:uppercase"><button class="btn" data-c="join">Dołącz</button></div>
+    </div>`;
+  cStatus(cloudStatus.t, cloudStatus.msg);
+  if (cs.session && (!cloudWs.loadedAt || Date.now() - cloudWs.loadedAt > 30000)) cLoadWs().then(() => { if (view === 'settings') renderCloud(); }).catch(() => {});
+}
+$('#cloudBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-c]'); if (!b) return; e.preventDefault();
+  const a = b.dataset.c;
+  if (a === 'login' || a === 'signup') cAuth(a);
+  else if (a === 'logout') cLogout();
+  else if (a === 'sync') cloudSync();
+  else if (a === 'rename') cRename();
+  else if (a === 'newcode') cNewCode();
+  else if (a === 'join') cJoin();
+  else if (a === 'leave') cRemoveMember(cs.session.user.id, true);
+  else if (a === 'kick') cRemoveMember(b.dataset.u, false);
+  else if (a === 'copy'){ const code = (cloudWs.find(x => x.id === cs.ws) || {}).join_code || ''; navigator.clipboard?.writeText(code).then(() => toast('Skopiowano kod: ' + code), () => toast('Kod: ' + code)); }
+});
+$('#cloudBox').addEventListener('change', e => { if (e.target.id === 'cWsSel') cSwitchWs(e.target.value, false).catch(err => toast('⚠ ' + err.message)); });
+$('#cloudBox').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'cePass' || e.target.id === 'ceEmail')) cAuth('login'); if (e.key === 'Enter' && e.target.id === 'cJoinCode') cJoin(); });
+$('#cloudChip').addEventListener('click', () => { go('settings'); setTimeout(() => $('#cloudCard').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); });
+
+csLoad();
+cloudKick = () => { if (cloudOn()) cloudSchedule(); };
+cStatus(cloudOn() ? 'idle' : 'off');
+if (cloudConfigured()){
+  if (cloudOn()) cloudSchedule(800);
+  setInterval(() => { if (cloudOn() && document.visibilityState === 'visible' && navigator.onLine) cloudSync(); }, 20000);
+  window.addEventListener('focus', () => cloudKick());
+  window.addEventListener('online', () => cloudKick());
+}
+
+applyTheme();
+go(view);
+renderAll();
+initFs();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wydrukowo.pl – darmowy program do spisu wydruków 3D</title>
+<meta name="description" content="Darmowy program dla osób drukujących w 3D: zlecenia, klienci, koszty filamentu i prądu, zysk, paragony na drukarkę termiczną, chmura i praca w zespole.">
+<meta property="og:title" content="wydrukowo.pl – spis wydruków 3D">
+<meta property="og:description" content="Zlecenia, klienci, koszty i zysk z druku 3D w jednym miejscu. Za darmo.">
+<meta property="og:image" content="img/pulpit.png">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--bg:#07090d;--card:#10141c;--line:#1f2533;--ink:#eaedf3;--muted:#9aa3b5;--accent:#7c5cff;--accent2:#22d3ee;--grad:linear-gradient(135deg,#7c5cff,#22d3ee);--good:#34d399}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.glow{position:fixed;inset:-30vh -10vw auto;height:90vh;background:radial-gradient(closest-side,rgba(124,92,255,.22),transparent),radial-gradient(closest-side at 75% 40%,rgba(34,211,238,.14),transparent);pointer-events:none;z-index:-1}
+nav{display:flex;align-items:center;gap:14px;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.logo img{width:34px;height:34px}
+nav .sp{flex:1}
+nav a.l{color:var(--muted);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:0 12px 40px rgba(124,92,255,.4)}
+.btn.primary:hover{box-shadow:0 16px 50px rgba(124,92,255,.55)}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:11px}
+.btn small{display:block;font-weight:500;font-size:12px;opacity:.85;line-height:1.2}
+.hero{text-align:center;padding:60px 0 30px}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;background:rgba(16,20,28,.6)}
+.pill b{color:var(--good)}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.08;margin:20px auto 16px;max-width:860px;letter-spacing:-.02em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 auto 30px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.meta{color:var(--muted);font-size:13px;margin-top:14px}
+.shot{margin:50px auto 0;border-radius:18px;border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(124,92,255,.15);max-width:1100px}
+.shot img{display:block;width:100%;height:auto}
+section{padding:80px 0}
+h2{font-size:clamp(28px,4vw,40px);text-align:center;margin:0 0 12px;letter-spacing:-.01em}
+.sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.f{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(16,20,28,.9),rgba(16,20,28,.5))}
+.f .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(124,92,255,.14);margin-bottom:14px}
+.f h3{margin:0 0 6px;font-size:18px}
+.f p{margin:0;color:var(--muted);font-size:15px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.gal img{display:block;width:100%;height:auto;cursor:zoom-in}
+.gal figcaption{padding:12px 16px;color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card);position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:14px}
+.step h3{margin:6px 0;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+kbd,code{font:13px ui-monospace,Consolas,monospace;background:#1a2030;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.faq{max-width:780px;margin:0 auto}
+details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--muted);font-weight:400}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+.final{text-align:center;padding:70px 24px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle at 50% 0,rgba(124,92,255,.25),transparent 60%),var(--card)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:9;cursor:zoom-out;padding:20px}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:100%;border-radius:12px}
+@media (max-width:720px){.gal{grid-template-columns:1fr}nav a.l{display:none}section{padding:56px 0}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><img src="img/icon.png" alt="">wydrukowo.pl</a>
+    <div class="sp"></div>
+    <a class="l" href="#funkcje">Funkcje</a>
+    <a class="l" href="#instalacja">Instalacja</a>
+    <a class="l" href="#pytania">Pytania</a>
+    <a class="btn sm primary dl" href="https://github.com/doester1/wydrukowo-aktualizacje/releases/latest/download/wydrukowo.pl-Setup.exe">Pobierz</a>
+  </nav>
+
+  <header class="hero">
+    <span class="pill"><b>●</b> Za darmo · Windows 10 / 11 · <span class="ver">najnowsza wersja</span></span>
+    <h1>Twoje wydruki 3D <span>policzone co do grosza</span></h1>
+    <p class="lead">Zlecenia, klienci, filamenty i zysk w jednym programie. Sam wylicza koszt filamentu, prądu i zużycia drukarki, podpowiada cenę i drukuje paragony.</p>
+    <div class="ctas">
+      <a class="btn primary dl" href="https://github.com/doester1/wydrukowo-aktualizacje/releases/latest/download/wydrukowo.pl-Setup.exe">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+        <span>Pobierz dla Windows<small class="size">instalator .exe</small></span></a>
+      <a class="btn" href="app/"><span>Otwórz w przeglądarce<small>także na telefonie</small></span></a>
+    </div>
+    <div class="meta">Bez reklam i bez rejestracji. Działa bez internetu. Aktualizuje się sam.</div>
+    <div class="shot"><img src="img/pulpit.png" alt="Pulpit programu wydrukowo.pl: zysk, przychód, koszty i wykres miesięczny" width="1440" height="900"></div>
+  </header>
+
+  <section id="funkcje">
+    <h2>Wszystko, czego potrzebuje drukarnia 3D</h2>
+    <p class="sub">Dla hobbystów, którzy sprzedają wydruki, i dla małych pracowni, które chcą wiedzieć, ile naprawdę zarabiają.</p>
+    <div class="grid">
+      <div class="f"><div class="ic">💰</div><h3>Koszt i zysk</h3><p>Filament z odpadem, prąd, zużycie drukarki i dodatki. Od razu widzisz koszt, marżę i sugerowaną cenę.</p></div>
+      <div class="f"><div class="ic">📋</div><h3>Tablica zleceń</h3><p>Przeciągaj zlecenia między „Do zrobienia”, „W druku”, „Gotowe” i „Wydane”. Terminy i zaległe płatności na oku.</p></div>
+      <div class="f"><div class="ic">👥</div><h3>Klienci</h3><p>Historia zamówień, ile kto zapłacił i kto jeszcze wisi pieniądze. Jednym klikiem paragon z zaległościami.</p></div>
+      <div class="f"><div class="ic">🧵</div><h3>Magazyn filamentu</h3><p>Ile zostało na każdej szpuli, ostrzeżenia o kończącym się materiale i średnia cena za kilogram.</p></div>
+      <div class="f"><div class="ic">🧾</div><h3>Paragony i PDF</h3><p>Potwierdzenia PDF dla klienta oraz mini-paragony na drukarkę termiczną Bluetooth (MX06 i podobne „kotki”).</p></div>
+      <div class="f"><div class="ic">☁️</div><h3>Chmura i zespół</h3><p>Te same dane na komputerze, laptopie i telefonie. Zaproś wspólników kodem i pracujcie na jednej bazie.</p></div>
+      <div class="f"><div class="ic">📈</div><h3>Statystyki</h3><p>Wykres 12 miesięcy, cel miesięczny z prognozą, najlepsi klienci, eksport do Excela.</p></div>
+      <div class="f"><div class="ic">🔒</div><h3>Twoje dane są Twoje</h3><p>Dane zapisują się na Twoim komputerze, z codzienną kopią zapasową. Chmura jest opcjonalna.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Zobacz, jak wygląda</h2>
+    <p class="sub">Nowoczesny, ciemny lub jasny wygląd. Skróty klawiszowe i wyszukiwarka (Ctrl+K) do wszystkiego.</p>
+    <div class="gal">
+      <figure><img src="img/zlecenia.png" alt="Tablica zleceń" loading="lazy"><figcaption>Tablica zleceń – od kolejki do wydania</figcaption></figure>
+      <figure><img src="img/wydruki.png" alt="Lista wydruków" loading="lazy"><figcaption>Lista wydruków z kosztem i zyskiem każdego</figcaption></figure>
+      <figure><img src="img/filamenty.png" alt="Filamenty" loading="lazy"><figcaption>Magazyn filamentu</figcaption></figure>
+      <figure><img src="img/paragon.png" alt="Paragon termiczny" loading="lazy"><figcaption>Paragon na drukarkę termiczną</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="instalacja">
+    <h2>Instalacja w minutę</h2>
+    <p class="sub">Program jest darmowy i nie ma płatnego certyfikatu, dlatego Windows przy pierwszym uruchomieniu może pokazać ostrzeżenie.</p>
+    <div class="steps">
+      <div class="step"><h3>Pobierz</h3><p>Kliknij <b>Pobierz dla Windows</b> i otwórz plik <code>wydrukowo.pl-Setup.exe</code>.</p></div>
+      <div class="step"><h3>Ominij ostrzeżenie</h3><p>Jeśli pojawi się „System Windows ochronił komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b>.</p></div>
+      <div class="step"><h3>Zainstaluj</h3><p>Przejdź przez instalator. Skrót <b>wydrukowo.pl</b> pojawi się na pulpicie i w menu Start.</p></div>
+      <div class="step"><h3>Gotowe</h3><p>Nowe wersje program pobiera sam – wystarczy kliknąć „Pobierz i zainstaluj”, gdy się pojawią.</p></div>
+    </div>
+  </section>
+
+  <section id="pytania">
+    <h2>Pytania</h2>
+    <p class="sub">Najczęstsze wątpliwości.</p>
+    <div class="faq">
+      <details><summary>Czy to naprawdę za darmo?</summary><p>Tak. Bez reklam, bez limitów wydruków i bez płatnej wersji.</p></details>
+      <details><summary>Gdzie są zapisane moje dane?</summary><p>Na Twoim komputerze, w folderze <code>Dokumenty\wydrukowo</code>, plus codzienna kopia zapasowa (30 ostatnich dni). Jeśli włączysz chmurę, dane są też na serwerze i widzisz je tylko Ty oraz osoby, które zaprosisz.</p></details>
+      <details><summary>Czy muszę zakładać konto?</summary><p>Nie. Program działa w pełni bez konta i bez internetu. Konto jest potrzebne tylko do synchronizacji między urządzeniami i pracy w zespole.</p></details>
+      <details><summary>Czy działa na telefonie lub Macu?</summary><p>Instalator jest dla Windows. Na telefonie, Macu i Linuksie użyj <a href="app/">wersji w przeglądarce</a> – po zalogowaniu do chmury zobaczysz tam te same dane.</p></details>
+      <details><summary>Jaką drukarkę termiczną obsługuje?</summary><p>Małe drukarki Bluetooth typu „kotek” (MX06, MX05, GB01, GT01 i podobne) z papierem 57 mm. Program sam ją znajdzie. Działa też w przeglądarce Chrome lub Edge.</p></details>
+      <details><summary>Windows ostrzega przed programem – czy jest bezpieczny?</summary><p>Ostrzeżenie pojawia się przy każdym programie bez płatnego certyfikatu wydawcy. Instalator pobierasz bezpośrednio z GitHuba, a każda wersja jest opisana na <a href="https://github.com/doester1/wydrukowo-aktualizacje/releases">stronie wydań</a>.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2>Zacznij liczyć zysk z druku 3D</h2>
+      <p class="sub" style="margin-bottom:28px">Darmowe pobieranie, gotowe w minutę.</p>
+      <a class="btn primary dl" href="https://github.com/doester1/wydrukowo-aktualizacje/releases/latest/download/wydrukowo.pl-Setup.exe">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+        <span>Pobierz dla Windows<small class="size">instalator .exe</small></span></a>
+      <div class="meta"><a href="https://github.com/doester1/wydrukowo-aktualizacje/releases">Lista zmian i starsze wersje</a></div>
+    </div>
+  </section>
+
+  <footer>© <span id="y">2026</span> wydrukowo.pl · darmowy program do spisu wydruków 3D</footer>
+</div>
+<div id="lb"><img alt=""></div>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+// numer najnowszej wersji i rozmiar instalatora z GitHuba
+fetch('https://api.github.com/repos/doester1/wydrukowo-aktualizacje/releases/latest').then(r => r.ok ? r.json() : null).then(r => {
+  if (!r) return;
+  const v = String(r.tag_name || '').replace(/^v/, ''), a = (r.assets || []).find(x => x.name === 'wydrukowo.pl-Setup.exe');
+  const d = new Date(r.published_at).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.querySelectorAll('.ver').forEach(e => e.textContent = 'wersja ' + v + ' z ' + d);
+  if (a) document.querySelectorAll('.size').forEach(e => e.textContent = 'wersja ' + v + ' · ' + Math.round(a.size / 1048576) + ' MB');
+}).catch(() => {});
+// powiększanie zrzutów ekranu
+const lb = document.getElementById('lb');
+document.querySelectorAll('.gal img, .shot img').forEach(i => i.addEventListener('click', () => { lb.querySelector('img').src = i.src; lb.classList.add('on'); }));
+lb.addEventListener('click', () => lb.classList.remove('on'));
+</script>
+</body>
+</html>
