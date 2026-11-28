@@ -69,7 +69,9 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
 .don{display:flex;align-items:center;gap:28px;padding:36px;border-radius:24px;border:1px solid rgba(244,114,182,.35);background:linear-gradient(135deg,rgba(244,114,182,.12),rgba(124,92,255,.12))}
 .don p{color:var(--muted);margin:0}
 .don .heart{font-size:46px;flex:none}
-.don .btn{flex:none;background:linear-gradient(135deg,#f472b6,#7c5cff);box-shadow:0 12px 40px rgba(244,114,182,.35)}
+.bc-badge{flex:none;display:block;transition:transform .15s}
+.bc-badge:hover{transform:translateY(-2px)}
+.bc-badge img{display:block;width:260px;max-width:100%;height:auto}
 .donate{padding-top:0}
 @media (max-width:720px){.don{flex-direction:column;text-align:center}.don h2{text-align:center!important}}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:9;cursor:zoom-out;padding:20px}
@@ -162,7 +164,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
         <h2 style="text-align:left;margin-bottom:8px">Wesprzyj projekt</h2>
         <p>wydrukowo.pl jest darmowe, bez reklam i bez limitów. Jeśli program oszczędza Ci czas albo pomaga zarabiać na druku 3D, możesz postawić twórcy kawę. Każde wsparcie idzie na utrzymanie chmury i nowe funkcje.</p>
       </div>
-      <a class="btn primary don-link" target="_blank" rel="noopener">❤️ Wesprzyj</a>
+      <a class="don-link bc-badge" target="_blank" rel="noopener"><img src="https://buycoffee.to/static/img/share/share-button-primary--pl.png" width="351" height="92" alt="Postaw kawę dla Wydrukowo na buycoffee.to"></a>
     </div>
   </section>
 
