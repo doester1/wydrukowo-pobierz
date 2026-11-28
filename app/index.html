@@ -40,6 +40,12 @@ nav .badge{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;borde
 .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 .cloud-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-align:left}
 .cloud-chip:hover{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.donate-chip{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:600;text-decoration:none;color:var(--ink);
+  background:linear-gradient(135deg,rgba(244,114,182,.16),rgba(124,92,255,.16));border:1px solid rgba(244,114,182,.35)}
+.donate-chip:hover{border-color:#f472b6;box-shadow:0 0 18px rgba(244,114,182,.25)}
+.alert.love .dot{background:#f472b6;box-shadow:0 0 12px #f472b6}
+.alert .btn + .btn{margin-left:6px}
+a.btn{text-decoration:none}
 .cdot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
 .cloud-chip.ok .cdot{background:var(--good);box-shadow:0 0 10px var(--good)}
 .cloud-chip.sync .cdot{background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation:blink 1s infinite}
@@ -330,6 +336,7 @@ section > .card + .card{margin-top:16px}
     <button data-view="settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ustawienia</button>
   </nav>
   <div class="side-foot">
+    <a class="donate-chip hidden" id="donateBtn" target="_blank" rel="noopener">❤️ Wesprzyj projekt</a>
     <button class="cloud-chip hidden" id="cloudChip" type="button"><span class="cdot"></span><span id="cloudChipTxt">Chmura</span></button>
     <div class="kbd"><kbd>Ctrl</kbd>+<kbd>K</kbd> szukaj i akcje<br><kbd>N</kbd> nowy wydruk</div>
     <button class="btn ghost sm" id="themeBtn"></button>
@@ -471,6 +478,11 @@ section > .card + .card{margin-top:16px}
         </div>
       </div>
     </form>
+    <div class="card hidden" id="donateCard">
+      <h3>❤️ Wesprzyj wydrukowo.pl</h3>
+      <p class="muted" style="margin-top:0">Program jest darmowy, bez reklam i bez limitów. Jeśli oszczędza Ci czas albo pomaga zarabiać na druku 3D, możesz postawić twórcy kawę – to pomaga utrzymać chmurę i rozwijać nowe funkcje.</p>
+      <a class="btn primary" id="donateLink" target="_blank" rel="noopener">❤️ Wesprzyj projekt</a>
+    </div>
     <div class="card" id="cloudCard">
       <h3>☁️ Chmura i zespół</h3>
       <div id="cloudBox"></div>
@@ -642,6 +654,8 @@ if (NATIVE) document.documentElement.classList.add('native');
 const DEF = { defaultPricePerKg: 80, kwhPrice: 1.0, printerWatts: 150, wearPerHour: 0.5, targetMargin: 50, laborPerHour: 0,
   wastePct: 0, monthlyGoal: 1000, lowStockG: 200, shopName: '', shopContact: '', theme: 'dark',
   printerEnergy: 'normal', receiptFooter: 'Dziękuję za zamówienie!' };
+// Link do wsparcia projektu (np. buycoffee.to / suppi.pl / patronite.pl). Pusty = przyciski „Wesprzyj” są ukryte.
+const DONATE_URL = 'https://buycoffee.to/wydrukowo';
 const STAGES = [['queue','Do zrobienia'],['printing','W druku'],['done','Gotowe'],['delivered','Wydane']];
 const STAGE = Object.fromEntries(STAGES);
 const STATUS = { paid: 'Zapłacone', unpaid: 'Do zapłaty', gift: 'Gratis' };
@@ -825,6 +839,11 @@ function renderDashboard(){
     al.push(['info', '<b>Witaj w wydrukowo.pl!</b> Masz już wpisy w wersji przeglądarkowej? Tam: Ustawienia → „Pobierz kopię”, a tutaj wczytaj ten plik.', `<button class="btn sm primary" data-act="importNow">Wczytaj kopię</button>`]);
   else if (!NATIVE && db.prints.length && !fsReady && (!db.lastBackup || Date.now() - new Date(db.lastBackup) > 7 * 864e5))
     al.push(['info', db.lastBackup ? `Ostatnia kopia zapasowa: ${new Date(db.lastBackup).toLocaleDateString('pl-PL')}. Warto zrobić nową.` : 'Nie masz jeszcze kopii zapasowej danych.', `<button class="btn sm" data-act="backup">Zrób kopię</button>`]);
+  // jednorazowa, delikatna prośba o wsparcie – dopiero gdy program jest naprawdę używany
+  let donHidden = false; try { donHidden = !!localStorage.getItem('wydrukowo-donate-hide'); } catch {}
+  if (DONATE_URL && db.prints.length >= 25 && !donHidden)
+    al.push(['love', `Masz już <b>${db.prints.length}</b> wydruków w programie 🎉 wydrukowo.pl jest darmowe – jeśli Ci pomaga, możesz wesprzeć jego rozwój.`,
+      `<a class="btn sm primary" href="${esc(DONATE_URL)}" target="_blank" rel="noopener" data-act="donateHide">❤️ Wesprzyj</a><button class="btn sm ghost" data-act="donateHide">Nie pokazuj</button>`]);
   $('#alerts').innerHTML = al.map(([k, m, b]) => `<div class="alert ${k}"><div class="dot"></div><span>${m}</span>${b || ''}</div>`).join('');
 
   // wykres 12 miesięcy
@@ -1550,6 +1569,7 @@ document.addEventListener('click', e => {
     case 'btForget': btForget(); break;
     case 'importNow': $('#importFile').click(); break;
     case 'nOpen': NATIVE?.openFolder(); break;
+    case 'donateHide': try { localStorage.setItem('wydrukowo-donate-hide', '1'); } catch {} setTimeout(renderDashboard, 100); break;
     case 'updCheck': updManual = true; UPD?.check().then(ok => { if (!ok && updManual){ toast('⚠ Nie udało się sprawdzić aktualizacji – sprawdź internet'); updManual = false; } }); break;
     case 'updShow': updOpen(); break;
     case 'nBackups': NATIVE?.openBackups(); break;
@@ -1973,6 +1993,11 @@ $('#cloudBox').addEventListener('click', e => {
 $('#cloudBox').addEventListener('change', e => { if (e.target.id === 'cWsSel') cSwitchWs(e.target.value, false).catch(err => toast('⚠ ' + err.message)); });
 $('#cloudBox').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'cePass' || e.target.id === 'ceEmail')) cAuth('login'); if (e.key === 'Enter' && e.target.id === 'cJoinCode') cJoin(); });
 $('#cloudChip').addEventListener('click', () => { go('settings'); setTimeout(() => $('#cloudCard').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); });
+
+if (DONATE_URL){   // przyciski „Wesprzyj”
+  for (const id of ['#donateBtn', '#donateLink']) $(id).href = DONATE_URL;
+  $('#donateBtn').classList.remove('hidden'); $('#donateCard').classList.remove('hidden');
+}
 
 csLoad();
 cloudKick = () => { if (cloudOn()) cloudSchedule(); };
