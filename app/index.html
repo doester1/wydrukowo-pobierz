@@ -46,15 +46,34 @@ nav .badge{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;borde
 .alert.love .dot{background:#f472b6;box-shadow:0 0 12px #f472b6}
 .alert .btn + .btn{margin-left:6px}
 a.btn{text-decoration:none}
-.dash-extra{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));margin-top:16px}
-.dash-extra:not(:has(.card:not(.hidden))){display:none}
+.g2.dash-extra{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.g2.dash-extra:not(:has(.card:not(.hidden))){display:none}
+#prStats th,#prStats td{padding-left:6px;padding-right:6px}
+#prStats td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:110px}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.chart .donut svg{width:140px;height:140px;flex:none;margin:0 auto}
+.donut .dleg{flex:1 1 110px;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.donut .dleg div{display:flex;align-items:center;gap:8px}
+.donut .dleg i{width:9px;height:9px;border-radius:3px;flex:none}
+.donut .dleg span{flex:1;min-width:0;overflow-wrap:anywhere}
+#view-dashboard .card h3{min-height:30px}
+#view-dashboard .card.chart{display:flex;flex-direction:column}
+#chartMonths,#donut{flex:1;display:flex;flex-direction:column;justify-content:center}
+.thumb .sw{box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
+.sl-info{display:none;margin-bottom:14px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);font-size:13px;line-height:1.45}
+.sl-info.ok{display:block;border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:color-mix(in srgb,var(--good) 9%,transparent)}
+.sl-info.est{display:block;border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.sl-info.err{display:block;border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.sl-info small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+input.need{border-color:var(--warn)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 20%,transparent)}
+.dropping main,.dropping dialog[open]{outline:2px dashed var(--accent2);outline-offset:-8px}
 .pr-row{display:grid;grid-template-columns:1fr 130px 130px auto;gap:10px;align-items:end;margin-bottom:10px}
 .pr-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .limit-bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:10px 0 6px}
 .limit-bar i{display:block;height:100%;border-radius:8px;background:var(--grad)}
 .limit-bar.warn i{background:linear-gradient(90deg,#fbbf24,#f97316)}
 .limit-bar.bad i{background:linear-gradient(90deg,#f87171,#dc2626)}
-@media (max-width:700px){.pr-row{grid-template-columns:1fr 1fr}.dash-extra{grid-template-columns:1fr}}
+@media (max-width:700px){.pr-row{grid-template-columns:1fr 1fr}}
 .cdot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
 .cloud-chip.ok .cdot{background:var(--good);box-shadow:0 0 10px var(--good)}
 .cloud-chip.sync .cdot{background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation:blink 1s infinite}
@@ -97,7 +116,10 @@ main{padding:22px 34px 60px;min-width:0;max-width:1480px;width:100%}
 .seg button.on{background:var(--card2);color:var(--ink);box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line)}
 
 /* KPI */
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:16px}
+#kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+#kpis .kpi .val{font-size:clamp(19px,1.75vw,25px);white-space:nowrap}
+#kpis .delta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
 .kpi .lbl{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .kpi .val{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
@@ -313,7 +335,11 @@ section > .card + .card{margin-top:16px}
   #printArea th,#printArea td{border-bottom:1px solid #ccc;padding:8px;text-align:left;color:#000;text-transform:none;font-size:13px;letter-spacing:0}
   #printArea .num{text-align:right}
 }
-@media (max-width:1100px){.g2,.g3,.calc-layout{grid-template-columns:1fr}.pf-layout{grid-template-columns:1fr}.live{position:static}}
+@media (max-width:1250px){#kpis{grid-template-columns:repeat(3,minmax(0,1fr))}#kpis .kpi .val{font-size:24px}}
+@media (max-width:1100px){.g2{grid-template-columns:1.6fr 1fr}.g3{grid-template-columns:1fr 1fr}.g3>:nth-child(3){grid-column:1/-1}.topbar .search{min-width:0}.topbar .search span{display:none}}
+@media (max-width:980px){.g2{grid-template-columns:1fr}}
+@media (max-width:620px){.g3{grid-template-columns:1fr}#kpis{grid-template-columns:1fr 1fr}#kpis .kpi .val{font-size:20px}}
+@media (max-width:1100px){.calc-layout{grid-template-columns:1fr}.pf-layout{grid-template-columns:1fr}.live{position:static}}
 @media (max-width:820px){
   body{grid-template-columns:1fr}
   aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--line)}
@@ -356,6 +382,7 @@ section > .card + .card{margin-top:16px}
   <div class="topbar">
     <h1 id="pageTitle">Pulpit</h1>
     <div class="search" id="openCmd"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Szukaj wydruków, klientów, akcji…</span><kbd>Ctrl K</kbd></div>
+    <button class="btn" data-act="slicer" data-target="new" title="Wczytaj plik .3mf lub .gcode (możesz też przeciągnąć go na okno)">📂 Ze slicera</button>
     <button class="btn primary" data-act="new"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nowy wydruk</button>
   </div>
 
@@ -434,6 +461,7 @@ section > .card + .card{margin-top:16px}
     <div class="calc-layout">
       <div class="card">
         <h3><span id="qTitle">Nowa wycena</span> <span class="spacer"></span><button class="btn sm" type="button" data-act="slicer" data-target="calc">📂 Wczytaj z pliku slicera</button><button class="btn sm ghost hidden" type="button" id="qReset">✕ Wyczyść</button></h3>
+        <div class="sl-info" id="qSlicer"></div>
         <form id="qForm" class="fg" autocomplete="off" onsubmit="return false">
           <label class="f" style="grid-column:span 2">Nazwa<input name="name" placeholder="np. Figurka smoka"></label>
           <label class="f">Klient<input name="client" list="clientList" placeholder="opcjonalnie"></label>
@@ -566,6 +594,7 @@ section > .card + .card{margin-top:16px}
     <div class="dlg-head"><h2 id="pfTitle">Nowy wydruk</h2><button class="btn sm" type="button" data-act="slicer" data-target="print" title="Wczytaj wagę, czas i podgląd z pliku .gcode / .3mf">📂 Ze slicera</button><button class="btn ghost icon" type="button" data-close>✕</button></div>
     <div class="dlg-body pf-layout">
       <div>
+        <div class="sl-info" id="pfSlicer"></div>
         <div class="fsec">Zlecenie</div>
         <div class="fg">
           <label class="f" style="grid-column:span 2">Nazwa wydruku / model<input name="name" required placeholder="np. Uchwyt na telefon"></label>
@@ -801,10 +830,14 @@ function agg(list){
 /* ======================= UI WSPÓLNE ======================= */
 function toast(msg, action){
   const t = $('#toast');
+  toastHost(t);
   t.innerHTML = `<span>${esc(msg)}</span>` + (action ? `<button>${esc(action.label)}</button>` : '');
   if (action) t.querySelector('button').onclick = () => { action.fn(); t.classList.remove('show'); };
-  t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), action ? 7000 : 2400);
+  t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), action ? 7000 : Math.max(2400, String(msg).length * 55));
 }
+// otwarte okno (dialog) zasłania resztę strony, więc komunikat pokazujemy wewnątrz niego
+function toastHost(t){ const d = $$('dialog[open]').pop() || document.body; if (t.parentElement !== d) d.append(t); }
+document.addEventListener('close', e => { const t = $('#toast'); if (e.target.contains?.(t)) toastHost(t); }, true);
 const thumbHTML = p => p.photo ? `<img class="thumb" src="${p.photo}" alt="">` : `<div class="thumb"><div class="sw" style="background:${printColor(p)}"></div></div>`;
 const payChip = p => p.failed ? '<span class="chip c-failed">Nieudany</span>' : `<span class="chip c-${p.status}">${STATUS[p.status] || ''}</span>`;
 const stageChip = p => `<span class="chip c-${p.stage}">${STAGE[p.stage] || ''}</span>`;
@@ -889,7 +922,7 @@ let period = 'month';
 $('#dashPeriod').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ period = b.dataset.p; renderDashboard(); } });
 function ranges(per){
   const t = new Date();
-  if (per === 'month') return { from: isoDate(new Date(t.getFullYear(), t.getMonth(), 1)), to: '9999', pf: isoDate(new Date(t.getFullYear(), t.getMonth()-1, 1)), pt: isoDate(new Date(t.getFullYear(), t.getMonth(), 0)), lbl: 'vs poprz. miesiąc' };
+  if (per === 'month') return { from: isoDate(new Date(t.getFullYear(), t.getMonth(), 1)), to: '9999', pf: isoDate(new Date(t.getFullYear(), t.getMonth()-1, 1)), pt: isoDate(new Date(t.getFullYear(), t.getMonth(), 0)), lbl: 'vs poprz. mies.' };
   if (per === '30d'){ const a = new Date(t); a.setDate(a.getDate()-29); const pt = new Date(a); pt.setDate(pt.getDate()-1); const pf = new Date(pt); pf.setDate(pf.getDate()-29);
     return { from: isoDate(a), to: '9999', pf: isoDate(pf), pt: isoDate(pt), lbl: 'vs poprz. 30 dni' }; }
   if (per === 'year'){ const y = t.getFullYear(); return { from: y + '-01-01', to: '9999', pf: (y-1) + '-01-01', pt: (y-1) + '-12-31', lbl: 'vs poprz. rok' }; }
@@ -899,7 +932,7 @@ const inR = (p, a, b) => (p.date || '') >= a && (p.date || '') <= b;
 
 function delta(cur, prev, lbl, invert){
   if (prev == null) return '';
-  if (!prev) return cur ? `<div class="delta muted">nowe ${lbl}</div>` : `<div class="delta muted">${lbl}</div>`;
+  if (!prev) return `<div class="delta muted">${lbl.replace(/^vs /, '')}: brak</div>`;
   const d = (cur - prev) / Math.abs(prev) * 100; const good = invert ? d < 0 : d > 0;
   return `<div class="delta ${Math.abs(d) < .5 ? 'muted' : good ? 'pos' : 'neg'}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(0)}% <span class="muted">${lbl}</span></div>`;
 }
@@ -923,7 +956,7 @@ function renderDashboard(){
     `<div class="kpi">${ico('<path d="M3 3v18h18M7 14l3-3 3 3 5-6"/>')}<div class="lbl">Koszty</div><div class="val">${zl0(cur.cost)}</div>${delta(cur.cost, P('cost'), r.lbl, true)}</div>`,
     `<div class="kpi">${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<div class="lbl">Marża</div><div class="val">${marg == null ? '–' : marg.toFixed(0) + '%'}</div>${pmarg != null && marg != null ? `<div class="delta ${marg >= pmarg ? 'pos' : 'neg'}">${marg >= pmarg ? '▲' : '▼'} ${Math.abs(marg - pmarg).toFixed(0)} pkt <span class="muted">${r.lbl}</span></div>` : ''}</div>`,
     `<div class="kpi">${ico('<path d="M5 16.5l7 4 7-4v-9l-7-4-7 4z"/>')}<div class="lbl">Wydruki</div><div class="val">${cur.n}</div>${delta(cur.n, P('n'), r.lbl)}</div>`,
-    `<div class="kpi">${ico('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>')}<div class="lbl">Filament · czas</div><div class="val">${grams(cur.g)}</div><div class="delta muted">${dur(cur.mins)} druku${cur.mins ? ' · ' + zl(cur.profit / (cur.mins/60)) + '/h' : ''}</div></div>`,
+    `<div class="kpi">${ico('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>')}<div class="lbl">Filament · czas</div><div class="val">${grams(cur.g)}</div><div class="delta muted" title="czas druku · zysk na godzinę">${dur(cur.mins)}${cur.mins ? ' · ' + zl(cur.profit / (cur.mins/60)) + '/h' : ''}</div></div>`,
   ].join('');
 
   // alerty
@@ -1046,16 +1079,16 @@ function ring(pct, big, small){
   const r = 64, C = 2 * Math.PI * r, p = Math.min(1, pct);
   return `<svg viewBox="0 0 160 160" width="170" height="170"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
     <circle cx="80" cy="80" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/>
-    <circle cx="80" cy="80" r="${r}" fill="none" stroke="url(#gr)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C * p} ${C}" transform="rotate(-90 80 80)" style="transition:stroke-dasharray .6s"/>
+    <circle cx="80" cy="80" r="${r}" fill="none" stroke="url(#gr)" stroke-width="14" stroke-linecap="${p > 0 ? "round" : "butt"}" stroke-dasharray="${C * p} ${C}" transform="rotate(-90 80 80)" style="transition:stroke-dasharray .6s"/>
     <text x="80" y="82" text-anchor="middle" style="fill:var(--ink);font:800 28px var(--font)">${big}</text><text x="80" y="104" text-anchor="middle" style="fill:var(--muted);font:12px var(--font)">${small}</text></svg>`;
 }
 function donut(entries){
   const total = entries.reduce((a, [,v]) => a + v, 0);
   if (!total) return '<div class="muted" style="font-size:13px">Brak danych w tym okresie.</div>';
   const r = 54, C = 2 * Math.PI * r; let off = 0;
-  const arcs = entries.map(([k, v], i) => { const len = v / total * C; const s = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${PALETTE[i % PALETTE.length]}" stroke-width="18" stroke-dasharray="${Math.max(0, len - 2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${esc(k)}: ${grams(v)}</title></circle>`; off += len; return s; }).join('');
-  return `<div class="row" style="gap:18px;flex-wrap:nowrap"><svg viewBox="0 0 140 140" width="140" height="140" style="flex:none">${arcs}<text x="70" y="70" text-anchor="middle" style="fill:var(--ink);font:700 16px var(--font)">${grams(total)}</text><text x="70" y="88" text-anchor="middle">razem</text></svg>
-    <div class="list" style="flex:1;min-width:0">${entries.map(([k, v], i) => `<div class="row" style="justify-content:space-between;font-size:13px;flex-wrap:nowrap"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${PALETTE[i % PALETTE.length]};margin-right:7px"></i>${esc(k)}</span><b>${Math.round(v / total * 100)}%</b></div>`).join('')}</div></div>`;
+  const arcs = entries.map(([k, v], i) => { const len = v / total * C; const s = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${PALETTE[i % PALETTE.length]}" stroke-width="18" stroke-dasharray="${entries.length > 1 ? Math.max(0, len - 2) : C} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${esc(k)}: ${grams(v)}</title></circle>`; off += len; return s; }).join('');
+  return `<div class="donut"><svg viewBox="0 0 140 140">${arcs}<text x="70" y="72" text-anchor="middle" style="fill:var(--ink);font:700 16px var(--font)">${grams(total)}</text><text x="70" y="89" text-anchor="middle">razem</text></svg>
+    <div class="dleg">${entries.map(([k, v], i) => `<div><i style="background:${PALETTE[i % PALETTE.length]}"></i><span>${esc(k)}</span><b>${Math.round(v / total * 100)}%</b></div>`).join('')}</div></div>`;
 }
 
 /* ======================= WYDRUKI ======================= */
@@ -1250,7 +1283,7 @@ function openPrint(id, preset = {}, dup = false){
   PF.filamentId.value = filById(v.filamentId) ? v.filamentId : '';
   PF.printerId.value = printerById(v.printerId) ? v.printerId : '';
   PF.failed.checked = !!v.failed;
-  setPhoto(v.photo);
+  setPhoto(v.photo); slicerInfo('print');
   $('#pfTitle').textContent = editingId ? 'Edycja wydruku' : dup ? 'Nowy wydruk (kopia)' : 'Nowy wydruk';
   $('#pfDelete').classList.toggle('hidden', !editingId);
   $('#pfThermal').classList.toggle('hidden', !editingId);
@@ -1353,7 +1386,7 @@ function parseGcodeText(t){
   const g = re => { const m = t.match(re); return m ? m[1].trim() : null; }, r = {};
   r.type = ((g(/;\s*filament_type\s*=\s*([^\r\n]+)/i) || g(/;\s*filament type\s*[:=]\s*([^\r\n]+)/i) || '').split(/[;,]/)[0] || '').trim() || null;
   r.color = g(/;\s*(?:default_)?filament_colou?r\s*=\s*"?(#[0-9a-f]{6})/i);
-  let w = g(/;\s*total filament weight \[g\]\s*[:=]\s*([\d.]+)/i) || g(/;\s*total filament used \[g\]\s*[:=]\s*([\d.]+)/i);
+  let w = sumList(g(/;\s*total filament weight \[g\]\s*[:=]\s*([^\r\n]+)/i) || '') || sumList(g(/;\s*total filament used \[g\]\s*[:=]\s*([^\r\n]+)/i) || '');   // kilka kolorów = lista po przecinku
   if (!w){ const m = t.match(/;\s*filament used \[g\]\s*=\s*([\d.,;\s]+)/i); if (m) w = sumList(m[1]); }
   if (!w) w = g(/;\s*filament weight\s*[:=]\s*([\d.]+)/i);
   if (!w){   // tylko długość (Cura, starsze slicery) – przeliczamy na gramy
@@ -1427,8 +1460,78 @@ async function parse3mf(file){
   const th = ['Metadata/plate_1.png', 'Metadata/thumbnail.png', 'Thumbnails/thumbnail.png', 'Metadata/plate_1_small.png'].find(nm => z.names.includes(nm)) ||
     z.names.find(nm => /\.png$/i.test(nm) && !/(no_light|pick_|top_)/i.test(nm));
   if (th){ const d = await z.read(th); if (d) r.thumbBlob = new Blob([d], { type: 'image/png' }); }
+  if (!r.weight) try { Object.assign(r, await estimate3mf(z, td)); } catch (e){ console.warn('szacunek 3MF:', e); }
   return r;
 }
+/* Zapisany projekt (bez wyników cięcia) nie zawiera wagi ani czasu – wagę szacujemy z geometrii i ustawień druku:
+   ścianki + góra/dół pełne, środek z wypełnieniem. Bez podpór, brimu i odpadu AMS. */
+async function estimate3mf(z, td){
+  const txt = async n => { const d = await z.read(n); return d ? td.decode(d) : null; };
+  const attr = (t, k) => { const m = t.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return m ? m[1] : null; };
+  const I = [1,0,0, 0,1,0, 0,0,1, 0,0,0];
+  const mat = t => { const v = (t || '').trim().split(/\s+/).map(Number); return v.length === 12 && v.every(isFinite) ? v : I; };
+  const mul = (a, b) => { const o = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) o.push(a[i*3]*b[j] + a[i*3+1]*b[3+j] + a[i*3+2]*b[6+j] + (i === 3 ? b[9+j] : 0)); return o; };   // najpierw a, potem b
+  let ps = {}; try { ps = JSON.parse(await txt('Metadata/project_settings.config') || '{}'); } catch {}
+  const first = v => Array.isArray(v) ? v[0] : v, n = (v, d) => { const x = parseFloat(first(v)); return isFinite(x) && x > 0 ? x : d; };
+  const pct = (v, d) => { const x = parseFloat(first(v)); return isFinite(x) ? Math.min(1, Math.max(0, x / 100)) : d; };
+  const ms = await txt('Metadata/model_settings.config') || '', objCfg = {};
+  for (const m of ms.matchAll(/<object id="(\d+)">([\s\S]*?)<\/object>/g)){
+    const head = m[2].split('<part')[0], val = k => (head.match(new RegExp('key="' + k + '" value="([^"]*)"')) || [])[1], parts = {};
+    for (const p of m[2].matchAll(/<part id="(\d+)" subtype="([^"]*)"/g)) parts[p[1]] = p[2];
+    objCfg[m[1]] = { parts, ext: Math.max(1, parseInt(val('extruder')) || 1), infill: val('sparse_infill_density'), walls: val('wall_loops') };
+  }
+  const cache = {}; let chars = 0;
+  const model = async path => {
+    path = path.replace(/^\//, ''); if (cache[path]) return cache[path];
+    const t = await txt(path); if (!t) return cache[path] = { objs: {}, items: [], scale: 1 };
+    if ((chars += t.length) > 120e6) throw new Error('model zbyt duży');
+    const unit = { micron: .001, millimeter: 1, centimeter: 10, inch: 25.4, foot: 304.8, meter: 1000 }[attr((t.match(/<model\b[^>]*>/) || [''])[0], 'unit')] || 1, objs = {};
+    for (const m of t.matchAll(/<object\b([^>]*)>([\s\S]*?)<\/object>/g)){
+      const o = { v: [], f: [], comps: [], type: attr(m[1], 'type') || 'model' };
+      for (const x of m[2].matchAll(/<vertex\s+x="([^"]+)"\s+y="([^"]+)"\s+z="([^"]+)"/g)) o.v.push(+x[1], +x[2], +x[3]);
+      for (const x of m[2].matchAll(/<triangle\s+v1="(\d+)"\s+v2="(\d+)"\s+v3="(\d+)"/g)) o.f.push(+x[1], +x[2], +x[3]);
+      for (const x of m[2].matchAll(/<component\b([^>]*)>/g)) o.comps.push({ path: attr(x[1], 'p:path') || path, id: attr(x[1], 'objectid'), m: mat(attr(x[1], 'transform')) });
+      objs[attr(m[1], 'id')] = o;
+    }
+    const b = (t.match(/<build\b[\s\S]*?<\/build>/) || [''])[0];
+    const items = [...b.matchAll(/<item\b([^>]*)>/g)].map(x => ({ path: attr(x[1], 'p:path') || path, id: attr(x[1], 'objectid'), m: mat(attr(x[1], 'transform')), skip: attr(x[1], 'printable') === '0' }));
+    return cache[path] = { objs, items, scale: unit };
+  };
+  const meshOf = async (path, id, M, cfg, sub, out, depth = 0) => {
+    if (depth > 8) return; const mo = await model(path), o = mo.objs[id]; if (!o || o.type === 'support' || o.type === 'other') return;
+    if (o.f.length && (!sub || sub === 'normal_part')){
+      let vol = 0, side = 0, top = 0, bot = 0; const P = new Float64Array(o.v.length);
+      for (let i = 0; i < o.v.length; i += 3) for (let j = 0; j < 3; j++) P[i+j] = (o.v[i]*M[j] + o.v[i+1]*M[3+j] + o.v[i+2]*M[6+j] + M[9+j]) * mo.scale;
+      const x0 = P[0], y0 = P[1], z0 = P[2];   // licz względem punktu modelu – dokładniej i odporniej na przesunięcie
+      for (let i = 0; i < P.length; i += 3){ P[i] -= x0; P[i+1] -= y0; P[i+2] -= z0; }
+      for (let i = 0; i < o.f.length; i += 3){
+        const a = o.f[i]*3, b = o.f[i+1]*3, c = o.f[i+2]*3, ux = P[b]-P[a], uy = P[b+1]-P[a+1], uz = P[b+2]-P[a+2], wx = P[c]-P[a], wy = P[c+1]-P[a+1], wz = P[c+2]-P[a+2];
+        const nx = uy*wz-uz*wy, ny = uz*wx-ux*wz, nz = ux*wy-uy*wx, A = Math.hypot(nx, ny, nz) / 2;
+        vol += (P[a]*(P[b+1]*P[c+2]-P[b+2]*P[c+1]) - P[a+1]*(P[b]*P[c+2]-P[b+2]*P[c]) + P[a+2]*(P[b]*P[c+1]-P[b+1]*P[c])) / 6;
+        if (!A) continue; const h = nz / 2; if (h > 0.7*A) top += h; else if (h < -0.7*A) bot -= h; else side += Math.sqrt(Math.max(0, A*A - h*h));
+      }
+      out.push({ vol: Math.abs(vol), side, top: vol < 0 ? bot : top, bot: vol < 0 ? top : bot });
+    }
+    for (const c of o.comps) await meshOf(c.path, c.id, mul(c.m, M), cfg, depth ? sub : cfg?.parts?.[c.id], out, depth + 1);
+  };
+  const root = z.names.find(x => x === '3D/3dmodel.model') || z.names.find(x => /^3D\/[^/]*\.model$/i.test(x)); if (!root) return {};
+  const lh = n(ps.layer_height, .2), lw = n(ps.inner_wall_line_width, n(ps.line_width, .42)); let gr = 0, ext = 0;
+  for (const it of (await model(root)).items){ if (it.skip) continue;
+    const cfg = objCfg[it.id], out = []; await meshOf(it.path, it.id, it.m, cfg, null, out);
+    const e = (cfg?.ext || 1) - 1; if (!ext) ext = e + 1;
+    const ty = (ps.filament_type || [])[e], dens = parseFloat((ps.filament_density || [])[e]) || DENSITY[String(ty || 'PLA').toUpperCase().replace(/[^A-Z]/g, '')] || 1.24;
+    const inf = pct(cfg?.infill ?? ps.sparse_infill_density, .15), walls = cfg?.walls != null ? n(cfg.walls, 2) : n(ps.wall_loops, 2);
+    for (const g of out){ const solid = Math.min(g.vol, g.side*walls*lw + g.top*n(ps.top_shell_layers, 5)*lh + g.bot*n(ps.bottom_shell_layers, 3)*lh); gr += (solid + (g.vol - solid)*inf) * dens / 1000; }
+  }
+  const e = Math.max(0, ext - 1), r = { project: true, type: (ps.filament_type || [])[e] || null, color: (String((ps.filament_colour || [])[e] || '').match(/^#[0-9a-f]{6}/i) || [])[0] || null,
+    plates: (ms.match(/<plate>/g) || []).length };
+  if (ps.layer_height && gr > 0 && gr < 20000) Object.assign(r, { weight: Math.max(.1, Math.round(gr * 10) / 10), est: true });
+  return r;
+}
+// wynik wczytania pokazujemy na stałe w formularzu (nie tylko w znikającym komunikacie)
+function slicerInfo(target, kind, html){ const el = $(target === 'calc' ? '#qSlicer' : '#pfSlicer'); el.className = 'sl-info ' + (kind || ''); el.innerHTML = html || '';
+  if (!kind) (target === 'calc' ? $('#qForm') : $('#pForm')).querySelectorAll('.need').forEach(i => i.classList.remove('need')); }
+document.addEventListener('input', e => { if (e.target.classList?.contains('need')) e.target.closest('form').querySelectorAll(e.target.name === 'weight' ? '[name=weight]' : '[name=hours],[name=minutes]').forEach(i => i.classList.remove('need')); });
 function matchFilament(type, color){
   if (!type) return null; const T = String(type).toUpperCase().replace(/[^A-Z]/g, '');
   const same = db.filaments.filter(f => String(f.type || '').toUpperCase().replace(/[^A-Z]/g, '') === T);
@@ -1443,30 +1546,42 @@ async function importSlicer(file, target){
   let r;
   try { r = /\.3mf$/i.test(file.name) ? await parse3mf(file) : await parseGcodeFile(file); }
   catch (e){ console.error(e); toast('⚠ Nie udało się odczytać pliku: ' + e.message); return; }
-  if (!r.weight && r.minutes == null){
-    toast(/\.3mf$/i.test(file.name) ? '⚠ Ten plik 3MF nie jest pocięty – potnij model w slicerze i zapisz projekt (albo wyeksportuj .gcode)' : /\.bgcode$/i.test(file.name) ? '⚠ Nie umiem odczytać tego .bgcode – wyeksportuj zwykły .gcode' : '⚠ Nie znalazłem wagi ani czasu druku w tym pliku'); return; }
+  if (!r.weight && r.minutes == null && !r.thumbBlob){
+    const msg = '⚠ Nie znalazłem wagi ani czasu druku w pliku ' + file.name + (/\.bgcode$/i.test(file.name) ? ' – wyeksportuj zwykły .gcode' : '');
+    if (target === 'print' || target === 'calc') slicerInfo(target, 'err', esc(msg)); toast(msg); return; }
   let photo = ''; if (r.thumbBlob) try { photo = await resizeImage(r.thumbBlob, 360, '#ffffff'); } catch {}
   const name = file.name.replace(/(\.gcode)?\.3mf$|\.(gcode|gco|g|bgcode)$/i, '').replace(/^plate_\d+[_ -]?/i, '').replace(/_+/g, ' ').trim();
   const fil = matchFilament(r.type, r.color), mins = r.minutes != null ? Math.round(r.minutes) : null;
-  const vals = {}; if (r.weight) vals.weight = r.weight; if (mins != null){ vals.hours = Math.floor(mins / 60); vals.minutes = mins % 60; }
-  if (fil){ vals.filamentId = fil.id; vals.pricePerKg = filPPK(fil).toFixed(2); }
-  if (target === 'new'){ openPrint(null, { name, stage: 'queue', status: 'unpaid', ...vals, photo }); }
-  else {
-    const F = target === 'calc' ? QF : PF;
-    if (!F.name.value.trim()) F.name.value = name;
-    for (const k of ['weight', 'hours', 'minutes', 'pricePerKg']) if (vals[k] != null) F[k].value = vals[k];
-    if (fil) F.filamentId.value = fil.id;
-    if (target === 'calc'){ if (photo) setQPhoto(photo); renderCalc(); } else { if (photo && !photoData) setPhoto(photo); updateLive(); }
-  }
-  toast(`📂 Ze slicera: ${r.weight ? grams(r.weight) : '? g'} · ${mins != null ? dur(mins) : 'czas ?'}${fil ? ' · ' + fil.name : r.type ? ' · ' + r.type : ''}${r.estimated ? ' (waga wyliczona z długości)' : ''}`);
+  if (target === 'new'){ openPrint(null, { name, stage: 'queue', status: 'unpaid' }); target = 'print'; }
+  const F = target === 'calc' ? QF : PF, set = (k, v) => { F[k].value = v; };
+  slicerInfo(target);
+  if (!F.elements.name.value.trim()) F.elements.name.value = name;
+  if (r.weight && !(r.est && target === 'print' && num(F.weight.value) > 0)) set('weight', r.weight);   // szacunek nie nadpisuje wpisanej wagi
+  else if (!r.weight && target === 'calc') set('weight', '');
+  if (mins != null){ set('hours', Math.floor(mins / 60)); set('minutes', mins % 60); }
+  else if (target === 'calc'){ set('hours', 0); set('minutes', 0); }
+  if (fil){ F.filamentId.value = fil.id; F.pricePerKg.value = filPPK(fil).toFixed(2); }
+  if (!num(F.weight.value)) F.weight.classList.add('need');
+  if (mins == null && !num(F.hours.value) && !num(F.minutes.value)){ F.hours.classList.add('need'); F.minutes.classList.add('need'); }
+  if (target === 'calc'){ if (photo) setQPhoto(photo); renderCalc(); } else { if (photo && !photoData) setPhoto(photo); updateLive(); }
+  const bits = [r.weight ? (r.est ? 'ok. ' : '') + grams(r.weight) : '', mins != null ? dur(mins) : '', fil ? filLabel(fil) : r.type || ''].filter(Boolean).join(' · ');
+  if (r.project || r.est || !r.weight || mins == null){
+    slicerInfo(target, 'est', '<b>📂 ' + esc(file.name) + '</b>' + (bits ? ' – ' + esc(bits) : '') +
+      '<small>' + (r.project ? '' + (r.est ? 'To zapisany projekt – slicer nie zapisuje w nim wagi ani czasu. ' : 'W tym pliku jest sam model, bez ustawień druku. ') + (r.est ? 'Waga to <b>szacunek</b> z modelu i ustawień druku (bez podpór i odpadu AMS' + (r.plates > 1 ? ', wszystkie płyty razem: ' + r.plates : '') + '). ' : '') + '<b>Wpisz czas druku</b> i popraw wagę według slicera.'
+        : 'Brakuje: ' + [!r.weight && 'wagi', mins == null && 'czasu druku'].filter(Boolean).join(' i ') + ' – wpisz ręcznie.') + '</small>' +
+      (r.project ? '<small>Dokładne dane wczytają się same z pociętego pliku. Bambu Studio / OrcaSlicer: potnij płytę → Plik → Eksportuj → pocięty plik płyty (.gcode.3mf).</small>' : ''));
+  } else slicerInfo(target, 'ok', '<b>📂 ' + esc(file.name) + '</b> – ' + esc(bits) + (r.estimated ? '<small>Waga przeliczona z długości filamentu.</small>' : ''));
+  toast('📂 Wczytano' + (bits ? ': ' + bits : ''));
 }
 $('#slicerFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; importSlicer(f, slicerTarget); });
 // przeciągnij plik .gcode / .3mf w dowolne miejsce okna
-window.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
+window.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')){ e.preventDefault(); document.body.classList.add('dropping'); } });
+window.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('dropping'); });
 window.addEventListener('drop', e => {
   const files = [...(e.dataTransfer?.files || [])]; if (!files.length) return;
   e.preventDefault();   // nie otwieraj upuszczonego pliku w oknie programu
-  const f = files.find(x => SLICER_EXT.test(x.name)); if (!f) return;
+  document.body.classList.remove('dropping');
+  const f = files.find(x => SLICER_EXT.test(x.name)); if (!f){ if (!e.target.closest?.('#photoDrop')) toast('Obsługiwane pliki ze slicera: .3mf i .gcode'); return; }
   const target = $('#printDlg').open ? 'print' : (view === 'calc' && !document.querySelector('dialog[open]')) ? 'calc' : 'new';
   importSlicer(f, target);
 });
@@ -1812,7 +1927,7 @@ $('#qPhoto').addEventListener('click', e => { if (e.target.id === 'qPhotoRm') se
 function quoteState(q){ if (q.status === 'accepted') return ['accepted', 'Przyjęta', 'c-paid']; if (q.status === 'rejected') return ['rejected', 'Odrzucona', 'c-failed'];
   if (q.validUntil && q.validUntil < today()) return ['expired', 'Wygasła', 'c-unpaid']; return ['open', 'Otwarta', 'c-queue']; }
 function resetQuoteForm(){
-  editingQuote = null; QF.reset(); QF.pricePerKg.value = ''; QF.wastePct.value = ''; QF.price.value = ''; setQPhoto('');
+  editingQuote = null; QF.reset(); QF.pricePerKg.value = ''; QF.wastePct.value = ''; QF.price.value = ''; setQPhoto(''); slicerInfo('calc');
   QF.printerId.value = printerById(lastPrinter) ? lastPrinter : (db.printers.length === 1 ? db.printers[0].id : '');
   qPick = null; $('#qTitle').textContent = 'Nowa wycena'; $('#qSaveQuote').textContent = '💾 Zapisz wycenę'; $('#qReset').classList.add('hidden'); renderCalc();
 }
