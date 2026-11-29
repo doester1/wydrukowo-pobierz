@@ -116,10 +116,10 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
     <div class="grid">
       <div class="f"><div class="ic">💰</div><h3>Koszt i zysk</h3><p>Filament z odpadem, prąd, zużycie drukarki i dodatki. Od razu widzisz koszt, marżę i sugerowaną cenę.</p></div>
       <div class="f"><div class="ic">📋</div><h3>Tablica zleceń</h3><p>Przeciągaj zlecenia między „Do zrobienia”, „W druku”, „Gotowe” i „Wydane”. Terminy i zaległe płatności na oku.</p></div>
-      <div class="f"><div class="ic">👥</div><h3>Klienci</h3><p>Historia zamówień, ile kto zapłacił i kto jeszcze wisi pieniądze. Jednym klikiem paragon z zaległościami.</p></div>
+      <div class="f"><div class="ic">👥</div><h3>Klienci</h3><p>Historia zamówień i zaległości. Klient może dostać link, pod którym sam sprawdzi status zamówienia.</p></div>
       <div class="f"><div class="ic">🧵</div><h3>Magazyn filamentu</h3><p>Ile zostało na każdej szpuli, ostrzeżenia o kończącym się materiale i średnia cena za kilogram.</p></div>
       <div class="f"><div class="ic">🧾</div><h3>Paragony i PDF</h3><p>Potwierdzenia PDF dla klienta oraz mini-paragony na drukarkę termiczną Bluetooth (MX06 i podobne „kotki”).</p></div>
-      <div class="f"><div class="ic">☁️</div><h3>Chmura i zespół</h3><p>Te same dane na komputerze, laptopie i telefonie. Zaproś wspólników kodem i pracujcie na jednej bazie.</p></div>
+      <div class="f"><div class="ic">☁️</div><h3>Chmura i zespół</h3><p>Te same dane na komputerze, laptopie i telefonie. Zaproś wspólników kodem albo pomocnika, który nie widzi cen. Każdą zmianę można cofnąć.</p></div>
       <div class="f"><div class="ic">📂</div><h3>Import ze slicera</h3><p>Przeciągnij pocięty plik (.gcode lub .gcode.3mf) – waga, czas druku i podgląd wpiszą się same. Z zapisanego projektu .3mf z Bambu Studio dostaniesz nazwę, podgląd i szacunkową wagę.</p></div>
       <div class="f"><div class="ic">💬</div><h3>Wyceny dla klientów</h3><p>Numerowane wyceny z PDF i tekstem do wysłania na Messengerze. Klient się zgodził? Jednym klikiem wycena staje się zleceniem.</p></div>
       <div class="f"><div class="ic">🏭</div><h3>Kilka drukarek</h3><p>Każda drukarka z własnym poborem prądu i kosztem zużycia. Widzisz, która drukarka co drukuje i która zarabia najwięcej.</p></div>
@@ -187,7 +187,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
     </div>
   </section>
 
-  <footer>© <span id="y">2026</span> wydrukowo.pl · darmowy program do spisu wydruków 3D</footer>
+  <footer>© <span id="y">2026</span> wydrukowo.pl · darmowy program do spisu wydruków 3D<span id="dok" hidden> · <a href="prywatnosc/">Polityka prywatności</a> · <a href="regulamin/">Regulamin</a></span></footer>
 </div>
 <div id="lb"><img alt=""></div>
 <script>
@@ -210,6 +210,7 @@ fetch('https://api.github.com/repos/doester1/wydrukowo-aktualizacje/releases?per
   document.querySelectorAll('.ver').forEach(e => e.textContent = 'wersja ' + v + ' z ' + d);
   if (a) document.querySelectorAll('.size').forEach(e => e.textContent = 'wersja ' + v + ' · ' + Math.round(a.size / 1048576) + ' MB');
 }).catch(() => {});
+fetch('sklepy.json').then(r => r.json()).then(j => { if (j.dokumenty === true) document.getElementById('dok').hidden = false; }).catch(() => {});
 // powiększanie zrzutów ekranu
 const lb = document.getElementById('lb');
 document.querySelectorAll('.gal img, .shot img').forEach(i => i.addEventListener('click', () => { lb.querySelector('img').src = i.src; lb.classList.add('on'); }));

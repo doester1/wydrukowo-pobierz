@@ -78,6 +78,17 @@ input.need{border-color:var(--warn)!important;box-shadow:0 0 0 3px color-mix(in 
 .cloud-chip.ok .cdot{background:var(--good);box-shadow:0 0 10px var(--good)}
 .cloud-chip.sync .cdot{background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation:blink 1s infinite}
 .cloud-chip.err .cdot{background:#f87171;box-shadow:0 0 10px #f87171}
+.h-day{font-size:12px;color:var(--muted);padding:12px 0 4px}.h-day::first-letter{text-transform:uppercase}
+#pRows .acts{flex-wrap:wrap;justify-content:flex-end;width:146px;margin-left:auto}
+#pTableWrap th,#pTableWrap td{padding-left:7px;padding-right:7px}
+#pRows .t-name,#pRows .t-sub{white-space:normal;overflow-wrap:anywhere;max-width:260px}
+.h-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.h-row:last-child{border-bottom:0}.h-row .grow{flex:1;min-width:0;overflow-wrap:anywhere}.h-ch{font-size:13px}.h-t{font-size:12px;white-space:nowrap}
+#buyList{display:flex;flex-direction:column;gap:8px}#buyList .btn{justify-content:space-between}
+.p-mem select{width:auto;padding:5px 8px;font-size:12px}
+.helper .topbar [data-act=new],.helper .topbar [data-act=slicer],.helper #printDlg [data-act=slicer],.helper .money,.helper #pfLive,.helper #pfDelete,.helper #pfThermal,.helper #pfBill,.helper #pfTrack,.helper #pfHist,.helper #board .c-paid,.helper #board .c-unpaid,.helper #board .c-gift,.helper #view-filaments .btn,.helper #view-filaments .kv,.helper #view-settings>:not(.helper-note){display:none!important}
+.helper .pf-layout{grid-template-columns:1fr}
+html:not(.helper) .helper-note{display:none}
+@media (max-width:620px){.h-row{flex-wrap:wrap}.h-row .grow{flex-basis:calc(100% - 50px)}.h-t{margin-left:44px;flex:1}}
 .acc-btn{border:0;background:none;padding:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;flex:none}
 .acc-btn:hover .p-av,.acc-btn.on .p-av{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 55%,transparent)}
 .native .topbar .acc-btn{-webkit-app-region:no-drag}
@@ -420,6 +431,7 @@ section > .card + .card{margin-top:16px}
     </div>
     <div class="alerts" id="alerts"></div>
     <div class="kpis" id="kpis"></div>
+    <div class="alert info hidden" id="wip" style="margin-bottom:16px"></div>
     <div class="g2">
       <div class="card chart"><h3>Ostatnie 12 miesięcy <span class="spacer"></span><span class="legend"><span><i style="background:color-mix(in srgb,var(--accent2) 45%,transparent)"></i>Przychód</span><span><i style="background:var(--accent)"></i>Zysk</span></span></h3><div id="chartMonths"></div></div>
       <div class="card"><h3>Cel miesięczny <span class="spacer"></span><button class="btn sm ghost" data-goto="settings">zmień</button></h3><div id="goal" class="ring-wrap"></div></div>
@@ -522,6 +534,9 @@ section > .card + .card{margin-top:16px}
     </div>
   </section>
 
+  <!-- ============ HISTORIA ============ -->
+  <section id="view-history" class="hidden"><div id="histBox"></div></section>
+
   <!-- ============ PROFIL ============ -->
   <section id="view-profile" class="hidden">
     <div id="cloudBox"></div>
@@ -530,6 +545,7 @@ section > .card + .card{margin-top:16px}
 
   <!-- ============ USTAWIENIA ============ -->
   <section id="view-settings" class="hidden">
+    <div class="card helper-note"><b>Dostęp pomocnika</b><p class="muted" style="margin:6px 0 0">Ustawienia pracowni zmieniają osoby z pełnym dostępem. Swoje dane zmienisz w Profilu.</p></div>
     <form id="setForm" autocomplete="off" onsubmit="return false">
       <div class="card">
         <h3>💰 Koszty druku</h3>
@@ -634,14 +650,14 @@ section > .card + .card{margin-top:16px}
         <div class="fg">
           <label class="f" style="grid-column:span 2">Filament<select name="filamentId" class="filSelect"></select></label>
           <label class="f prField">Drukarka<select name="printerId" class="prSelect"></select></label>
-          <label class="f">Cena filamentu<div class="input-suffix"><input type="number" name="pricePerKg" min="0" step="0.01"><b>zł/kg</b></div></label>
+          <label class="f money">Cena filamentu<div class="input-suffix"><input type="number" name="pricePerKg" min="0" step="0.01"><b>zł/kg</b></div></label>
           <label class="f">Waga (łącznie)<div class="input-suffix"><input type="number" name="weight" min="0" step="0.1" required><b>g</b></div></label>
           <label class="f">Odpad / podpory<div class="input-suffix"><input type="number" name="wastePct" min="0" step="1"><b>%</b></div></label>
           <label class="f">Czas – godziny<input type="number" name="hours" min="0" step="1"></label>
           <label class="f">Czas – minuty<input type="number" name="minutes" min="0" max="59" step="1"></label>
         </div>
-        <div class="fsec">Rozliczenie</div>
-        <div class="fg">
+        <div class="fsec money">Rozliczenie</div>
+        <div class="fg money">
           <label class="f">Inne koszty<div class="input-suffix"><input type="number" name="extra" min="0" step="0.01" title="farba, magnesy, wysyłka, opakowanie"><b>zł</b></div></label>
           <label class="f">Cena dla klienta<div class="input-suffix"><input type="number" name="price" min="0" step="0.01"><b>zł</b></div></label>
           <label class="f">Płatność<select name="status"><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option><option value="gift">Gratis / własny</option></select></label>
@@ -660,6 +676,8 @@ section > .card + .card{margin-top:16px}
       <button class="btn danger hidden" type="button" id="pfDelete">Usuń</button>
       <button class="btn hidden" type="button" id="pfThermal">🖨️ Paragon</button>
       <button class="btn hidden" type="button" id="pfBill">📄 Rachunek</button>
+      <button class="btn hidden" type="button" id="pfTrack" title="Link, pod którym klient sprawdzi status zamówienia">🔗 Dla klienta</button>
+      <button class="btn hidden" type="button" id="pfHist" title="Kto i co zmienił w tym zleceniu">🕘 Historia</button>
       <div class="spacer"></div>
       <button class="btn" type="button" data-close>Anuluj</button>
       <button class="btn primary" type="submit" id="pfSave">Zapisz</button>
@@ -679,6 +697,7 @@ section > .card + .card{margin-top:16px}
       <label class="f">Cena szpuli<div class="input-suffix"><input type="number" name="spoolPrice" min="0" step="0.01" required><b>zł</b></div></label>
       <label class="f">Waga szpuli<div class="input-suffix"><input type="number" name="spoolWeight" min="1" step="1" required><b>g</b></div></label>
       <label class="f">Zostało na stanie<div class="input-suffix"><input type="number" name="remaining" step="1"><b>g</b></div></label>
+      <label class="f" style="grid-column:1/-1">Gdzie kupujesz (link, opcjonalnie)<input name="shopUrl" type="url" pattern="https://.*" title="Adres zaczynający się od https://" placeholder="https://… – przycisk „Kup” otworzy tę stronę"></label>
     </div>
     <div class="dlg-foot"><span class="muted" style="font-size:12px;align-self:center">Cena/kg liczy się sama.</span><div class="spacer"></div><button class="btn" type="button" data-close>Anuluj</button><button class="btn primary" type="submit">Zapisz</button></div>
   </form>
@@ -732,6 +751,29 @@ section > .card + .card{margin-top:16px}
     <p class="hint" id="updHint">Twoje dane zostają bez zmian – aktualizacja wymienia tylko sam program.</p>
   </div>
   <div class="dlg-foot"><div class="spacer"></div><button class="btn" type="button" id="updLater">Później</button><button class="btn primary" type="button" id="updGo">Pobierz i zainstaluj</button></div>
+</dialog>
+
+<!-- ============ DIALOG: LINK DLA KLIENTA ============ -->
+<dialog id="trkDlg" style="width:min(560px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2>Link dla klienta</h2><button class="btn ghost icon" type="button" data-close>✕</button></div>
+  <div class="dlg-body"><p style="margin-top:0">Pod tym adresem klient sprawdzi status zamówienia <b id="trkName"></b>. Nie musi się logować.</p>
+    <input id="trkUrl" readonly onclick="this.select()">
+    <p class="hint">Widać: nazwę, ilość, etap, termin oraz nazwę i kontakt Twojej firmy z ustawień. <b>Nie widać</b> ceny, płatności, notatek, zdjęcia ani danych klienta. Zobaczy to każdy, kto ma link.</p></div>
+  <div class="dlg-foot"><button class="btn danger" type="button" data-t="off">Wyłącz link</button><div class="spacer"></div><a class="btn" id="trkOpen" target="_blank" rel="noopener">Podgląd</a><button class="btn" type="button" data-t="msg">Kopiuj wiadomość</button><button class="btn primary" type="button" data-t="copy">Kopiuj link</button></div>
+</dialog>
+
+<!-- ============ DIALOG: KUP SZPULĘ ============ -->
+<dialog id="buyDlg" style="width:min(440px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2>Kup szpulę</h2><button class="btn ghost icon" type="button" data-close>✕</button></div>
+  <div class="dlg-body"><p class="muted" style="margin-top:0" id="buyName"></p><div id="buyList"></div>
+    <p class="hint" id="buyNote">„Link partnerski”: twórca programu może dostać prowizję od zakupu. Dla Ciebie cena się nie zmienia.</p></div>
+</dialog>
+
+<!-- ============ DIALOG: PYTANIE ============ -->
+<dialog id="askDlg" style="width:min(540px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2 id="askTitle"></h2><button class="btn ghost icon" type="button" id="askX">✕</button></div>
+  <div class="dlg-body" id="askBody"></div>
+  <div class="dlg-foot" id="askFoot" style="flex-wrap:wrap;justify-content:flex-end"></div>
 </dialog>
 
 <!-- ============ DIALOG: PALETA ============ -->
@@ -847,6 +889,7 @@ const filUsed = id => db.prints.filter(p => p.filamentId === id).reduce((a, p) =
 const filRemaining = f => num(f.bought) - filUsed(f.id);
 const printColor = p => { const f = filById(p.filamentId); return f ? f.colorHex : '#8a8f98'; };
 
+const isDone = p => !!p.failed || p.stage === 'done' || p.stage === 'delivered';   // zarobione = zlecenie wykonane
 function agg(list){
   const a = { n: 0, rev: 0, cost: 0, profit: 0, g: 0, mins: 0, unpaid: 0, failed: 0 };
   for (const p of list){ const c = calc(p); a.n++; a.rev += c.price; a.cost += c.cost; a.profit += c.profit; a.g += c.usedG; a.mins += c.minutesTotal;
@@ -869,11 +912,12 @@ const thumbHTML = p => p.photo ? `<img class="thumb" src="${p.photo}" alt="">` :
 const payChip = p => p.failed ? '<span class="chip c-failed">Nieudany</span>' : `<span class="chip c-${p.status}">${STATUS[p.status] || ''}</span>`;
 const stageChip = p => `<span class="chip c-${p.stage}">${STAGE[p.stage] || ''}</span>`;
 
-const VIEWS = { dashboard: 'Pulpit', prints: 'Wydruki', board: 'Zlecenia', clients: 'Klienci', filaments: 'Filamenty', calc: 'Wyceny', settings: 'Ustawienia', profile: 'Profil' };
+const VIEWS = { dashboard: 'Pulpit', prints: 'Wydruki', board: 'Zlecenia', clients: 'Klienci', filaments: 'Filamenty', calc: 'Wyceny', settings: 'Ustawienia', profile: 'Profil', history: 'Historia zmian' };
 let view = 'dashboard';
 try { view = localStorage.getItem('druk3d-view') || 'dashboard'; } catch {}
 if (!VIEWS[view]) view = 'dashboard';
 function go(v){
+  if (isHelper() && !HELPER_VIEWS.includes(v)) v = 'board';
   view = v;
   try { localStorage.setItem('druk3d-view', v); } catch {}
   $$('#nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
@@ -894,14 +938,14 @@ function toggleTheme(){ db.settings.theme = db.settings.theme === 'light' ? 'dar
 $('#themeBtn').addEventListener('click', toggleTheme);
 
 function fillFilSelects(){
-  const opts = '<option value="">— własna cena —</option>' + db.filaments.map(f => `<option value="${f.id}">${esc(filLabel(f))} · ${zl(filPPK(f))}/kg</option>`).join('');
+  const opts = `<option value="">${isHelper() ? '— nie wybrano —' : '— własna cena —'}</option>` + db.filaments.map(f => `<option value="${f.id}">${esc(filLabel(f))}${isHelper() ? '' : ' · ' + zl(filPPK(f)) + '/kg'}</option>`).join('');
   $$('.filSelect').forEach(s => { const v = s.value; s.innerHTML = opts; s.value = filById(v) ? v : ''; });
   fillPrSelects();
 }
 const prLabel = p => p.name || 'Drukarka';
 function fillPrSelects(){
   const has = db.printers.length > 0;
-  const opts = '<option value="">— domyślne koszty —</option>' + db.printers.map(p => `<option value="${p.id}">${esc(prLabel(p))} · ${num(p.watts)} W</option>`).join('');
+  const opts = `<option value="">${isHelper() ? '— nie wybrano —' : '— domyślne koszty —'}</option>` + db.printers.map(p => `<option value="${p.id}">${esc(prLabel(p))}${isHelper() ? '' : ' · ' + num(p.watts) + ' W'}</option>`).join('');
   $$('.prSelect').forEach(s => { const v = s.value; s.innerHTML = opts; s.value = printerById(v) ? v : ''; });
   $$('.prField').forEach(l => l.classList.toggle('hidden', !has));
   const pp = $('#pPrinter'), pv = pp.value;
@@ -972,8 +1016,11 @@ function renderDashboard(){
   $('#todayStr').textContent = new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   const r = ranges(period);
-  const cur = agg(db.prints.filter(p => inR(p, r.from, r.to)));
-  const prev = r.pf ? agg(db.prints.filter(p => inR(p, r.pf, r.pt))) : null;
+  const cur = agg(db.prints.filter(p => isDone(p) && inR(p, r.from, r.to)));
+  const prev = r.pf ? agg(db.prints.filter(p => isDone(p) && inR(p, r.pf, r.pt))) : null;
+  const wip = agg(db.prints.filter(p => !isDone(p)));
+  $('#wip').classList.toggle('hidden', !wip.n);
+  $('#wip').innerHTML = `<div class="dot"></div><span><b>W toku: ${wip.n} ${wip.n === 1 ? 'zlecenie' : wip.n % 10 >= 2 && wip.n % 10 <= 4 && !(wip.n % 100 >= 12 && wip.n % 100 <= 14) ? 'zlecenia' : 'zleceń'}</b> · przychód ${zl(wip.rev)} · przewidywany zysk <b class="${cls(wip.profit)}">${zl(wip.profit)}</b> <span class="muted">– doliczy się, gdy zlecenie będzie „Gotowe”</span></span><button class="btn sm" data-goto="board">Zlecenia</button>`;
   const P = k => prev ? prev[k] : null;
   const marg = cur.rev > 0 ? cur.profit / cur.rev * 100 : null;
   const pmarg = prev && prev.rev > 0 ? prev.profit / prev.rev * 100 : null;
@@ -989,12 +1036,13 @@ function renderDashboard(){
 
   // alerty
   const al = [];
-  const unpaid = db.prints.filter(p => p.status === 'unpaid' && !p.failed);
+  const unpaid = db.prints.filter(p => p.status === 'unpaid' && !p.failed && num(p.price) > 0), noPrice = db.prints.filter(p => p.status === 'unpaid' && !p.failed && !(num(p.price) > 0));
+  if (noPrice.length) al.push(['info', `Bez ceny: <b>${esc(noPrice.slice(0, 3).map(p => p.name).join(', '))}</b>${noPrice.length > 3 ? ` i ${noPrice.length - 3} więcej` : ''}`, `<button class="btn sm" data-act="edit" data-id="${noPrice[0].id}">Uzupełnij</button>`]);
   if (unpaid.length) al.push(['warn', `<b>${unpaid.length}</b> ${unpaid.length === 1 ? 'zamówienie czeka' : 'zamówień czeka'} na zapłatę – razem <b>${zl(unpaid.reduce((a,p) => a + calc(p).price, 0))}</b>`, `<button class="btn sm" data-act="showUnpaid">Pokaż</button>`]);
   const t = today(), soon = isoDate(Date.now() + 3 * 864e5);
   const due = db.prints.filter(p => p.deadline && !['done','delivered'].includes(p.stage) && p.deadline <= soon);
   for (const p of due.slice(0, 3)) al.push([p.deadline < t ? 'bad' : 'warn', `${p.deadline < t ? 'Po terminie' : 'Termin ' + fmtDate(p.deadline)}: <b>${esc(p.name)}</b>${p.client ? ' dla ' + esc(p.client) : ''}`, `<button class="btn sm" data-act="edit" data-id="${p.id}">Otwórz</button>`]);
-  for (const f of db.filaments){ const rem = filRemaining(f); if (rem < num(db.settings.lowStockG)) al.push([rem <= 0 ? 'bad' : 'warn', `Kończy się filament <b>${esc(filLabel(f))}</b> – zostało ${grams(Math.max(0, rem))}`, `<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button>`]); }
+  for (const f of db.filaments){ const rem = filRemaining(f); if (rem < num(db.settings.lowStockG)) al.push([rem <= 0 ? 'bad' : 'warn', `Kończy się filament <b>${esc(filLabel(f))}</b> – zostało ${grams(Math.max(0, rem))}`, `${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button>`]); }
   if (fsHandle && !fsReady) al.push(['info', 'Autozapis do pliku jest wstrzymany (przeglądarka wymaga potwierdzenia po ponownym otwarciu).', `<button class="btn sm" data-act="resumeFs">Wznów</button>`]);
   else if (NATIVE && !db.prints.length && !db.filaments.length)
     al.push(['info', '<b>Witaj w wydrukowo.pl!</b> Masz już wpisy w wersji przeglądarkowej? Tam: Ustawienia → „Pobierz kopię”, a tutaj wczytaj ten plik.', `<button class="btn sm primary" data-act="importNow">Wczytaj kopię</button>`]);
@@ -1017,14 +1065,14 @@ function renderDashboard(){
   const now = new Date(), data = [];
   for (let i = 11; i >= 0; i--){
     const d = new Date(now.getFullYear(), now.getMonth() - i, 1), ym = isoDate(d).slice(0,7);
-    const a = agg(db.prints.filter(p => (p.date || '').startsWith(ym)));
+    const a = agg(db.prints.filter(p => isDone(p) && (p.date || '').startsWith(ym)));
     data.push({ label: d.toLocaleDateString('pl-PL', { month: 'short' }).replace('.', ''), full: monthName(ym), rev: a.rev, profit: a.profit });
   }
   $('#chartMonths').innerHTML = barChart(data);
 
   // cel
   const m0 = isoDate(new Date(now.getFullYear(), now.getMonth(), 1));
-  const mp = agg(db.prints.filter(p => (p.date || '') >= m0)).profit, goal = num(db.settings.monthlyGoal);
+  const mp = agg(db.prints.filter(p => isDone(p) && (p.date || '') >= m0)).profit, goal = num(db.settings.monthlyGoal);
   const pct = goal > 0 ? Math.max(0, mp / goal) : 0;
   const daysIn = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), day = now.getDate();
   const proj = mp / day * daysIn;
@@ -1052,7 +1100,7 @@ function renderDashboard(){
 /* ---- drukarki na pulpicie ---- */
 function renderPrinterStats(r){
   const card = $('#prCard'); card.classList.toggle('hidden', !db.printers.length); if (!db.printers.length) return;
-  const inPer = db.prints.filter(p => inR(p, r.from, r.to));
+  const inPer = db.prints.filter(p => isDone(p) && inR(p, r.from, r.to));
   const rows = [...db.printers.map(pr => ({ name: prLabel(pr), list: inPer.filter(p => p.printerId === pr.id), busy: db.prints.filter(p => p.printerId === pr.id && (p.stage === 'queue' || p.stage === 'printing')) })),
     { name: 'Bez drukarki', list: inPer.filter(p => !printerById(p.printerId)), busy: [], muted: true }].filter(x => !x.muted || x.list.length);
   $('#prStats').innerHTML = `<thead><tr><th>Drukarka</th><th class="num">Wydruki</th><th class="num">Czas</th><th class="num">Zysk</th><th class="num">Zysk/h</th><th class="num">W kolejce</th></tr></thead><tbody>` +
@@ -1152,6 +1200,7 @@ function renderPrints(){
       <button class="btn sm icon" data-act="thermal" data-id="${p.id}" title="Paragon na drukarkę termiczną (MX06)">🖨️</button>
       <button class="btn sm icon" data-act="receipt" data-id="${p.id}" title="Potwierdzenie dla klienta (drukuj / PDF)">🧾</button>
       ${db.settings.bizMode && !p.failed && p.status !== 'gift' ? `<button class="btn sm icon" data-act="bill" data-id="${p.id}" title="${p.billNo ? 'Rachunek nr ' + esc(p.billNo) : 'Wystaw rachunek'}">📄</button>` : ''}
+      <button class="btn sm icon" data-act="track" data-id="${p.id}" title="${p.track ? 'Link dla klienta (włączony)' : 'Link ze statusem dla klienta'}">🔗</button>
       <button class="btn sm icon" data-act="dup" data-id="${p.id}" title="Powiel">⧉</button>
       <button class="btn sm icon danger" data-act="del" data-id="${p.id}" title="Usuń">✕</button></div>`;
 
@@ -1210,7 +1259,7 @@ function clientStats(){
   const m = new Map();
   const get = k => m.get(k) || (m.set(k, { name: k, n: 0, rev: 0, profit: 0, unpaid: 0, last: '' }), m.get(k));
   for (const p of db.prints){ if (!p.client) continue; const c = calc(p), g = get(p.client);
-    g.n++; g.rev += c.price; g.profit += c.profit; if (p.status === 'unpaid') g.unpaid += c.price; if ((p.date || '') > g.last) g.last = p.date; }
+    g.n++; if (isDone(p)){ g.rev += c.price; g.profit += c.profit; } if (p.status === 'unpaid') g.unpaid += c.price; if ((p.date || '') > g.last) g.last = p.date; }
   for (const k in db.clients) get(k);
   return [...m.values()];
 }
@@ -1235,7 +1284,7 @@ function openClient(name){
   $('#cfTitle').textContent = name || 'Nowy klient';
   $('#cfAvatar').textContent = initials(name || '+'); $('#cfAvatar').style.background = avatarBg(name || 'x');
   const ps = name ? db.prints.filter(p => p.client === name).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
-  const a = agg(ps);
+  const a = { ...agg(ps.filter(isDone)), n: ps.length, unpaid: agg(ps).unpaid };
   $('#cfStats').innerHTML = name ? `<div class="kpi"><div class="lbl">Zamówienia</div><div class="val">${a.n}</div></div><div class="kpi"><div class="lbl">Przychód</div><div class="val">${zl0(a.rev)}</div></div><div class="kpi"><div class="lbl">Zysk</div><div class="val ${cls(a.profit)}">${zl0(a.profit)}</div></div><div class="kpi"><div class="lbl">Do zapłaty</div><div class="val ${a.unpaid ? 'warn' : ''}">${zl0(a.unpaid)}</div></div>` : '';
   $('#cfHistory').innerHTML = ps.length ? ps.map(p => { const c = calc(p); return `<tr data-act="edit" data-id="${p.id}" style="cursor:pointer"><td>${fmtDate(p.date)}</td><td><b>${esc(p.name)}</b>${p.qty > 1 ? ' ×' + p.qty : ''}</td><td>${stageChip(p)}</td><td class="num">${zl(c.price)}</td><td>${payChip(p)}</td></tr>`; }).join('') : '<tr><td class="muted">Brak zamówień.</td></tr>';
   $('#cfNewPrint').classList.toggle('hidden', !name);
@@ -1264,7 +1313,7 @@ function renderFilaments(){
       <div style="min-width:0;flex:1"><b style="display:block">${esc(f.name)}</b><span class="muted" style="font-size:12px">${esc([f.type, f.color].filter(Boolean).join(' · '))}</span>
       <div style="margin-top:6px;font-size:13px" class="${rem < low ? (rem <= 0 ? 'neg' : 'warn') : ''}"><b>${grams(Math.max(0, rem))}</b> na stanie${spools > 1.05 ? ` <span class="muted">(${spools.toLocaleString('pl-PL', { maximumFractionDigits: 1 })} szpuli)</span>` : ''}</div></div></div>
       <div class="kv"><span>Cena / kg</span><b>${zl(filPPK(f))}</b><span>Szpula</span><b>${zl(num(f.spoolPrice))} / ${grams(sw)}</b><span>Zużyto łącznie</span><b>${grams(used)}</b><span>Wydruki</span><b>${db.prints.filter(p => p.filamentId === f.id).length}</b></div>
-      <div class="row"><button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button><button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button><button class="btn sm icon" data-act="thermalFil" data-id="${f.id}" title="Etykieta na szpulę (MX06)">🏷️</button><span class="spacer"></span><button class="btn sm icon danger" data-act="delFil" data-id="${f.id}" title="Usuń">✕</button></div>
+      <div class="row">${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button><button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button><button class="btn sm icon" data-act="thermalFil" data-id="${f.id}" title="Etykieta na szpulę (MX06)">🏷️</button><span class="spacer"></span><button class="btn sm icon danger" data-act="delFil" data-id="${f.id}" title="Usuń">✕</button></div>
     </div>`; }).join('') || '<div class="empty" style="grid-column:1/-1"><div class="em">🧵</div>Dodaj swoje szpule – aplikacja sama policzy cenę za kg i będzie pilnować, ile zostało.</div>';
 }
 let editingFil = null;
@@ -1273,7 +1322,7 @@ function openFil(id){
   const F = $('#fForm');
   F.name.value = f?.name || ''; F.type.value = f?.type || ''; F.color.value = f?.color || ''; F.colorHex.value = f?.colorHex || '#7c5cff';
   F.spoolPrice.value = f ? f.spoolPrice : ''; F.spoolWeight.value = f ? f.spoolWeight : 1000;
-  F.remaining.value = f ? Math.round(filRemaining(f)) : 1000;
+  F.remaining.value = f ? Math.round(filRemaining(f)) : 1000; F.shopUrl.value = f?.shopUrl || '';
   $('#ffTitle').textContent = f ? 'Edycja filamentu' : 'Nowy filament';
   $('#filDlg').showModal();
 }
@@ -1281,7 +1330,9 @@ $('#fForm').color.addEventListener('input', e => { const g = guessColor(e.target
 $('#fForm').spoolWeight.addEventListener('input', e => { if (!editingFil) $('#fForm').remaining.value = e.target.value; });
 $('#fForm').addEventListener('submit', () => {
   const F = $('#fForm');
-  const data = { name: F.name.value.trim(), type: F.type.value.trim(), color: F.color.value.trim(), colorHex: F.colorHex.value, spoolPrice: num(F.spoolPrice.value), spoolWeight: num(F.spoolWeight.value) || 1000 };
+  const data = { name: F.name.value.trim(), type: F.type.value.trim(), color: F.color.value.trim(), colorHex: F.colorHex.value, spoolPrice: num(F.spoolPrice.value), spoolWeight: num(F.spoolWeight.value) || 1000, shopUrl: httpsUrl(F.shopUrl.value.trim()) };
+  if (!data.shopUrl) delete data.shopUrl;
+  if (editingFil){ const of = filById(editingFil); if (of && !data.shopUrl) delete of.shopUrl; }
   if (editingFil){ const f = filById(editingFil); Object.assign(f, data); f.bought = filUsed(f.id) + num(F.remaining.value);
     db.prints.forEach(p => { if (p.filamentId === f.id) p.filamentLabel = filLabel(f); }); }
   else { const id = uid(); db.filaments.push({ id, ...data, bought: num(F.remaining.value) }); }
@@ -1295,10 +1346,11 @@ function delFil(id){ const i = db.filaments.findIndex(f => f.id === id); if (i <
 /* ======================= DIALOG WYDRUKU ======================= */
 const PF = $('#pForm');
 PF.stage.innerHTML = STAGES.map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-let editingId = null, photoData = '';
+let editingId = null, photoData = '', pfBase = null;
 function setPhoto(d){ photoData = d || '';
   $('#photoDrop').innerHTML = photoData ? `<img src="${photoData}" alt=""><button type="button" class="btn sm icon rm" id="photoRm" title="Usuń zdjęcie">✕</button>` : '<span>📷 Dodaj zdjęcie<br><small>kliknij lub wklej Ctrl+V</small></span>'; }
 function openPrint(id, preset = {}, dup = false){
+  if (isHelper() && (!id || dup)){ toast('Nowe zlecenia dodają osoby z pełnym dostępem'); return; }
   const p = id ? db.prints.find(x => x.id === id) : null;
   editingId = p && !dup ? p.id : null;
   fillFilSelects();
@@ -1316,9 +1368,10 @@ function openPrint(id, preset = {}, dup = false){
   $('#pfDelete').classList.toggle('hidden', !editingId);
   $('#pfThermal').classList.toggle('hidden', !editingId);
   $('#pfBill').classList.toggle('hidden', !editingId || !db.settings.bizMode);
+  $('#pfTrack').classList.toggle('hidden', !editingId); $('#pfHist').classList.toggle('hidden', !editingId || !cloudOn() || cloudDb !== 'new');
   $('#pfBill').textContent = p?.billNo && !dup ? '📄 Rachunek ' + p.billNo : '📄 Rachunek';
   $('#pfSave').textContent = editingId ? 'Zapisz zmiany' : 'Zapisz wydruk';
-  updateLive();
+  updateLive(); pfBase = editingId ? readPF() : null;
   $('#printDlg').showModal();
   setTimeout(() => (editingId ? PF.price : PF.name).focus(), 50);
 }
@@ -1356,7 +1409,9 @@ PF.addEventListener('submit', e => {
   if (!PF.name.value.trim() || !PF.date.value) return;
   const p = readPF();
   if (p.printerId){ lastPrinter = p.printerId; try { localStorage.setItem('wydrukowo-last-printer', lastPrinter); } catch {} }
-  if (editingId){ const i = db.prints.findIndex(x => x.id === editingId); db.prints[i] = { ...db.prints[i], ...p }; toast('Zapisano zmiany'); }
+  if (editingId){ const i = db.prints.findIndex(x => x.id === editingId); if (i < 0){ e.preventDefault(); toast('⚠ To zlecenie zostało w międzyczasie usunięte przez inną osobę'); return; }
+    const ch = {}; for (const k in p) if (!pfBase || canon(p[k]) !== canon(pfBase[k]) || !(k in db.prints[i])) ch[k] = p[k];   // ktoś inny mógł w tym czasie zmienić pozostałe pola
+    db.prints[i] = { ...db.prints[i], ...ch }; toast('Zapisano zmiany'); }
   else { const nid = uid(); db.prints.push({ id: nid, created: Date.now(), ...p }); toast('Zapisano wydruk ✓', { label: '🖨️ Paragon', fn: () => openThermal({ type: 'print', ids: [nid] }) }); }
   save(); renderAll();
 });
@@ -1378,6 +1433,7 @@ function resizeImage(file, max = 360, bg = null){
 }
 
 function deletePrint(id){
+  if (isHelper()) return;
   const i = db.prints.findIndex(p => p.id === id); if (i < 0) return;
   const [p] = db.prints.splice(i, 1); save(); renderAll();
   toast(`Usunięto „${p.name}”`, { label: 'Cofnij', fn: () => { db.prints.splice(i, 0, p); save(); renderAll(); } });
@@ -1568,7 +1624,7 @@ function matchFilament(type, color){
   return same.map(f => ({ f, d: rgb(f.colorHex || '#888888').reduce((a, v, i) => a + (v - c[i]) ** 2, 0) })).sort((a, b) => a.d - b.d)[0].f;
 }
 async function importSlicer(file, target){
-  if (!file) return;
+  if (!file || isHelper()) return;
   if (!SLICER_EXT.test(file.name)){ toast('Obsługiwane pliki: .gcode i .3mf (Bambu Studio, OrcaSlicer, PrusaSlicer, Cura)'); return; }
   toast('Czytam ' + file.name + '…');
   let r;
@@ -1656,6 +1712,8 @@ function bill(id){
       <div style="border-top:1px solid #999;padding-top:6px">podpis osoby uprawnionej do odbioru rachunku</div></div>`;
   window.print();
 }
+$('#pfTrack').addEventListener('click', () => { const id = editingId; $('#printDlg').close(); openTrack(id); });
+$('#pfHist').addEventListener('click', () => { const p = db.prints.find(x => x.id === editingId); $('#printDlg').close(); if (p) histOpen({ kind: 'print', id: p.id, name: p.name }); });
 $('#pfBill').addEventListener('click', () => { const id = editingId; $('#printDlg').close(); bill(id); });
 
 /* =========================================================
@@ -2089,7 +2147,7 @@ $('#importFile').addEventListener('change', async e => {
   const file = e.target.files[0]; if (!file) return;
   try { const d = JSON.parse(await file.text()); if (!Array.isArray(d.prints)) throw 0;
     if (confirm(`Wczytać kopię z ${d.prints.length} wydrukami?\n\nOK = zastąp obecne dane\n(obecne ${db.prints.length} wydruków zostanie zastąpione)`)){
-      db = migrate(d); save(); applyTheme(); renderAll(); toast('Wczytano kopię'); }
+      db = migrate(d); delete db.origin; delete db.sync; markOrigin(); save(); applyTheme(); renderAll(); toast('Wczytano kopię'); }
   } catch { alert('To nie jest poprawny plik kopii wydrukowo.pl.'); }
   e.target.value = '';
 });
@@ -2105,7 +2163,7 @@ $('#wipe').addEventListener('click', () => {
   if (!confirm('Na pewno usunąć WSZYSTKIE wydruki, klientów, filamenty i ustawienia?\nTego nie da się cofnąć (chyba że masz kopię).' +
     (cloudOn() ? '\n\nUWAGA: jesteś zalogowany do chmury – dane znikną też z chmury i u wszystkich osób w pracowni.' : ''))) return;
   if (!confirm('Ostatnie potwierdzenie – usuwam wszystko?')) return;
-  db = migrate({}); save(); applyTheme(); renderAll(); toast('Usunięto wszystkie dane');
+  db = migrate({}); markOrigin(); save(); applyTheme(); renderAll(); toast('Usunięto wszystkie dane');
 });
 
 /* ---- autozapis do pliku (Chrome / Edge) ---- */
@@ -2143,6 +2201,8 @@ document.addEventListener('click', e => {
     case 'next': { const p = db.prints.find(x => x.id === id); const i = STAGES.findIndex(s => s[0] === p.stage); setStage(id, STAGES[Math.min(3, i + 1)][0]); break; }
     case 'receipt': receipt(id); break;
     case 'bill': bill(id); break;
+    case 'buy': openBuy(id); break;
+    case 'track': openTrack(id); break;
     case 'slicer': slicerTarget = b.dataset.target || 'new'; $('#slicerFile').click(); break;
     case 'editQuote': editQuote(id); break;
     case 'acceptQuote': acceptQuote(id); break;
@@ -2240,10 +2300,11 @@ function renderCmd(){
     ['👥', 'Klienci', () => go('clients')], ['🧵', 'Filamenty', () => go('filaments')], ['🧮', 'Kalkulator wyceny', () => go('calc')], ['⚙️', 'Ustawienia', () => go('settings')], ['👤', 'Profil i konto', () => go('profile')],
     ['➕', 'Nowy filament', () => openFil(null)], ['➕', 'Nowy klient', () => openClient(null)], ['💸', 'Pokaż niezapłacone', () => { go('prints'); $('#pStatus').value = 'unpaid'; renderPrints(); }],
     ['🛟', 'Pobierz kopię zapasową', backup], ['🌓', 'Przełącz motyw jasny / ciemny', toggleTheme],
-  ].filter(a => !q || a[1].toLowerCase().includes(q)).map(a => ({ g: 'Akcje', ico: a[0], t: a[1], fn: a[2] }));
+    ['🕘', 'Historia zmian', () => histOpen()],
+  ].filter(a => !isHelper() || ['Zlecenia (tablica)', 'Filamenty', 'Profil i konto', 'Przełącz motyw jasny / ciemny'].includes(a[1])).filter(a => !q || a[1].toLowerCase().includes(q)).map(a => ({ g: 'Akcje', ico: a[0], t: a[1], fn: a[2] }));
   const prints = q ? db.prints.filter(p => [p.name, p.client, p.notes].join(' ').toLowerCase().includes(q)).slice(0, 8)
     .map(p => ({ g: 'Wydruki', ico: '🧊', t: p.name, sub: `${p.client || '—'} · ${fmtDate(p.date)}`, fn: () => openPrint(p.id) })) : [];
-  const clients = q ? clientStats().filter(c => c.name.toLowerCase().includes(q)).slice(0, 5).map(c => ({ g: 'Klienci', ico: '👤', t: c.name, sub: `${c.n} zam.`, fn: () => openClient(c.name) })) : [];
+  const clients = q && !isHelper() ? clientStats().filter(c => c.name.toLowerCase().includes(q)).slice(0, 5).map(c => ({ g: 'Klienci', ico: '👤', t: c.name, sub: `${c.n} zam.`, fn: () => openClient(c.name) })) : [];
   cmdItems = [...prints, ...clients, ...actions]; cmdSel = 0;
   let lastG = '';
   $('#cmdList').innerHTML = cmdItems.map((it, i) => { const h = it.g !== lastG ? `<div class="cmd-group">${it.g}</div>` : ''; lastG = it.g;
@@ -2268,14 +2329,14 @@ document.addEventListener('keydown', e => {
 /* ======================= RENDER ======================= */
 function renderBadges(){
   const q = db.prints.filter(p => p.stage === 'queue' || p.stage === 'printing').length;
-  const debtors = new Set(db.prints.filter(p => p.status === 'unpaid' && !p.failed && p.client).map(p => p.client)).size;
+  const debtors = new Set(db.prints.filter(p => p.status === 'unpaid' && !p.failed && num(p.price) > 0 && p.client).map(p => p.client)).size;
   const low = db.filaments.filter(f => filRemaining(f) < num(db.settings.lowStockG)).length;
   const set = (id, n) => { const b = $(id); b.textContent = n; b.classList.toggle('hidden', !n); };
   set('#bdgBoard', q); set('#bdgClients', debtors); set('#bdgFil', low);
   set('#bdgQuotes', db.quotes.filter(x => quoteState(x)[0] === 'open').length);
 }
 function renderView(){
-  ({ dashboard: renderDashboard, prints: renderPrints, board: renderBoard, clients: renderClients, filaments: renderFilaments, calc: () => { renderCalc(); renderQuotes(); }, settings: renderSettings, profile: renderProfile })[view]();
+  ({ dashboard: renderDashboard, prints: renderPrints, board: renderBoard, clients: renderClients, filaments: renderFilaments, calc: () => { renderCalc(); renderQuotes(); }, settings: renderSettings, profile: renderProfile, history: renderHistory })[view]();
 }
 function renderAll(){
   $('#clientList').innerHTML = clientStats().map(c => c.name).sort((a, b) => a.localeCompare(b, 'pl')).map(c => `<option value="${esc(c)}">`).join('');
@@ -2294,11 +2355,12 @@ var CLOUD_URL = 'https://bgljqqypotonizvljtxj.supabase.co';   // np. https://abc
 var CLOUD_KEY = 'sb_publishable_tzy6EREp7KSTz6ENySU_bw_VAN2SJbI';   // klucz „publishable” / „anon” (publiczny – dane chronią zasady RLS w bazie)
 var CKEY = 'wydrukowo-cloud';
 var LOCAL_SETTINGS = ['theme', 'printerEnergy'];         // tych ustawień nie synchronizujemy (każde urządzenie ma swoje)
+var cloudDb = '';                                         // 'new' = baza z uprawnieniami i historią
 var cs = null, cloudWs = [], cloudBusy = false, cloudAgain = false, cloudTimer = null, cloudStatus = { t: 'off', msg: '' };
 
 function cloudConfigured(){ return !!(CLOUD_URL && CLOUD_KEY); }
 function cloudOn(){ return !!(cloudConfigured() && cs && cs.session && cs.ws); }
-function csLoad(){ try { cs = JSON.parse(localStorage.getItem(CKEY)) || {}; } catch { cs = {}; } cs.shadow = cs.shadow || {}; }
+function csLoad(){ try { cs = JSON.parse(localStorage.getItem(CKEY)) || {}; } catch { cs = {}; } cs.shadow = cs.shadow || {}; cs.fields = cs.fields || {}; }
 function csSave(){ try { localStorage.setItem(CKEY, JSON.stringify(cs)); } catch {} }
 
 // stabilny zapis JSON (posortowane klucze) – baza przestawia kolejność pól, a my porównujemy treść
@@ -2311,6 +2373,10 @@ function hsh(str){ let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str
   h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
 const hashOf = data => hsh(canon(data));
+// skróty pól ostatnio zsynchronizowanej wersji – dzięki nim wysyłamy i łączymy tylko to, co się zmieniło
+function fieldsOf(d){ const o = {}; for (const k in d) if (d[k] !== undefined) o[k] = hsh(canon(d[k])).slice(-7); return o; }
+function fieldDiff(f0, d){ const f1 = fieldsOf(d), set = {}, unset = []; for (const k in f1) if (f1[k] !== f0[k]) set[k] = d[k]; for (const k in f0) if (!(k in f1)) unset.push(k); return { set, unset }; }
+var noMerge = false;
 
 // wszystkie dane jako rekordy  „rodzaj:id” → { kind, id, data }
 function cloudRecords(){
@@ -2357,7 +2423,7 @@ async function cFetch(path, { method = 'GET', body, auth = true, headers = {} } 
   const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch {}
   if (!r.ok){
     if (r.status === 401 && auth && cs.session){ cs.session.expires_at = 0; }
-    throw new Error(cErr(j, r.status));
+    throw Object.assign(new Error(cErr(j, r.status)), { status: r.status });
   }
   return j;
 }
@@ -2365,9 +2431,9 @@ function cErr(j, status){
   const m = (j && (j.msg || j.message || j.error_description || j.error)) || ('Błąd ' + status);
   const pl = { 'Invalid login credentials': 'Zły e-mail lub hasło', 'User already registered': 'To konto już istnieje – zaloguj się',
     'Email not confirmed': 'Najpierw potwierdź e-mail (link w skrzynce)', 'Password should be at least 6 characters': 'Hasło musi mieć min. 6 znaków',
-    'Signup requires a valid password': 'Podaj hasło', 'Unable to validate email address: invalid format': 'Niepoprawny adres e-mail' };
+    'Signup requires a valid password': 'Podaj hasło', 'Token has expired or is invalid': 'Kod jest niepoprawny albo wygasł', 'Email address not authorized': 'Wysyłanie e-maili nie jest jeszcze włączone – skontaktuj się z twórcą programu', 'Error sending': 'Nie udało się wysłać e-maila – spróbuj później', 'should be different from the old': 'Nowe hasło musi być inne niż poprzednie', 'Unable to validate email address: invalid format': 'Niepoprawny adres e-mail' };
   for (const k in pl) if (String(m).includes(k)) return pl[k];
-  if (/rate limit/i.test(m)) return 'Za dużo prób – odczekaj chwilę';
+  if (/rate limit|only request this after/i.test(m)) return 'Za dużo prób – odczekaj chwilę';
   return String(m);
 }
 function cSetSession(s){
@@ -2390,41 +2456,163 @@ async function cEnsureToken(){
 }
 
 /* ---- konto ---- */
+/* ---- pytanie z kilkoma odpowiedziami ---- */
+let askDone = null;
+function ask(title, html, buttons){
+  if (askDone){ askDone(null); askDone = null; } if ($('#askDlg').open) $('#askDlg').close();
+  return new Promise(res => { askDone = res; $('#askTitle').textContent = title; $('#askBody').innerHTML = html;
+    $('#askFoot').innerHTML = buttons.map(b => `<button class="btn ${b.cls || ''}" type="button" data-v="${b.v}">${esc(b.label)}</button>`).join('');
+    $('#askDlg').showModal(); });
+}
+function askClose(v){ const f = askDone; askDone = null; $('#askDlg').close(); f?.(v); }
+$('#askDlg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) askClose(b.dataset.v); });
+$('#askDlg').addEventListener('cancel', e => { e.preventDefault(); askClose(null); });
+$('#askX').addEventListener('click', () => askClose(null));
+
+/* ---- dane każdego konta osobno ----
+   db.origin mówi, do którego konta i pracowni należą dane widoczne teraz w programie.
+   Dane innych kont są odłożone na bok (nigdy nie są nadpisywane ani mieszane bez pytania). */
+const NOACC = 'bez-konta', stashKey = id => KEY + '@' + id;
+function hasData(d = db){ return !!(d.prints.length || d.filaments.length || Object.keys(d.clients).length || d.quotes.length || d.printers.length); }
+function stashIndex(){ try { return JSON.parse(localStorage.getItem('wydrukowo-odlozone')) || []; } catch { return []; } }
+function stashGet(id){ try { const j = NATIVE?.stashGet ? NATIVE.stashGet(id) : localStorage.getItem(stashKey(id)); return j ? migrate(JSON.parse(j)) : null; } catch { return null; } }
+function stashPut(id, d, sync){
+  if (stashGet(id)) id += '-' + Date.now();            // nigdy nie nadpisujemy wcześniej odłożonych danych
+  const j = JSON.stringify(sync ? { ...d, sync } : d); let ok = false;
+  if (NATIVE?.stashPut) ok = NATIVE.stashPut(id, j) === true; else try { localStorage.setItem(stashKey(id), j); ok = localStorage.getItem(stashKey(id)) === j; } catch {}
+  if (ok) try { localStorage.setItem('wydrukowo-odlozone', JSON.stringify([...stashIndex().filter(x => x.id !== id), { id, email: d.origin?.email || '', n: d.prints.length, at: Date.now() }])); } catch {}
+  return ok;
+}
+function stashDel(id){ try { NATIVE?.stashDel ? NATIVE.stashDel(id) : localStorage.removeItem(stashKey(id)); localStorage.setItem('wydrukowo-odlozone', JSON.stringify(stashIndex().filter(x => x.id !== id))); } catch {} }
+function useDb(d){ const keep = {}; LOCAL_SETTINGS.forEach(k => keep[k] = db.settings[k]); db = d ? { ...d, settings: { ...d.settings, ...keep } } : migrate({ settings: keep }); const sync = db.sync; delete db.sync; persist(); return sync; }
+function markOrigin(){ if (!cloudOn()) return; const o = { id: myId(), email: cs.session.user.email, ws: cs.ws, role: isHelper() ? 'helper' : 'member' }; if (canon(db.origin || null) !== canon(o)){ db.origin = o; persist(); } }
+const syncState = () => ({ user: db.origin?.id, ws: db.origin?.ws, shadow: cs.shadow, fields: cs.fields });
+// cudzych kont nie pokazujemy – „Ukryj” ma naprawdę ukrywać
+function stashHTML(){ const all = stashIndex(), l = all.filter(x => x.id.startsWith(NOACC) || (myId() && x.id.startsWith(myId()))); return all.length && !l.length ? '<p class="hint">Na tym urządzeniu są ukryte dane innego konta. Wrócą po zalogowaniu na nie.</p>' : l.length ? `<div class="cl-sec"><b>Odłożone dane na tym urządzeniu</b>${l.map(x => `<div class="row" style="margin-top:8px"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(x.email || 'Bez konta')} <span class="muted">· wydruki: ${num(x.n)} · ${new Date(x.at).toLocaleDateString('pl-PL')}</span></span><button class="btn sm" data-c="stash" data-v="${esc(x.id)}">Pobierz kopię</button></div>`).join('')}<p class="hint">Dane konta wrócą same po zalogowaniu na nie. Dane „bez konta” wrócą po wylogowaniu.</p></div>` : ''; }
+
+/* ---- konto ---- */
+var authFlow = null, docsOn = false;                   // authFlow: { type: 'signup' | 'recovery', email } = czekamy na kod z e-maila
 async function cAuth(kind){
   const email = $('#ceEmail').value.trim(), password = $('#cePass').value;
   if (!email || !password) return toast('Wpisz e-mail i hasło');
-  const btns = $$('#cloudBox button'); btns.forEach(b => b.disabled = true);
+  if (kind === 'signup' && docsOn && !$('#ceOk')?.checked) return toast('Zaznacz zgodę na regulamin i politykę prywatności');
+  await cBusy(async () => {
+    let j;
+    try { j = await cFetch(kind === 'signup' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email, password } }); }
+    catch (e){ if (kind === 'login' && /potwierdź e-mail/.test(e.message)){ authFlow = { type: 'signup', email }; renderCloud(); toast('Najpierw potwierdź e-mail – wpisz kod albo wyślij nowy'); return; } throw e; }
+    if (!j || !j.access_token){ authFlow = { type: 'signup', email }; renderCloud(); toast('Wpisz kod z e-maila'); return; }
+    await afterLogin(j, kind === 'signup');
+  });
+}
+async function cBusy(fn){ const l = () => $$('#cloudBox button'); l().forEach(b => b.disabled = true); try { await fn(); } catch (e){ toast('⚠ ' + e.message); } finally { l().forEach(b => b.disabled = false); } }
+async function cForgot(){
+  const email = $('#ceEmail').value.trim(); if (!email){ toast('Wpisz swój e-mail, a potem kliknij „Nie pamiętam hasła”'); $('#ceEmail').focus(); return; }
+  await cBusy(async () => { await cFetch('/auth/v1/recover', { method: 'POST', auth: false, body: { email } }); authFlow = { type: 'recovery', email }; renderCloud(); toast('Jeśli to konto istnieje, wysłaliśmy kod na e-mail'); });
+}
+async function cResend(){
+  await cBusy(async () => { const f = authFlow; await cFetch(f.type === 'signup' ? '/auth/v1/resend' : '/auth/v1/recover', { method: 'POST', auth: false, body: f.type === 'signup' ? { type: 'signup', email: f.email } : { email: f.email } }); toast('Wysłano nowy kod'); });
+}
+async function cVerify(){
+  const f = authFlow, token = $('#ceCode').value.replace(/\s/g, ''), pw = $('#ceNew')?.value;
+  if (!/^\d{6,10}$/.test(token)) return toast('Wpisz kod z e-maila (same cyfry)'); if (f.type === 'recovery' && (pw || '').length < 6) return toast('Nowe hasło musi mieć min. 6 znaków');
+  await cBusy(async () => {
+    const j = f.ses || await cFetch('/auth/v1/verify', { method: 'POST', auth: false, body: { type: f.type, email: f.email, token } });
+    if (!j || !j.access_token) throw new Error('Kod jest niepoprawny albo wygasł');
+    if (f.type === 'recovery'){
+      f.ses = j;   // kod jest jednorazowy – gdyby hasło nie przeszło, nie pytamy o niego drugi raz
+      await cFetch('/auth/v1/user', { method: 'PUT', auth: false, body: { password: pw }, headers: { Authorization: 'Bearer ' + j.access_token } });
+      await cFetch('/auth/v1/logout?scope=others', { method: 'POST', auth: false, headers: { Authorization: 'Bearer ' + j.access_token } }).catch(() => {});
+    }
+    authFlow = null; await afterLogin(j, f.type === 'signup');
+    if (f.type === 'recovery') toast('Hasło zmienione ✓');
+  });
+}
+async function afterLogin(j, created){
+  const kept = cs.kept || syncState(); cs = { shadow: {}, fields: {} }; cSetSession(j);
   try {
-    const j = await cFetch(kind === 'signup' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email, password } });
-    if (!j || !j.access_token){ toast('Konto założone – kliknij link w e-mailu, a potem zaloguj się tutaj'); return; }
-    cSetSession(j);
-    await cLoadWs();
-    if (!cloudWs.length){ const w = await cFetch('/rest/v1/rpc/create_workspace', { method: 'POST', body: { p_name: (db.settings.shopName || 'Moja pracownia') } }); await cLoadWs(); cs.ws = w.id; }
-    else cs.ws = cloudWs.find(w => w.owner === cs.session.user.id)?.id || cloudWs[0].id;
-    cs.cursor = null; cs.shadow = {}; csSave();
-    toast(kind === 'signup' ? 'Konto założone ✓ – dane wysyłają się do chmury' : 'Zalogowano ✓ – łączę dane z chmurą');
-    renderCloud(); await cloudSync();
-  } catch (e){ toast('⚠ ' + e.message); }
-  finally { btns.forEach(b => b.disabled = false); }
+    await cLoadWs(); let own = cloudWs.find(w => w.owner === myId());
+    if (!own){ await cFetch('/rest/v1/rpc/create_workspace', { method: 'POST', body: { p_name: db.settings.shopName || 'Moja pracownia' } }); await cLoadWs(); own = cloudWs.find(w => w.owner === myId()); }
+    const o = db.origin || null, mine = !!o && o.id === myId(), back = mine && cloudWs.some(w => w.id === o.ws);
+    let ws = own.id, sync = null;
+    if (back){ ws = o.ws; if (kept && kept.user === o.id && kept.ws === o.ws) sync = kept; }
+    else {
+      if (hasData()){
+        const who = !o ? 'nie należą do żadnego konta' : mine ? 'są z pracowni, do której nie masz już dostępu' : 'należą do konta ' + o.email;
+        const add = { v: 'add', label: 'Dodaj do tego konta', cls: !o ? 'primary' : '' }, sep = { v: 'sep', label: 'Trzymaj osobno', cls: o ? 'primary' : '' };
+        const v = await ask('Dane na tym urządzeniu', `<p style="margin-top:0">W programie są już dane (wydruki: <b>${db.prints.length}</b>, filamenty: <b>${db.filaments.length}</b>), które <b>${esc(who)}</b>.</p><p>Co z nimi zrobić po zalogowaniu na <b>${esc(cs.session.user.email)}</b>?</p><p class="hint"><b>Dodaj</b> – trafią do chmury tego konta.<br><b>Trzymaj osobno</b> – zostaną odłożone na tym urządzeniu, nic nie znika.</p>`, [{ v: '', label: 'Anuluj' }, ...(o ? [add, sep] : [sep, add])]);
+        if (!v) throw new Error('Anulowano logowanie');
+        if (v === 'sep'){ if (!stashPut(o ? o.id : NOACC, db, o ? kept : null)) throw new Error('Nie udało się odłożyć danych (brak miejsca). Niczego nie zmieniono.'); useDb(null); }
+        else { delete db.origin; }
+      }
+      if (!hasData()){ const st = stashGet(myId()); if (st && st.origin && cloudWs.some(w => w.id === st.origin.ws)){ sync = useDb(st) || null; ws = st.origin.ws; stashDel(myId()); } else { delete db.origin; } }
+    }
+    cs.ws = ws; cs.roleWs = ws; cs.role = db.origin && db.origin.role === 'helper' ? 'helper' : 'member';
+    // wracamy do wcześniejszych danych tego konta: pełne sprawdzenie, ale bez gubienia niewysłanych zmian
+    if (sync && sync.ws === ws && sync.shadow){ cs.shadow = sync.shadow; cs.fields = sync.fields || {}; cs.resume = true; for (const k in cs.shadow) if (k.startsWith('profile:')) delete cs.shadow[k]; }
+    csSave(); markOrigin(); applyRole();
+    toast(created ? 'Konto założone ✓ – dane wysyłają się do chmury' : 'Zalogowano ✓ – łączę dane z chmurą');
+    renderAll(); renderCloud(); await cloudSync();
+  } catch (e){ if (!cs.ws){ try { await cFetch('/auth/v1/logout?scope=local', { method: 'POST' }); } catch {} cs = { shadow: {}, kept }; csSave(); cloudWs = []; cStatus('off'); renderCloud(); } throw e; }
 }
 async function cLogout(){
-  if (!confirm('Wylogować z chmury?\nDane zostają na tym urządzeniu, ale przestaną się synchronizować.')) return;
+  const me = cs.session.user.email;
+  const v = await ask('Wylogować się?', `<p style="margin-top:0">Co zrobić z danymi konta <b>${esc(me)}</b> na tym urządzeniu?</p><p class="hint"><b>Ukryj</b> – znikną z programu i wrócą po zalogowaniu na to konto. Najlepsze na wspólnym komputerze.<br><b>Zostaw widoczne</b> – możesz dalej pracować na tym urządzeniu, bez synchronizacji.</p>`, [{ v: '', label: 'Anuluj' }, { v: 'keep', label: 'Zostaw widoczne' }, { v: 'hide', label: 'Ukryj i wyloguj', cls: 'primary' }]);
+  if (!v) return;
+  while (cloudBusy) await sleep(200); await cloudSync();
+  if (cloudStatus.t === 'err' && !confirm('Ostatnie zmiany nie dotarły do chmury (' + cloudStatus.msg + ').\nZostaną na tym urządzeniu i wyślą się po ponownym zalogowaniu.\n\nWylogować mimo to?')) return;
+  markOrigin(); const st = syncState();
+  if (v === 'hide' && hasData() && !stashPut(myId(), db, st)){ toast('⚠ Brak miejsca, żeby odłożyć dane – wybierz „Zostaw widoczne” albo zwolnij miejsce'); return; }
   try { await cFetch('/auth/v1/logout?scope=local', { method: 'POST' }); } catch {}   // tylko to urządzenie
-  cs = { shadow: {} }; csSave(); cloudWs = []; db.profiles = []; persist(); cStatus('off'); renderCloud(); toast('Wylogowano z chmury');
+  cs = { shadow: {} }; cloudWs = []; cloudDb = '';
+  if (v === 'hide'){ const l = stashGet(NOACC); useDb(l); if (l) stashDel(NOACC); else { delete db.origin; persist(); } }
+  else { cs.kept = st; db.profiles = []; persist(); }
+  csSave(); cStatus('off'); applyRole(); applyTheme(); renderAll(); renderCloud(); toast(v === 'hide' ? 'Wylogowano – dane konta są ukryte' : 'Wylogowano z chmury');
 }
+async function cDeleteAccount(){
+  const email = cs.session.user.email;
+  const v = await ask('Usunąć konto?', `<p style="margin-top:0">To usunie z chmury konto <b>${esc(email)}</b>, Twój profil oraz <b>wszystkie pracownie, których jesteś właścicielem</b>, razem z ich danymi. <b>Nie da się tego cofnąć.</b></p><p>Dane widoczne teraz w programie zostaną na tym urządzeniu jako „bez konta”. Pracowni z zespołem nie można usunąć – najpierw przekaż ją innej osobie albo usuń z niej zespół.</p>
+    <div class="fg" style="grid-template-columns:1fr"><label class="f">Hasło<input id="delPw" type="password" autocomplete="current-password"></label><label class="f">Wpisz słowo USUŃ<input id="delWord" autocomplete="off"></label></div>`, [{ v: '', label: 'Anuluj', cls: 'primary' }, { v: 'del', label: 'Usuń konto na zawsze', cls: 'danger' }]);
+  if (v !== 'del') return; const pw = $('#delPw').value, word = $('#delWord').value.trim().toUpperCase(); $('#askBody').innerHTML = '';
+  if (word !== 'USUŃ' && word !== 'USUN') return toast('Nie usunięto – wpisz słowo USUŃ'); if (!pw) return toast('Nie usunięto – podaj hasło');
+  await cBusy(async () => {
+    try { cSetSession(await cFetch('/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email, password: pw } })); } catch (e){ throw new Error(/Zły e-mail/.test(e.message) ? 'Nie usunięto – złe hasło' : e.message); }
+    while (cloudBusy) await sleep(200); clearTimeout(cloudTimer); cloudBusy = true;
+    try { await cFetch('/rest/v1/rpc/delete_my_account', { method: 'POST', body: {} }); } catch (e){ throw new Error(e.status === 404 ? 'Usuwanie konta będzie dostępne po aktualizacji bazy' : e.message); } finally { cloudBusy = false; }
+    const help = isHelper(); cs = { shadow: {} }; cloudWs = []; cloudDb = ''; db.profiles = []; delete db.origin; if (help) useDb(null); persist(); csSave(); cStatus('off'); applyRole(); renderAll(); renderCloud(); toast('Konto usunięte. Dane na tym urządzeniu zostały.');
+  });
+}
+async function cTransfer(userId){
+  const p = profOf(userId), m = (cloudWs.find(x => x.id === cs.ws)?.members || []).find(x => x.user_id === userId), nm = p.name || m?.email || 'tej osobie';
+  if (await ask('Przekazać pracownię?', `<p style="margin-top:0">Nowym właścicielem będzie <b>${esc(nm)}</b>. Ty zostaniesz w zespole z pełnym dostępem, ale nie będziesz już zmieniać uprawnień ani usuwać osób.</p>`, [{ v: '', label: 'Anuluj' }, { v: 'ok', label: 'Przekaż', cls: 'primary' }]) !== 'ok'){ renderMembers(); return; }
+  try { await cFetch('/rest/v1/rpc/transfer_workspace', { method: 'POST', body: { ws: cs.ws, p_user: userId } }); await cLoadWs(); renderCloud(); toast('Pracownia przekazana ✓'); } catch (e){ toast('⚠ ' + (e.status === 404 ? 'Dostępne po aktualizacji bazy' : e.message)); renderMembers(); }
+}
+
+/* ---- powiadomienia, gdy okno jest schowane ---- */
+var notifyOn = (() => { try { const v = localStorage.getItem('wydrukowo-powiadomienia'); return v === null ? !!NATIVE : v === '1'; } catch { return !!NATIVE; } })();
+function notify(title, body){
+  if (!notifyOn || document.visibilityState === 'visible' || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  try { const n = new Notification(title, { body, tag: 'wydrukowo', silent: false }); n.onclick = () => { NATIVE?.focus?.(); window.focus(); n.close(); }; } catch {}
+}
+async function setNotify(on){ if (on && typeof Notification !== 'undefined' && Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted'){ toast('Powiadomienia są zablokowane w przeglądarce'); on = false; } notifyOn = on; try { localStorage.setItem('wydrukowo-powiadomienia', on ? '1' : '0'); } catch {} renderCloud(); }
 
 /* ---- pracownie / zespół ---- */
 async function cLoadWs(){
-  cloudWs = await cFetch('/rest/v1/workspaces?select=id,name,owner,join_code,members(user_id,email,role)&order=created_at') || [];
+  try { cloudWs = await cFetch('/rest/v1/rpc/my_workspaces', { method: 'POST', body: {} }) || []; cloudDb = 'new'; }
+  catch (e){ if (e.status !== 404) throw e; cloudDb = 'old'; cloudWs = await cFetch('/rest/v1/workspaces?select=id,name,owner,join_code,members(user_id,email,role)&order=created_at') || []; }   // baza bez aktualizacji nr 1
   cloudWs.loadedAt = Date.now();
 }
 async function cSwitchWs(id, askCopy){
   if (id === cs.ws) return;
-  await cloudSync();                                    // najpierw wyślij wszystko z obecnej pracowni
-  const keepLocal = askCopy && (db.prints.length || db.filaments.length || Object.keys(db.clients).length) &&
+  if (cs.ws){                                           // najpierw wyślij wszystko z obecnej pracowni
+    while (cloudBusy) await sleep(200); await cloudSync();
+    const gone = cloudWs.loadedAt && !cloudWs.some(x => x.id === cs.ws);
+    if (cloudStatus.t === 'err' && !gone){ toast('⚠ Nie przełączono – Twoje zmiany nie dotarły jeszcze do chmury (' + cloudStatus.msg + ')'); renderCloud(); return; }
+  }
+  const helperThere = (cloudWs.find(x => x.id === id) || {}).role === 'helper';
+  const keepLocal = askCopy && !helperThere && (db.prints.length || db.filaments.length || Object.keys(db.clients).length) &&
     confirm('Skopiować Twoje obecne wydruki, filamenty i klientów do tej pracowni?\n\nOK – zespół zobaczy też Twoje dane\nAnuluj – zobaczysz tylko dane zespołu (Twoje zostają w Twojej pracowni w chmurze)');
-  if (!keepLocal){ const keep = {}; LOCAL_SETTINGS.forEach(k => keep[k] = db.settings[k]); db = migrate({ settings: keep }); persist(); }
-  cs.ws = id; cs.cursor = null; cs.shadow = {}; csSave();
+  if (!keepLocal) useDb(null);
+  cs.ws = id; cs.cursor = null; cs.shadow = {}; cs.fields = {}; cs.role = helperThere ? 'helper' : 'member'; cs.roleWs = id; csSave(); markOrigin(); applyRole();
   renderAll(); renderCloud(); await cloudSync();
 }
 async function cJoin(){
@@ -2441,7 +2629,7 @@ async function cRename(){
   catch (e){ toast('⚠ ' + e.message); }
 }
 async function cNewCode(){
-  if (!confirm('Utworzyć nowy kod zaproszenia? Stary przestanie działać (osoby już w zespole zostają).')) return;
+  if (!confirm('Utworzyć nowe kody zaproszeń? Stare przestaną działać (osoby już w zespole zostają).')) return;
   try { await cFetch('/rest/v1/rpc/new_join_code', { method: 'POST', body: { ws: cs.ws } }); await cLoadWs(); renderCloud(); }
   catch (e){ toast('⚠ ' + e.message); }
 }
@@ -2460,22 +2648,53 @@ async function cRemoveMember(userId, self){
 
 /* ---- synchronizacja ---- */
 async function cPush(){
-  const recs = cloudRecords(), rows = [], newHash = {};
-  for (const [key, r] of recs){ const h = hashOf(r.data); if (cs.shadow[key] !== h){ rows.push({ workspace_id: cs.ws, kind: r.kind, id: r.id, data: r.data, deleted: false }); newHash[key] = h; } }
+  if (isHelper()) return cPushHelper();
+  const recs = cloudRecords(), rows = [], part = [], newHash = {}, newF = {};
+  for (const [key, r] of recs){
+    const h = hashOf(r.data); if (cs.shadow[key] === h){ if (!cs.fields[key]) cs.fields[key] = fieldsOf(r.data); continue; }
+    newHash[key] = h; newF[key] = fieldsOf(r.data);
+    if (cloudDb === 'new' && !noMerge && cs.shadow[key] && cs.fields[key] && r.kind !== 'meta') part.push({ key, r, row: { kind: r.kind, id: r.id, ...fieldDiff(cs.fields[key], r.data) } });
+    else rows.push({ workspace_id: cs.ws, kind: r.kind, id: r.id, data: r.data, deleted: false });
+  }
+  const full = p => ({ workspace_id: cs.ws, kind: p.r.kind, id: p.r.id, data: p.r.data, deleted: false }), done = k => { if (newHash[k] === null){ delete cs.shadow[k]; delete cs.fields[k]; } else { cs.shadow[k] = newHash[k]; cs.fields[k] = newF[k]; } };
+  for (let i = 0; i < part.length; i += 40){
+    const p = part.slice(i, i + 40);
+    if (noMerge){ rows.push(...p.map(full)); continue; }
+    try {
+      const miss = await cFetch('/rest/v1/rpc/items_merge', { method: 'POST', body: { ws: cs.ws, p_rows: p.map(x => x.row) } }) || [];
+      for (const x of p) if (miss.includes(x.key)) rows.push(full(x)); else done(x.key); csSave();
+    } catch (e){ if (e.status !== 404) throw e; noMerge = true; rows.push(...p.map(full)); }   // baza bez aktualizacji nr 2
+  }
   for (const key in cs.shadow) if (!recs.has(key)){ const i = key.indexOf(':'); const kind = key.slice(0, i); rows.push({ workspace_id: cs.ws, kind, id: key.slice(i + 1), data: NEW_KINDS.has(kind) ? { _del: 1 } : null, deleted: true }); newHash[key] = null; }
   for (let i = 0; i < rows.length; i += 40){
-    const part = rows.slice(i, i + 40);
-    await cFetch('/rest/v1/items?on_conflict=workspace_id,kind,id', { method: 'POST', body: part, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
-    for (const r of part){ const k = r.kind + ':' + r.id; if (newHash[k] === null) delete cs.shadow[k]; else cs.shadow[k] = newHash[k]; }
+    const p = rows.slice(i, i + 40);
+    await cFetch('/rest/v1/items?on_conflict=workspace_id,kind,id', { method: 'POST', body: p, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+    for (const r of p) done(r.kind + ':' + r.id);
     csSave();
   }
+  return rows.length + part.length;
+}
+// pomocnik wysyła tylko zmiany w istniejących zleceniach i swój profil
+async function cPushHelper(){
+  const rows = [], hh = {};
+  for (const [key, r] of cloudRecords()){ const h = hashOf(r.data); if (cs.shadow[key] === h) continue;
+    if ((r.kind === 'print' && cs.shadow[key]) || (r.kind === 'profile' && r.id === myId())){ rows.push({ kind: r.kind, id: r.id, data: r.kind === 'print' && cs.fields[key] ? fieldDiff(cs.fields[key], r.data).set : r.data }); hh[key] = [h, fieldsOf(r.data)]; } }
+  for (let i = 0; i < rows.length; i += 40){ const part = rows.slice(i, i + 40);
+    await cFetch('/rest/v1/rpc/helper_save', { method: 'POST', body: { ws: cs.ws, p_rows: part } }); for (const r of part){ const k = r.kind + ':' + r.id; [cs.shadow[k], cs.fields[k]] = hh[k]; } csSave(); }
   return rows.length;
+}
+// rekord z chmury w takiej postaci, w jakiej zapisze się lokalnie (z wartościami domyślnymi) – do porównania
+function cloudNorm(row){
+  if (ARR_KINDS[row.kind]) return migrateOne(row.kind, { ...row.data, id: row.data?.id ?? row.id });
+  if (row.kind === 'settings'){ const d = { ...DEF, ...row.data }; LOCAL_SETTINGS.forEach(k => delete d[k]); return d; }
+  return row.data;
 }
 async function cPull(initial){
   const since = cs.cursor ? new Date(new Date(cs.cursor).getTime() - 120000).toISOString() : null;   // 2 min zapasu na równoczesne zapisy
-  const recs = cloudRecords(); let changed = 0, offset = 0, maxTs = cs.cursor;
+  const recs = cloudRecords(), news = []; let changed = 0, offset = 0, maxTs = cs.cursor;
+  const seen = (row, was) => { if (row.kind === 'print' && !initial && since) news.push(`${row.data?.name || was?.name || 'zlecenie'}${row.deleted ? ' – usunięte' : !was ? ' – nowe' : was.stage !== row.data?.stage ? ' → ' + (STAGE[row.data?.stage] || '') : ''}`); };
   for (;;){
-    const rows = await cFetch(`/rest/v1/items?select=kind,id,data,deleted,updated_at&workspace_id=eq.${cs.ws}` +
+    const rows = isHelper() ? await cFetch('/rest/v1/rpc/helper_pull', { method: 'POST', body: { ws: cs.ws, p_since: since, p_offset: offset } }) : await cFetch(`/rest/v1/items?select=kind,id,data,deleted,updated_at&workspace_id=eq.${cs.ws}` +
       (since ? `&updated_at=gt.${encodeURIComponent(since)}` : '') + `&order=updated_at.asc&limit=500&offset=${offset}`);
     for (const row of rows){
       const key = row.kind + ':' + row.id, local = recs.get(key);
@@ -2483,19 +2702,26 @@ async function cPull(initial){
       if (!maxTs || row.updated_at > maxTs) maxTs = row.updated_at;
       if (row.deleted){
         if (NEW_KINDS.has(row.kind) && !row.data?._del){ if (local) delete cs.shadow[key]; continue; }   // usunięcie przez starą wersję – wyślemy rekord ponownie
-        if (local && (initial || !dirty)){ cloudApply(row); changed++; }
-        if (!local || initial || !dirty) delete cs.shadow[key];
+        if (local && (initial || !dirty)){ seen(row, local.data); cloudApply(row); changed++; }
+        if (!local || initial || !dirty){ delete cs.shadow[key]; delete cs.fields[key]; }
         continue;
       }
-      const h = hashOf(row.data);
-      if (h === localH){ cs.shadow[key] = h; continue; }
-      if (!local || initial || !dirty){ cloudApply(row); cs.shadow[key] = h; changed++; }
+      const norm = cloudNorm(row), h = hashOf(norm), synced = () => { cs.shadow[key] = h; cs.fields[key] = fieldsOf(norm); };
+      if (h === localH){ synced(); continue; }
+      if (!local && !initial && cs.shadow[key] === h) continue;   // usunięte u nas, jeszcze niewysłane – nie przywracamy
+      if (!local || initial || !dirty){ seen(row, local?.data); cloudApply(row); synced(); changed++; }
+      else if (cs.fields[key]){   // zmienione i tu, i w chmurze: pola zmienione u nas zostają nasze, reszta z chmury
+        const base = cs.fields[key], lf = fieldsOf(local.data), m = { ...norm };
+        for (const k of new Set([...Object.keys(base), ...Object.keys(lf)])) if (lf[k] !== base[k]){ if (k in lf) m[k] = local.data[k]; else delete m[k]; }
+        cloudApply({ ...row, data: m }); synced(); changed++;
+      }
     }
     if (rows.length < 500) break;
     offset += rows.length;
   }
   cs.cursor = maxTs; csSave();
   if (changed){ persist(); renderAll(); applyTheme(); }
+  if (news.length) notify('Zmiany w pracowni', news.slice(0, 4).join('\n') + (news.length > 4 ? `\ni ${news.length - 4} więcej` : ''));
   return changed;
 }
 async function cloudSync(){
@@ -2503,13 +2729,14 @@ async function cloudSync(){
   if (cloudBusy){ cloudAgain = true; return; }
   cloudBusy = true; cStatus('sync');
   try {
+    await teamRefresh();
     const first = !cs.cursor;
     let got = 0;
-    if (first) got += await cPull(true);
+    if (first){ got += await cPull(!cs.resume); delete cs.resume; }
     profSync();                // nowe urządzenie / pracownia: najpierw pobierz z chmury
     await cPush();
     got += await cPull(false);
-    profSync();
+    profSync(); renderMembers(); markOrigin();
     cStatus('ok');
     if (first && got) toast('Pobrano dane z chmury ✓');
   } catch (e){ cStatus('err', e.message); }
@@ -2588,11 +2815,34 @@ async function profLogoutOthers(){
   if (!confirm('Wylogować to konto ze wszystkich innych urządzeń?\nTo urządzenie zostaje zalogowane.')) return;
   try { await cFetch('/auth/v1/logout?scope=others', { method: 'POST' }); toast('Wylogowano inne urządzenia (przestaną się synchronizować najpóźniej po godzinie)'); } catch (e){ toast('⚠ ' + e.message); }
 }
+function membersHTML(){
+  const me = cs.session.user, w = cloudWs.find(x => x.id === cs.ws) || { members: [] }, owner = w.owner === me.id;
+  const members = (w.members || []).slice().sort((a, b) => (b.role === 'owner') - (a.role === 'owner'));
+  return `<div class="muted" style="font-size:13px;margin:14px 0 4px">Osoby z dostępem (${members.length})</div>
+    <div class="list">${members.map(m => { const q = profOf(m.user_id); return `<div class="p-mem">${profAvatar(q, m.email, 36)}<div class="grow"><b>${esc(q.name || m.email || 'bez e-maila')}${m.user_id === me.id ? ' <span class="muted">(Ty)</span>' : ''}</b><span>${[m.role === 'owner' ? '👑 właściciel' : m.role === 'helper' ? '🧰 pomocnik' : '', esc(q.role || ''), q.name ? esc(m.email || '') : '', esc(q.phone || '')].filter(Boolean).join(' · ')}</span></div>${owner && m.user_id !== me.id && cloudDb === 'new' ? `<select data-role="${m.user_id}" title="Uprawnienia"><option value="member" ${m.role === 'member' ? 'selected' : ''}>Pełny dostęp</option><option value="helper" ${m.role === 'helper' ? 'selected' : ''}>Pomocnik</option><option value="owner">Przekaż pracownię…</option></select>` : ''}${owner && m.user_id !== me.id ? `<button class="btn sm icon danger" data-c="kick" data-u="${m.user_id}" title="Usuń z zespołu">✕</button>` : ''}</div>`; }).join('')}</div>`;
+}
+function renderMembers(){ const el = $('#cMembers'); if (el && cs && cs.session && !el.contains(document.activeElement?.closest?.('select'))) el.innerHTML = membersHTML(); }
+// skład zespołu sprawdzamy przy każdej synchronizacji – nowa osoba pojawia się sama, bez restartu programu
+async function teamRefresh(){
+  const ws = cs.ws, had = cloudWs.some(x => x.id === ws), sig = () => JSON.stringify(cloudWs.map(w => [w.id, w.name, w.role, w.join_code, w.helper_code, (w.members || []).map(m => m.user_id + m.role).sort()])), before = sig();
+  await cLoadWs(); if (cs.ws !== ws) return;
+  const w = cloudWs.find(x => x.id === ws);
+  if (!w){ if (had) renderProfile(); throw new Error('Nie masz już dostępu do tej pracowni – wybierz inną w Profilu'); }
+  setRole(w.role || (w.owner === myId() ? 'owner' : 'member'), ws);
+  const ids = (w.members || []).map(m => m.user_id), known = cs.team && cs.team.ws === ws ? cs.team.ids : null;
+  if (known){
+    const nm = m => { const q = profOf(m.user_id); return q.name || m.email || 'nowa osoba'; };
+    const add = w.members.filter(m => !known.includes(m.user_id) && m.user_id !== myId());
+    if (add.length){ toast('👋 Do zespołu dołącza: ' + add.map(nm).join(', ')); notify('Nowa osoba w zespole', add.map(nm).join(', ')); }
+  }
+  if (!known || known.length !== ids.length || ids.some(i => !known.includes(i))){ cs.team = { ws, ids }; csSave(); }
+  if (sig() !== before && view === 'profile') renderProfile();
+}
 // odświeżenie w tle nie może kasować tego, co właśnie wpisujesz
 function renderProfile(){
   const box = $('#cloudBox'), a = document.activeElement;
-  if (box.contains(a) && /^(INPUT|SELECT)$/.test(a.tagName)){ cStatus(cloudStatus.t, cloudStatus.msg); return; }
-  if ([...box.querySelectorAll('input:not([disabled])')].some(i => i.value !== i.defaultValue)){ cStatus(cloudStatus.t, cloudStatus.msg); return; }
+  if (box.contains(a) && /^(INPUT|SELECT)$/.test(a.tagName)){ cStatus(cloudStatus.t, cloudStatus.msg); renderMembers(); return; }
+  if ([...box.querySelectorAll('input:not([disabled]):not([type=checkbox])')].some(i => i.value !== i.defaultValue)){ cStatus(cloudStatus.t, cloudStatus.msg); renderMembers(); return; }
   renderCloud();
 }
 function renderCloud(){
@@ -2602,23 +2852,30 @@ function renderCloud(){
   renderAccount();
   if (!cloudConfigured()){ box.innerHTML = '<div class="card"><p class="muted" style="margin:0">Konta nie są skonfigurowane w tej wersji programu.</p></div>'; return; }
   if (!cs.session){
+    if (authFlow){ const rec = authFlow.type === 'recovery';
+      box.innerHTML = `<div class="card p-login"><h3>${rec ? '🔑 Nowe hasło' : '✉️ Potwierdź e-mail'}</h3>
+        <p class="muted" style="margin-top:0">Wpisz kod, który wysłaliśmy na <b>${esc(authFlow.email)}</b>. Sprawdź też folder spam.${rec ? '' : ' Jeśli masz już konto na ten adres, kod nie przyjdzie – zaloguj się albo użyj „Nie pamiętam hasła”.'}</p>
+        <div class="fg"><label class="f">Kod z e-maila<input id="ceCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>${rec ? '<label class="f">Nowe hasło (min. 6 znaków)<input id="ceNew" type="password" autocomplete="new-password"></label>' : ''}</div>
+        <div class="row" style="margin-top:12px"><button class="btn primary" data-c="verify">${rec ? 'Zmień hasło i zaloguj' : 'Potwierdź'}</button><button class="btn" data-c="resend">Wyślij nowy kod</button><button class="btn ghost" data-c="authback">Wróć</button></div></div>`;
+      return; }
     box.innerHTML = `<div class="card p-login"><h3>👤 Zaloguj się</h3>
       <p class="muted" style="margin-top:0">Konto nie jest potrzebne do pracy. Po zalogowaniu dane same synchronizują się między komputerami i telefonem, a Ty masz swój profil i możesz pracować z zespołem.</p>
       <div class="fg"><label class="f">E-mail<input id="ceEmail" type="email" autocomplete="username"></label>
       <label class="f">Hasło (min. 6 znaków)<input id="cePass" type="password" autocomplete="current-password"></label></div>
-      <div class="row" style="margin-top:12px"><button class="btn primary" data-c="login">Zaloguj się</button><button class="btn" data-c="signup">Załóż konto</button></div>
-      <p class="hint">Dane dalej zapisują się też na tym urządzeniu, więc program działa bez internetu – zmiany wyślą się, gdy wróci połączenie.</p></div>`;
+      <div class="row" style="margin-top:12px"><button class="btn primary" data-c="login">Zaloguj się</button><button class="btn" data-c="signup">Załóż konto</button><button class="btn ghost" data-c="forgot">Nie pamiętam hasła</button></div>
+      ${docsOn ? `<label class="check" style="margin-top:12px"><input type="checkbox" id="ceOk"> <span>Zakładając konto, akceptuję <a href="${SITE_URL}regulamin/" target="_blank" rel="noopener">regulamin</a> i znam <a href="${SITE_URL}prywatnosc/" target="_blank" rel="noopener">politykę prywatności</a></span></label>` : ''}
+      <p class="hint">Dane dalej zapisują się też na tym urządzeniu, więc program działa bez internetu – zmiany wyślą się, gdy wróci połączenie.</p>${stashHTML()}</div>`;
     return;
   }
   const me = cs.session.user, w = cloudWs.find(x => x.id === cs.ws) || { name: '…', members: [], join_code: '…' }, p = myProfile();
-  const owner = w.owner === me.id, members = (w.members || []).slice().sort((a, b) => (b.role === 'owner') - (a.role === 'owner'));
+  const owner = w.owner === me.id, lost = cloudWs.loadedAt && !cloudWs.some(x => x.id === cs.ws);
   box.innerHTML = `
     <div class="card p-head">
       <div class="p-photo">${profAvatar(p, me.email, 96)}<button class="btn sm icon" data-c="photo" title="Zmień zdjęcie">📷</button></div>
       <div style="flex:1;min-width:0"><div class="p-name">${esc(p.name || 'Uzupełnij swój profil')}</div>
         <div class="muted" style="overflow-wrap:anywhere">${esc(me.email)}</div>
-        <div class="row" style="gap:6px;margin-top:8px"><span class="chip ${owner ? 'c-paid' : 'c-queue'}">${owner ? '👑 Właściciel' : 'Członek zespołu'}</span><span class="chip c-done">${esc(w.name)}</span></div></div>
-      <div class="p-sync"><span class="muted" id="cStatusLine" style="font-size:13px"></span><button class="btn sm" data-c="sync">⟳ Synchronizuj teraz</button></div>
+        <div class="row" style="gap:6px;margin-top:8px"><span class="chip ${owner ? 'c-paid' : 'c-queue'}">${owner ? '👑 Właściciel' : isHelper() ? '🧰 Pomocnik' : 'Członek zespołu'}</span><span class="chip c-done">${esc(w.name)}</span></div></div>
+      <div class="p-sync"><span class="muted" id="cStatusLine" style="font-size:13px"></span><div class="row" style="gap:8px">${cloudDb === 'new' && !isHelper() ? '<button class="btn sm" data-c="history">🕘 Historia zmian</button>' : ''}<button class="btn sm" data-c="sync">⟳ Synchronizuj teraz</button></div></div>
     </div>
     <div class="p-grid">
       <div class="card"><h3>👤 Moje dane</h3>
@@ -2640,22 +2897,24 @@ function renderCloud(){
           <label class="f">Powtórz nowe hasło<input id="pwNew2" type="password" autocomplete="new-password"></label>
         </div>
         <div class="row" style="margin-top:12px"><button class="btn" data-c="pw">Zmień hasło</button></div>
-        <div class="cl-sec row"><button class="btn" data-c="others">Wyloguj inne urządzenia</button><button class="btn danger" data-c="logout">Wyloguj się</button></div>
+        <div class="cl-sec row"><button class="btn" data-c="others">Wyloguj inne urządzenia</button><button class="btn" data-c="logout">Wyloguj się</button>${cloudDb === 'new' ? '<button class="btn danger" data-c="delacc">Usuń konto</button>' : ''}</div>
+        <div class="cl-sec"><label class="check"><input type="checkbox" id="ntfOn" ${notifyOn ? 'checked' : ''}> <span>Powiadamiaj o zmianach w zespole, gdy okno jest schowane</span></label></div>${stashHTML()}
       </div>
       <div class="card"><h3>🏠 Pracownia i zespół</h3>
         <div class="fg">
-          ${cloudWs.length > 1 ? `<label class="f">Aktywna pracownia<select id="cWsSel">${cloudWs.map(x => `<option value="${x.id}" ${x.id === cs.ws ? 'selected' : ''}>${esc(x.name)}${x.owner === me.id ? '' : ' (zespół)'}</option>`).join('')}</select></label>` : ''}
+          ${cloudWs.length > 1 || (lost && cloudWs.length) ? `<label class="f">Aktywna pracownia<select id="cWsSel">${lost ? '<option value="" selected disabled>— wybierz pracownię —</option>' : ''}${cloudWs.map(x => `<option value="${x.id}" ${x.id === cs.ws ? 'selected' : ''}>${esc(x.name)}${x.owner === me.id ? '' : ' (zespół)'}</option>`).join('')}</select></label>` : ''}
           ${owner ? `<label class="f">Nazwa pracowni<div class="row" style="flex-wrap:nowrap"><input id="cWsName" value="${esc(w.name)}"><button class="btn sm" data-c="rename">Zapisz</button></div></label>`
                   : `<label class="f">Pracownia<input value="${esc(w.name)}" disabled></label>`}
         </div>
-        <div class="muted" style="font-size:13px;margin:14px 0 4px">Osoby z dostępem (${members.length})</div>
-        <div class="list">${members.map(m => { const q = profOf(m.user_id); return `<div class="p-mem">${profAvatar(q, m.email, 36)}<div class="grow"><b>${esc(q.name || m.email || 'bez e-maila')}${m.user_id === me.id ? ' <span class="muted">(Ty)</span>' : ''}</b><span>${[m.role === 'owner' ? '👑 właściciel' : '', esc(q.role || ''), q.name ? esc(m.email || '') : '', esc(q.phone || '')].filter(Boolean).join(' · ')}</span></div>${owner && m.user_id !== me.id ? `<button class="btn sm icon danger" data-c="kick" data-u="${m.user_id}" title="Usuń z zespołu">✕</button>` : ''}</div>`; }).join('')}</div>
+        <div id="cMembers">${membersHTML()}</div>
         ${!owner ? `<button class="btn sm ghost" data-c="leave" style="margin-top:8px">Opuść ten zespół</button>` : ''}
       </div>
       <div class="card"><h3>🤝 Zaproszenia</h3>
-        <b>Zaproś do zespołu</b>
+        ${isHelper() ? '<p class="muted" style="margin:0 0 12px">Zapraszać mogą osoby z pełnym dostępem.</p>' : `<b>Pełny dostęp</b>
         <p class="muted" style="margin:4px 0 10px;font-size:13px">Druga osoba zakłada konto i wpisuje ten kod w „Dołącz do zespołu”. Zobaczy i będzie mogła zmieniać wszystkie dane tej pracowni.</p>
-        <div class="row" style="align-items:center"><span class="cl-code">${esc(w.join_code)}</span><button class="btn sm" data-c="copy">Kopiuj kod</button>${owner ? '<button class="btn sm ghost" data-c="newcode">Nowy kod</button>' : ''}</div>
+        <div class="row" style="align-items:center"><span class="cl-code">${esc(w.join_code)}</span><button class="btn sm" data-c="copy">Kopiuj kod</button>${owner ? '<button class="btn sm ghost" data-c="newcode">Nowe kody</button>' : ''}</div>
+        ${w.helper_code ? `<div style="margin-top:14px"><b>Pomocnik</b><p class="muted" style="margin:4px 0 10px;font-size:13px">Widzi i przesuwa zlecenia oraz stan filamentu, ale nie dostaje cen, płatności, zysków, wycen ani kontaktów do klientów. Uwaga: widzi imię klienta i notatki, więc nie wpisuj tam kwot.</p>
+        <div class="row" style="align-items:center"><span class="cl-code">${esc(w.helper_code)}</span><button class="btn sm" data-c="copyh">Kopiuj kod</button></div></div>` : ''}`}
         <div class="cl-sec"><b>Dołącz do zespołu</b>
           <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="cJoinCode" placeholder="np. 4F9A21C0" style="max-width:260px;text-transform:uppercase"><button class="btn" data-c="join">Dołącz</button></div></div>
       </div>
@@ -2680,13 +2939,163 @@ $('#cloudBox').addEventListener('click', e => {
   else if (a === 'join') cJoin();
   else if (a === 'leave') cRemoveMember(cs.session.user.id, true);
   else if (a === 'kick') cRemoveMember(b.dataset.u, false);
-  else if (a === 'copy'){ const code = (cloudWs.find(x => x.id === cs.ws) || {}).join_code || ''; navigator.clipboard?.writeText(code).then(() => toast('Skopiowano kod: ' + code), () => toast('Kod: ' + code)); }
+  else if (a === 'history') histOpen();
+  else if (a === 'forgot') cForgot();
+  else if (a === 'verify') cVerify();
+  else if (a === 'resend') cResend();
+  else if (a === 'authback'){ authFlow = null; renderCloud(); }
+  else if (a === 'delacc') cDeleteAccount();
+  else if (a === 'stash'){ const sid = b.dataset.v, d = sid.startsWith(NOACC) || (myId() && sid.startsWith(myId())) ? stashGet(sid) : null; if (d){ delete d.sync; download('wydrukowo-odlozone-' + today() + '.json', JSON.stringify(d, null, 2), 'application/json'); } else toast('⚠ Nie znaleziono tych danych'); }
+  else if (a === 'copy' || a === 'copyh'){ const code = (cloudWs.find(x => x.id === cs.ws) || {})[a === 'copyh' ? 'helper_code' : 'join_code'] || ''; navigator.clipboard?.writeText(code).then(() => toast('Skopiowano kod: ' + code), () => toast('Kod: ' + code)); }
 });
-$('#cloudBox').addEventListener('change', e => { if (e.target.id === 'cWsSel') cSwitchWs(e.target.value, false).catch(err => toast('⚠ ' + err.message)); });
-$('#cloudBox').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'cePass' || e.target.id === 'ceEmail')) cAuth('login'); if (e.key === 'Enter' && e.target.id === 'cJoinCode') cJoin(); });
+$('#cloudBox').addEventListener('change', e => { if (e.target.id === 'ntfOn') return setNotify(e.target.checked); if (e.target.dataset.role) return e.target.value === 'owner' ? cTransfer(e.target.dataset.role) : cSetRole(e.target.dataset.role, e.target.value); if (e.target.id === 'cWsSel') cSwitchWs(e.target.value, false).catch(err => toast('⚠ ' + err.message)); });
+$('#cloudBox').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'cePass' || e.target.id === 'ceEmail')) cAuth('login'); if (e.key === 'Enter' && (e.target.id === 'ceCode' || e.target.id === 'ceNew')) cVerify(); if (e.key === 'Enter' && e.target.id === 'cJoinCode') cJoin(); });
 $('#cloudChip').addEventListener('click', () => go('profile'));
 $('#accBtn').addEventListener('click', () => go('profile'));
 $('#profFile').addEventListener('change', e => { const f = e.target.files[0]; profPhoto(f); e.target.value = ''; });
+
+/* =====================================================================
+   UPRAWNIENIA – pomocnik widzi zlecenia bez cen i zysków.
+   Pilnuje tego baza (helper_pull / helper_save); tutaj tylko dopasowujemy wygląd.
+   ===================================================================== */
+var HELPER_VIEWS = ['board', 'filaments', 'profile', 'settings'];
+function isHelper(){ return !!(cloudConfigured() && cs && cs.session && cs.role === 'helper' && cs.roleWs === cs.ws); }
+function applyRole(){
+  const h = isHelper(); document.documentElement.classList.toggle('helper', h);
+  $$('#nav button').forEach(b => b.classList.toggle('hidden', h && !HELPER_VIEWS.includes(b.dataset.view)));
+  for (const k of ['name', 'client', 'date', 'qty']) PF.elements[k].disabled = h;
+  if (h && !HELPER_VIEWS.includes(view)) go('board');
+}
+// rola z serwera; przy zmianie na pomocnika kasujemy z tego urządzenia dane z cenami i pobieramy okrojone
+function setRole(role, ws){
+  const was = cs.roleWs === ws ? cs.role : null, reset = role === 'helper' ? was !== 'helper' : was === 'helper';
+  cs.role = role; cs.roleWs = ws;
+  if (reset){
+    if (role === 'helper' && !Object.keys(cs.shadow).length && db.prints.length) try { localStorage.setItem('wydrukowo-przed-dolaczeniem', JSON.stringify(db)); } catch {}   // dane, których nie ma jeszcze w żadnej chmurze
+    const keep = {}; LOCAL_SETTINGS.forEach(k => keep[k] = db.settings[k]); db = migrate({ settings: keep }); cs.cursor = null; cs.shadow = {}; cs.fields = {}; persist();
+    $$('dialog[open]').forEach(d => d.close()); toast(role === 'helper' ? 'Masz teraz dostęp pomocnika – zlecenia bez cen' : 'Masz teraz pełny dostęp do pracowni ✓');
+  }
+  csSave(); markOrigin(); applyRole(); if (reset) renderAll();
+}
+async function cSetRole(userId, role){
+  if (role === 'helper' && !confirm('Zmienić tę osobę na pomocnika?\n\nBędzie widzieć i przesuwać zlecenia, ale bez cen, płatności, zysków, kontaktów do klientów i wycen (imię klienta przy zleceniu widać). Kody zaproszeń zostaną zmienione.\n\nTo, co już wcześniej zapisała u siebie (np. kopie zapasowe), zostaje na jej komputerze.')){ renderMembers(); return; }
+  try { await cFetch('/rest/v1/rpc/set_member_role', { method: 'POST', body: { ws: cs.ws, p_user: userId, p_role: role } }); await cLoadWs(); renderCloud(); toast('Zmieniono uprawnienia ✓'); }
+  catch (e){ toast('⚠ ' + e.message); renderMembers(); }
+}
+
+/* =====================================================================
+   HISTORIA ZMIAN – zapisuje ją sama baza (kto, kiedy, co było przed i po)
+   ===================================================================== */
+var hist = { rows: [], end: false, loading: false, err: '', item: null, user: '' };
+const H_KIND = { print: 'Zlecenie', filament: 'Filament', client: 'Klient', quote: 'Wycena', printer: 'Drukarka', settings: 'Ustawienia' };
+const H_LABEL = { name: 'nazwa', client: 'klient', date: 'data', qty: 'ilość', deadline: 'termin', stage: 'etap', filamentId: 'filament', printerId: 'drukarka', weight: 'waga', wastePct: 'odpad', hours: 'godziny', minutes: 'minuty',
+  pricePerKg: 'cena filamentu', extra: 'inne koszty', price: 'cena', status: 'płatność', failed: 'nieudany', notes: 'notatki', photo: 'zdjęcie', billNo: 'nr rachunku', billDate: 'data rachunku', receiptNo: 'nr paragonu', track: 'link dla klienta', quoteNo: 'wycena',
+  type: 'typ', color: 'kolor', colorHex: 'próbka koloru', spoolPrice: 'cena szpuli', spoolWeight: 'waga szpuli', bought: 'kupiono', shopUrl: 'link do sklepu', phone: 'telefon', email: 'e-mail', address: 'adres', note: 'notatka', watts: 'pobór mocy', wearPerHour: 'zużycie',
+  validUntil: 'ważna do', shopName: 'nazwa firmy', shopContact: 'kontakt', monthlyGoal: 'cel miesięczny', kwhPrice: 'cena prądu', targetMargin: 'marża', laborPerHour: 'stawka', defaultPricePerKg: 'domyślna cena filamentu', bizMode: 'forma sprzedaży' };
+const H_SKIP = new Set(['id', 'filamentLabel', 'created', 'printId', 'at']);
+function hVal(k, v, kind){
+  if (v === undefined || v === null || v === '') return '—';
+  if (k === 'photo') return 'zdjęcie'; if (k === 'track') return 'włączony'; if (k === 'failed') return v ? 'tak' : 'nie'; if (k === 'stage') return STAGE[v] || v;
+  if (k === 'status') return kind === 'quote' ? ({ open: 'otwarta', accepted: 'przyjęta', rejected: 'odrzucona' }[v] || v) : STATUS[v] || v;
+  if (k === 'filamentId'){ const f = filById(v); return f ? filLabel(f) : 'inny'; } if (k === 'printerId'){ const p = printerById(v); return p ? prLabel(p) : 'inna'; }
+  if (['price', 'extra', 'spoolPrice', 'pricePerKg'].includes(k)) return zl(num(v)); if (['weight', 'spoolWeight', 'bought'].includes(k)) return grams(num(v)); if (['date', 'deadline', 'validUntil', 'billDate'].includes(k)) return fmtDate(v);
+  const s = typeof v === 'object' ? '…' : String(v); return s.length > 40 ? s.slice(0, 40) + '…' : s;
+}
+function hKeys(h){ const b = h.before || {}, a = h.after || {}, nz = v => v === '' || v === false || v === undefined ? null : v; return [...new Set([...Object.keys(b), ...Object.keys(a)])].filter(k => !H_SKIP.has(k) && canon(nz(b[k])) !== canon(nz(a[k]))); }
+function hTitle(h){ const d = h.after || h.before || {}; return h.kind === 'settings' ? 'Ustawienia pracowni' : h.kind === 'client' ? h.item_id : d.name || d.no || H_KIND[h.kind] || ''; }
+function hText(h){
+  if (h.action === 'add') return 'dodano'; if (h.action === 'delete') return 'usunięto'; if (h.action === 'restore') return 'przywrócono';
+  const ks = hKeys(h), b = h.before || {}, a = h.after || {};
+  return ks.slice(0, 4).map(k => esc(H_LABEL[k] || k) + ': ' + (k === 'photo' ? `<b>${a.photo ? 'zmienione' : 'usunięte'}</b>` : `${esc(hVal(k, b[k], h.kind))} → <b>${esc(hVal(k, a[k], h.kind))}</b>`)).join(', ') + (ks.length > 4 ? ` i ${ks.length - 4} więcej` : '') || 'zmiana';
+}
+async function histLoad(reset){
+  if (hist.loading) return; if (reset){ hist.rows = []; hist.end = false; cFetch('/rest/v1/rpc/history_trim', { method: 'POST', body: { ws: cs.ws } }).catch(() => {}); } hist.loading = true; hist.err = ''; histDraw();
+  try {
+    const last = hist.rows[hist.rows.length - 1];
+    const r = await cFetch('/rest/v1/history?select=*&workspace_id=eq.' + cs.ws + (hist.item ? '&kind=eq.' + hist.item.kind + '&item_id=eq.' + encodeURIComponent(hist.item.id) : '') + (hist.user ? '&by_user=eq.' + hist.user : '') + (last ? '&id=lt.' + last.id : '') + '&order=id.desc&limit=40');
+    hist.rows.push(...r); hist.end = r.length < 40;
+  } catch (e){ hist.err = e.status === 404 ? 'Historia będzie dostępna po aktualizacji bazy.' : e.message; }
+  hist.loading = false; histDraw();
+}
+function renderHistory(){
+  if (!cloudOn() || isHelper()){ $('#histBox').innerHTML = '<div class="card muted">' + (isHelper() ? 'Historię widzą osoby z pełnym dostępem do pracowni.' : 'Historia zmian działa po zalogowaniu – zapisuje, kto i co zmienił w pracowni.') + '</div>'; return; }
+  histLoad(true);
+}
+function histDraw(){
+  if (view !== 'history') return; const w = cloudWs.find(x => x.id === cs.ws) || { members: [] }; let day = '';
+  $('#histBox').innerHTML = `<div class="filters">${hist.item ? `<span class="chip c-done">${esc(hist.item.name)}</span><button class="btn sm" data-h="all">Pokaż wszystko</button>` : '<span class="muted">Zmiany z ostatnich 90 dni. Każdą można cofnąć.</span>'}<div class="spacer"></div>
+    <select id="hUser"><option value="">Wszystkie osoby</option>${(w.members || []).map(m => `<option value="${m.user_id}" ${hist.user === m.user_id ? 'selected' : ''}>${esc(profOf(m.user_id).name || m.email)}</option>`).join('')}</select><button class="btn sm" data-h="reload">⟳ Odśwież</button></div>
+    <div class="card" style="padding:8px 14px">${hist.rows.map(h => { const t = new Date(h.at), d = t.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }), p = profOf(h.by_user), head = d !== day ? `<div class="h-day">${d}</div>` : ''; day = d;
+      return head + `<div class="h-row">${profAvatar(p, h.by_email, 32)}<div class="grow"><div><b>${esc(p.name || h.by_email || 'ktoś')}</b> · ${esc(H_KIND[h.kind] || h.kind)} <b>${esc(hTitle(h))}</b></div><div class="muted h-ch">${hText(h)}</div></div><span class="muted h-t">${t.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}</span><button class="btn sm" data-h="undo" data-id="${h.id}">↶ Cofnij</button></div>`; }).join('') ||
+      `<div class="muted" style="padding:14px">${hist.loading ? 'Wczytuję…' : esc(hist.err) || 'Jeszcze nie ma żadnych zmian.'}</div>`}${hist.rows.length && hist.err ? `<div class="neg" style="padding:10px">${esc(hist.err)}</div>` : ''}</div>
+    ${hist.rows.length && !hist.end ? `<button class="btn" data-h="more" style="margin-top:12px" ${hist.loading ? 'disabled' : ''}>Starsze zmiany</button>` : ''}`;
+}
+function histOpen(item){ hist.item = item || null; hist.user = ''; go('history'); }
+async function histUndo(id){
+  const h = hist.rows.find(x => x.id === id); if (!h) return; await cloudSync();
+  if (cloudStatus.t === 'err'){ toast('⚠ Najpierw musi zadziałać synchronizacja: ' + cloudStatus.msg); return; }
+  const cur = cloudRecords().get(h.kind + ':' + h.item_id), nm = hTitle(h);
+  if (h.action === 'edit'){
+    if (!cur){ toast('Tego wpisu już nie ma – najpierw cofnij jego usunięcie'); return; }
+    const ks = hKeys(h), later = ks.filter(k => k !== 'photo' && canon(cur.data[k] ?? null) !== canon((h.after || {})[k] ?? null));
+    if (!confirm(`Cofnąć zmianę w „${nm}”?\n` + ks.slice(0, 6).map(k => `• ${H_LABEL[k] || k}: wróci ${hVal(k, (h.before || {})[k], h.kind)}`).join('\n') + (later.length ? `\n\nUwaga: zmieniono to też później (${later.map(k => H_LABEL[k] || k).join(', ')}). Późniejsza zmiana zostanie nadpisana.` : ''))) return;
+    const t = h.kind === 'settings' ? db.settings : cur.data;
+    for (const k of ks){ if ((h.before || {})[k] !== undefined) t[k] = h.before[k]; else if (h.kind === 'settings') t[k] = DEF[k]; else delete t[k]; }
+    if (ks.includes('filamentId') && h.kind === 'print') t.filamentLabel = filById(t.filamentId) ? filLabel(filById(t.filamentId)) : (h.before.filamentLabel || '');
+  } else if (h.action === 'delete'){
+    if (cur){ toast('Ten wpis już istnieje'); return; } if (!confirm(`Przywrócić „${nm}”?`)) return;
+    cloudApply({ kind: h.kind, id: h.item_id, data: h.before || {}, deleted: false });
+  } else {
+    if (!cur){ toast('Tego wpisu już nie ma'); return; } if (!confirm(`Cofnąć dodanie – czyli usunąć „${nm}”?\nUsunięcie też zapisze się w historii i będzie można je cofnąć.`)) return;
+    cloudApply({ kind: h.kind, id: h.item_id, deleted: true });
+  }
+  save(); renderBadges(); await cloudSync(); applyTheme(); toast('Cofnięto ✓'); histLoad(true);
+}
+$('#histBox').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; const a = b.dataset.h; if (a === 'undo') histUndo(num(b.dataset.id)); else if (a === 'more') histLoad(); else if (a === 'reload') histLoad(true); else { hist.item = null; histLoad(true); } });
+$('#histBox').addEventListener('change', e => { if (e.target.id === 'hUser'){ hist.user = e.target.value; histLoad(true); } });
+
+/* =====================================================================
+   LINK ZE STATUSEM DLA KLIENTA – strona bez logowania, bez cen
+   ===================================================================== */
+var SITE_URL = 'https://doester1.github.io/wydrukowo-pobierz/', trkId = null;
+const trkUrl = p => SITE_URL + 'status/#' + p.track;
+async function openTrack(id){
+  const p = db.prints.find(x => x.id === id); if (!p || isHelper()) return;
+  if (!cloudOn()){ toast('Link dla klienta wymaga konta – zaloguj się w Profilu', { label: 'Profil', fn: () => go('profile') }); return; }
+  const fresh = !p.track; if (fresh){ p.track = [...crypto.getRandomValues(new Uint8Array(20))].map(x => x.toString(16).padStart(2, '0')).join(''); save(); }
+  toast('Przygotowuję link…');
+  try {
+    while (cloudBusy) await sleep(200); await cloudSync(); if (cloudStatus.t === 'err') throw new Error(cloudStatus.msg);
+    const st = await cFetch('/rest/v1/rpc/order_status', { method: 'POST', auth: false, body: { p_token: p.track } }); if (!st) throw new Error('Zamówienie nie dotarło jeszcze do chmury – spróbuj ponownie');
+  } catch (e){ const now = db.prints.find(x => x.id === id); if (fresh && now){ delete now.track; save(); } toast('⚠ ' + (e.status === 404 ? 'Linki dla klientów będą dostępne po aktualizacji bazy' : e.message)); return; }
+  trkId = id; const q = db.prints.find(x => x.id === id); $('#trkName').textContent = q.name; $('#trkUrl').value = trkUrl(q); $('#trkOpen').href = trkUrl(q); $('#toast').classList.remove('show'); $('#trkDlg').showModal();
+}
+$('#trkDlg').addEventListener('click', async e => {
+  const a = e.target.closest('[data-t]')?.dataset.t, p = db.prints.find(x => x.id === trkId); if (!a || !p) return;
+  if (a === 'copy') copyText(trkUrl(p), 'Skopiowano link');
+  else if (a === 'msg') copyText(`Cześć! Tu możesz sprawdzić, na jakim etapie jest Twoje zamówienie „${p.name}”:\n${trkUrl(p)}`, 'Skopiowano wiadomość – wklej klientowi');
+  else if (a === 'off' && confirm('Wyłączyć ten link? Klient nie zobaczy już statusu.\nNowy link będzie miał inny adres.')){ delete p.track; save(); $('#trkDlg').close(); await cloudSync(); renderAll(); toast(cloudStatus.t === 'err' ? '⚠ Link przestanie działać po synchronizacji' : 'Link wyłączony'); }
+});
+
+/* =====================================================================
+   KUP SZPULĘ – własny link filamentu + lista sklepów ze strony (sklepy.json)
+   ===================================================================== */
+var shops = [];
+const httpsUrl = u => { try { const x = new URL(String(u)); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
+function shopsSet(list){ shops = (Array.isArray(list) ? list : []).filter(s => s && typeof s.nazwa === 'string' && s.nazwa && httpsUrl(String(s.link || '').split('{q}').join('x'))).slice(0, 8).map(s => ({ nazwa: s.nazwa.slice(0, 40), link: String(s.link), partner: s.partner !== false })); }
+async function shopsLoad(){
+  try { shopsSet(JSON.parse(localStorage.getItem('wydrukowo-sklepy') || '[]')); } catch {}
+  try { const r = await fetch(SITE_URL + 'sklepy.json', { cache: 'no-cache' }); if (!r.ok) return; const j = await r.json(); if (j.dokumenty === true && !docsOn){ docsOn = true; if (view === 'profile') renderProfile(); } shopsSet(j.sklepy); try { localStorage.setItem('wydrukowo-sklepy', JSON.stringify(shops)); } catch {}
+    if (view === 'filaments' || view === 'dashboard') renderView(); } catch {}
+}
+function buyOptions(f){ const q = encodeURIComponent(['filament', f.name, f.name && f.type && f.name.toUpperCase().includes(f.type.toUpperCase()) ? '' : f.type, f.color].filter(Boolean).join(' ')), own = httpsUrl(f.shopUrl);
+  return [...(own ? [{ nazwa: 'Mój sklep: ' + new URL(own).hostname.replace(/^www\./, ''), url: own, partner: false }] : []), ...shops.map(s => ({ nazwa: s.nazwa, url: httpsUrl(s.link.split('{q}').join(q)), partner: s.partner })).filter(s => s.url)]; }
+const buyBtn = f => !isHelper() && buyOptions(f).length ? `<button class="btn sm" data-act="buy" data-id="${f.id}">🛒 Kup</button>` : '';
+function openBuy(id){
+  const f = filById(id); if (!f) return; const o = buyOptions(f); if (!o.length) return;
+  $('#buyName').textContent = filLabel(f); $('#buyList').innerHTML = o.map(s => `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener sponsored"><span style="flex:1">${esc(s.nazwa)}</span>${s.partner ? '<small class="muted">link partnerski</small>' : ''} ↗</a>`).join('');
+  $('#buyNote').classList.toggle('hidden', !o.some(s => s.partner)); $('#buyDlg').showModal();
+}
 
 if (DONATE_URL){   // przyciski „Wesprzyj”
   for (const id of ['#donateBtn', '#donateLink']) $(id).href = DONATE_URL;
@@ -2695,10 +3104,11 @@ if (DONATE_URL){   // przyciski „Wesprzyj”
 
 csLoad();
 cloudKick = () => { if (cloudOn()) cloudSchedule(); };
-cStatus(cloudOn() ? 'idle' : 'off'); renderAccount();
+cStatus(cloudOn() ? 'idle' : 'off'); renderAccount(); markOrigin(); applyRole(); setTimeout(shopsLoad, 1500);
 if (cloudConfigured()){
   if (cloudOn()) cloudSchedule(800);
-  setInterval(() => { if (cloudOn() && document.visibilityState === 'visible' && navigator.onLine) cloudSync(); }, 20000);
+  let bgAt = 0;   // okno widoczne: co 20 s, schowane: co minutę
+  setInterval(() => { if (!cloudOn() || !navigator.onLine) return; const vis = document.visibilityState === 'visible'; if (!vis && Date.now() - bgAt < 58000) return; bgAt = Date.now(); cloudSync(); }, 20000);
   window.addEventListener('focus', () => cloudKick());
   window.addEventListener('online', () => cloudKick());
 }

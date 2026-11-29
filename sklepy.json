@@ -1,0 +1,5 @@
+{
+  "_opis": "Sklepy pod przyciskiem 🛒 Kup. {q} zamienia się na nazwę filamentu. partner: true = pokaż dopisek o linku partnerskim. Przykład: { \"nazwa\": \"3DJake\", \"link\": \"https://…{q}…\", \"partner\": true }",
+  "sklepy": [],
+  "dokumenty": false
+}

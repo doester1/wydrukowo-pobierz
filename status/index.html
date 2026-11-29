@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Status zamówienia</title>
+<link rel="icon" href="../img/icon.png">
+<style>
+:root{--bg:#07090d;--card:#10141c;--line:#1f2533;--ink:#eaedf3;--muted:#9aa3b5;--grad:linear-gradient(135deg,#7c5cff,#22d3ee);--good:#34d399}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 0,rgba(124,92,255,.22),transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.shop{color:var(--muted);font-size:14px}
+h1{margin:4px 0 22px;font-size:25px;line-height:1.2;overflow-wrap:anywhere}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;gap:14px;padding-bottom:22px;position:relative;color:var(--muted)}
+li:not(:last-child):before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+li i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none;background:var(--card);z-index:1}
+li.done{color:var(--ink)}li.done i{background:var(--good);border-color:var(--good);color:#06281c;font-weight:800}
+li.done:not(:last-child):before{background:var(--good)}
+li.now{color:var(--ink);font-weight:700}li.now i{background:var(--grad);border:0;box-shadow:0 0 0 5px rgba(124,92,255,.22)}
+li small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.box{margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.box b{color:var(--ink)}
+footer{margin-top:18px;font-size:12px;color:var(--muted);text-align:center}
+footer a{color:inherit}
+.err{text-align:center;padding:20px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<main id="m"><div class="err">Wczytuję status…</div></main>
+<script>
+const URL_ = 'https://bgljqqypotonizvljtxj.supabase.co', KEY = 'sb_publishable_tzy6EREp7KSTz6ENySU_bw_VAN2SJbI';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STEPS = [['queue', 'Przyjęte', 'Zamówienie czeka w kolejce'], ['printing', 'W druku', 'Drukarka pracuje nad Twoim zamówieniem'], ['done', 'Gotowe', 'Można odbierać albo czeka na wysyłkę'], ['delivered', 'Wydane', 'Dziękujemy!']];
+const date = s => s ? new Date(s.length === 10 ? s + 'T12:00' : s).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const FOOT = '<footer>Działa na <a href="../">wydrukowo.pl</a></footer>';
+let shown = false;
+async function load(){
+  const m = document.getElementById('m'), token = location.hash.slice(1).trim();
+  if (!/^[0-9a-f]{24,80}$/i.test(token)){ m.innerHTML = '<div class="err">Ten link jest niepełny. Poproś o niego jeszcze raz.</div>' + FOOT; return; }
+  try {
+    const r = await fetch(URL_ + '/rest/v1/rpc/order_status', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token }) });
+    if (!r.ok) throw 0; const o = await r.json();
+    if (!o){ m.innerHTML = '<div class="err">Nie ma takiego zamówienia albo link został wyłączony.</div>' + FOOT; return; }
+    const at = Math.max(0, STEPS.findIndex(s => s[0] === o.stage)), last = at === STEPS.length - 1; shown = true;
+    document.title = 'Zamówienie: ' + o.name;
+    m.innerHTML = `<div class="shop">${esc(o.shop || 'Druk 3D')}</div><h1>${esc(o.name)}${o.qty > 1 ? ' ×' + esc(o.qty) : ''}</h1>
+      <ol>${STEPS.map((s, i) => `<li class="${i < at || last ? 'done' : i === at ? 'now' : ''}"><i>${i < at || last ? '✓' : i + 1}</i><div>${s[1]}${i === at ? `<small>${s[2]}</small>` : ''}</div></li>`).join('')}</ol>
+      ${o.deadline && !last ? `<div class="box">Planowany termin: <b>${esc(date(o.deadline))}</b></div>` : ''}
+      ${o.contact ? `<div class="box" style="margin-top:10px">Pytania? <b>${esc(o.contact)}</b></div>` : ''}
+      <footer>Ostatnia zmiana: ${esc(date(o.updated))} · odświeża się samo<br>Działa na <a href="../">wydrukowo.pl</a></footer>`;
+  } catch { if (!shown) m.innerHTML = '<div class="err">Nie udało się wczytać statusu. Sprawdź internet i odśwież stronę.</div>' + FOOT; }
+}
+load(); setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000); addEventListener('hashchange', load); addEventListener('focus', load);
+</script>
+</body>
+</html>
