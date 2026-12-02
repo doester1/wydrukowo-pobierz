@@ -24,6 +24,7 @@ li.now{color:var(--ink);font-weight:700}li.now i{background:var(--grad);border:0
 li small{display:block;color:var(--muted);font-weight:400;font-size:13px}
 .box{margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .box b{color:var(--ink)}
+.prog .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:10px}.prog .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#7c5cff);transition:width .6s}
 footer{margin-top:18px;font-size:12px;color:var(--muted);text-align:center}
 footer a{color:inherit}
 .err{text-align:center;padding:20px 0;color:var(--muted)}
@@ -49,12 +50,13 @@ async function load(){
     document.title = 'Zamówienie: ' + o.name;
     m.innerHTML = `<div class="shop">${esc(o.shop || 'Druk 3D')}</div><h1>${esc(o.name)}${o.qty > 1 ? ' ×' + esc(o.qty) : ''}</h1>
       <ol>${STEPS.map((s, i) => `<li class="${i < at || last ? 'done' : i === at ? 'now' : ''}"><i>${i < at || last ? '✓' : i + 1}</i><div>${s[1]}${i === at ? `<small>${s[2]}</small>` : ''}</div></li>`).join('')}</ol>
+      ${o.live && o.stage === 'printing' && o.live.pct != null ? `<div class="box prog"><div class="bar"><i style="width:${Math.max(2, Math.min(100, +o.live.pct || 0))}%"></i></div>Drukuje się teraz: <b>${Math.round(+o.live.pct || 0)}%</b>${o.live.leftMin != null ? ` · gotowe ok. <b>${esc(new Date(new Date(o.live.at).getTime() + o.live.leftMin * 6e4).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }))}</b>` : ''}</div>` : ''}
       ${o.deadline && !last ? `<div class="box">Planowany termin: <b>${esc(date(o.deadline))}</b></div>` : ''}
       ${o.contact ? `<div class="box" style="margin-top:10px">Pytania? <b>${esc(o.contact)}</b></div>` : ''}
       <footer>Ostatnia zmiana: ${esc(date(o.updated))} · odświeża się samo<br>Działa na <a href="../">wydrukowo.pl</a></footer>`;
   } catch { if (!shown) m.innerHTML = '<div class="err">Nie udało się wczytać statusu. Sprawdź internet i odśwież stronę.</div>' + FOOT; }
 }
-load(); setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000); addEventListener('hashchange', load); addEventListener('focus', load);
+load(); setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30000); addEventListener('hashchange', load); addEventListener('focus', load);
 </script>
 </body>
 </html>

@@ -652,6 +652,13 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 .part-row input[readonly]{opacity:.8}
 @media (max-width:700px){.pl-item{flex-wrap:wrap;gap:8px 12px}.pl-time{width:auto;flex-direction:row;gap:8px;align-items:baseline;flex-basis:100%}.pl-item .grow{flex-basis:100%}.pl-acts{flex-basis:100%;flex-wrap:wrap}.pl-acts select{flex:1;min-width:0}.plan-head .f{width:auto;flex:1;min-width:130px}.parts-t .c-hide{display:none}}
 
+.cam-btn{border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--muted);width:24px;height:22px;border-radius:99px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:4px;cursor:pointer;padding:0}.cam-btn .i{width:14px;height:14px}.cam-btn:hover{color:var(--ink);background:color-mix(in srgb,var(--accent) 25%,transparent)}
+.cam-box{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}.cam-box img{width:100%;height:100%;object-fit:contain}.cam-box img:not([src]){display:none}
+.util{display:inline-flex;align-items:center;gap:6px}.util i{display:block;width:38px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.util i b{display:block;height:100%;background:var(--accent2)}
+.pl-money{color:var(--muted)}
+.lv-sec{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:4px;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:560px){#prStats th:nth-child(7),#prStats td:nth-child(7){display:none}}
+
 /* ---- dolny pasek na telefonie ---- */
 #tabbar{display:none}
 #moreDlg .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -1197,6 +1204,13 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
   <div class="dlg-foot"><div class="spacer"></div><button class="btn primary" type="button" data-close>Gotowe</button></div>
 </dialog>
 
+<!-- ============ DIALOG: KAMERA ============ -->
+<dialog id="camDlg" style="width:min(760px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2 id="camTitle">Kamera</h2><button class="btn ghost icon" type="button" data-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body"><div class="cam-box"><img id="camImg" alt="Podgląd z kamery drukarki"></div><p class="hint" id="camMsg" style="margin-bottom:0"></p></div>
+  <div class="dlg-foot"><button class="btn hidden" type="button" id="camSave"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg> Dodaj zdjęcie do zlecenia</button><div class="spacer"></div><button class="btn primary" type="button" data-close>Zamknij</button></div>
+</dialog>
+
 <!-- ============ DIALOG: PYTANIE ============ -->
 <dialog id="askDlg" style="width:min(540px,calc(100vw - 24px))">
   <div class="dlg-head"><h2 id="askTitle"></h2><button class="btn ghost icon" type="button" id="askX"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1297,7 +1311,7 @@ function calc(p){
   const usedG = num(p.weight) * (1 + num(p.wastePct) / 100);
   const filament = matsOf(p).reduce((a, m) => a + m.g * (1 + num(p.wastePct) / 100) / 1000 * m.ppk, 0);
   const pr = printerById(p.printerId);   // własny pobór prądu i zużycie wybranej drukarki
-  const electricity = h * num(pr ? pr.watts : s.printerWatts) / 1000 * num(s.kwhPrice);
+  const electricity = num(p.kwh) > 0 ? num(p.kwh) * num(s.kwhPrice) : h * num(pr ? pr.watts : s.printerWatts) / 1000 * num(s.kwhPrice);   // zmierzone gniazdkiem albo z mocy drukarki
   const wear = h * num(pr ? pr.wearPerHour : s.wearPerHour);
   const extra = num(p.extra), labor = num(p.laborMin) / 60 * num(s.handRate), fee = p.failed || p.status === 'gift' ? 0 : num(p.fee), ship = num(p.ship);
   const parts = partsOf(p).reduce((a, x) => a + num(x.q) * num(x.up), 0);
@@ -1592,10 +1606,10 @@ function renderPrinterStats(r){
   const inPer = db.prints.filter(p => isDone(p) && inR(p, r.from, r.to));
   const rows = [...db.printers.map(pr => ({ id: pr.id, name: prLabel(pr), list: inPer.filter(p => p.printerId === pr.id), busy: db.prints.filter(p => p.printerId === pr.id && (p.stage === 'queue' || p.stage === 'printing')) })),
     { name: 'Bez drukarki', list: inPer.filter(p => !printerById(p.printerId)), busy: [], muted: true }].filter(x => !x.muted || x.list.length);
-  $('#prStats').innerHTML = `<thead><tr><th>Drukarka</th><th class="num">Wydruki</th><th class="num">Czas</th><th class="num">Zysk</th><th class="num">Zysk/h</th><th class="num">W kolejce</th></tr></thead><tbody>` +
+  $('#prStats').innerHTML = `<thead><tr><th>Drukarka</th><th class="num">Wydruki</th><th class="num">Czas</th><th class="num">Zysk</th><th class="num">Zysk/h</th><th class="num">W kolejce</th><th class="num">Praca</th></tr></thead><tbody>` +
     rows.map(x => { const a = agg(x.list); const printing = x.busy.find(p => p.stage === 'printing');
-      return `<tr><td><b class="${x.muted ? 'muted' : ''}">${esc(x.name)}</b>${x.id ? `<div data-live="${x.id}">${liveChip(x.id)}</div>` : ''}${printing ? `<div class="t-sub">▶ drukuje: ${esc(printing.name)}</div>` : ''}</td><td class="num">${a.n}</td><td class="num">${dur(a.mins)}</td>
-        <td class="num ${cls(a.profit)}">${zl0(a.profit)}</td><td class="num">${a.mins ? zl(a.profit / (a.mins / 60)) : '–'}</td><td class="num">${x.muted ? '' : x.busy.length}</td></tr>`; }).join('') + '</tbody>';
+      return `<tr><td><b class="${x.muted ? 'muted' : ''}">${esc(x.name)}</b>${x.id ? `<div data-live="${x.id}">${liveChip(x.id)}</div>` : ''}${printing ? `<div class="t-sub">▶ drukuje: ${esc(printing.name)}</div>` : x.id ? idleTxt(x.id) : ''}</td><td class="num">${a.n}</td><td class="num">${dur(a.mins)}</td>
+        <td class="num ${cls(a.profit)}">${zl0(a.profit)}</td><td class="num">${a.mins ? zl(a.profit / (a.mins / 60)) : '–'}</td><td class="num">${x.muted ? '' : x.busy.length}</td><td class="num">${utilCell(x.list, r)}</td></tr>`; }).join('') + '</tbody>';
 }
 
 /* ---- limit działalności nierejestrowanej (liczony kwartalnie, od 2026 r.) ---- */
@@ -1730,7 +1744,7 @@ $('#board').addEventListener('dragover', e => { const col = e.target.closest('.c
 $('#board').addEventListener('drop', e => { const col = e.target.closest('.col'); if (!col || !dragId) return; e.preventDefault(); setStage(dragId, col.dataset.stage); dragId = null; });
 function setStage(id, stage){
   const p = db.prints.find(x => x.id === id); if (!p || p.stage === stage) { renderAll(); return; }
-  if (stage === 'printing') p.startedAt = Date.now(); p.stage = stage; save(); renderAll();
+  stageHook(p, stage); p.stage = stage; save(); renderAll();
   if (stage === 'delivered' && p.status === 'unpaid' && !p.failed) toast(`„${p.name}” wydane, ale nie zapłacone`, { label: 'Oznacz zapłacone', fn: () => { p.status = 'paid'; save(); renderAll(); } });
   else toast(`${p.name} → ${STAGE[stage]}`);
 }
@@ -1867,11 +1881,11 @@ function readPF(){
     deadline: PF.deadline.value, stage: PF.stage.value, ...m, printerId: printerById(PF.printerId.value) ? PF.printerId.value : '',
     wastePct: num(PF.wastePct.value), hours: num(PF.hours.value), minutes: num(PF.minutes.value),
     extra: num(PF.extra.value), price: num(PF.price.value), status: PF.status.value, failed: PF.failed.checked, failReason: PF.failed.checked ? PF.failReason.value : '',
-    laborMin: num(PF.laborMin.value), channel: PF.channel.value.slice(0, 24), fee: num(PF.fee.value), ship: num(PF.ship.value), ...partsRead(), notes: PF.notes.value.trim(), photo: photoData };
+    laborMin: num(PF.laborMin.value), channel: PF.channel.value.slice(0, 24), fee: num(PF.fee.value), ship: num(PF.ship.value), ...partsRead(), ...pfKeep(), notes: PF.notes.value.trim(), photo: photoData };
 }
 function updateLive(){
   const p = readPF(), c = calc(p);
-  const seg = [[c.filament, '#7c5cff', 'Filament'], [c.electricity, '#22d3ee', 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne']].concat([[c.labor, '#a3e635', 'Praca ręczna'], [c.fee, '#fb923c', 'Prowizja'], [c.ship, '#94a3b8', 'Wysyłka'], [c.parts, '#e879f9', 'Dodatki']].filter(x => x[0] > 0));
+  const seg = [[c.filament, '#7c5cff', 'Filament'], [c.electricity, '#22d3ee', num(p.kwh) > 0 ? 'Prąd (zmierzony)' : 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne']].concat([[c.labor, '#a3e635', 'Praca ręczna'], [c.fee, '#fb923c', 'Prowizja'], [c.ship, '#94a3b8', 'Wysyłka'], [c.parts, '#e879f9', 'Dodatki']].filter(x => x[0] > 0));
   const old = editingId ? db.prints.find(x => x.id === editingId) : null;
   const rems = [...new Set(matsOf(p).map(m => m.filamentId))].map(filById).filter(Boolean).map(f => ({ f, rem: filRemaining(f) + (old ? usedOf(old, f.id) : 0) - usedOf(p, f.id) }));
   $('#pfMini').innerHTML = `<span>Zysk <b class="${cls(c.profit)}">${zl(c.profit)}</b></span><span>sugerowana ${zl(c.suggest)}</span>`;
@@ -1884,7 +1898,7 @@ function updateLive(){
     <div class="r"><span>Cena</span><b>${zl(c.price)}</b></div>
     ${c.usedG ? `<div class="r"><span>Zużyje</span><b>${grams(c.usedG)}</b></div>` : ''}
     ${rems.map(({ f, rem }) => `<div class="r"><span>${rems.length > 1 ? 'Zostanie: ' + esc([f.name, f.color].filter(Boolean).join(' ')) : 'Zostanie na szpuli'}</span><b class="${rem < 0 ? 'neg' : rem < num(db.settings.lowStockG) ? 'warn' : ''}">${grams(rem)}</b></div>`).join('')}
-    ${partRems(p)}
+    ${partRems(p)}${estBlock(p, c)}
     <hr><div class="r"><span>Sugerowana cena</span><b>${zl(c.suggest)}</b></div>
     <button class="btn sm" type="button" id="useSuggest" style="margin-top:4px">Wstaw sugerowaną cenę</button>
     <div class="row" style="gap:6px;margin-top:2px">${[30, 50, 100].map(m => `<button type="button" class="btn sm" data-margin="${m}" style="flex:1">+${m}%</button>`).join('')}</div>`;
@@ -1901,7 +1915,7 @@ PF.addEventListener('submit', e => {
   if (p.printerId){ lastPrinter = p.printerId; try { localStorage.setItem('wydrukowo-last-printer', lastPrinter); } catch {} }
   if (editingId){ const i = db.prints.findIndex(x => x.id === editingId); if (i < 0){ e.preventDefault(); toast('⚠ To zlecenie zostało w międzyczasie usunięte przez inną osobę'); return; }
     const ch = {}; for (const k in p) if (!pfBase || canon(p[k]) !== canon(pfBase[k]) || !(k in db.prints[i])) ch[k] = p[k];   // ktoś inny mógł w tym czasie zmienić pozostałe pola
-    db.prints[i] = { ...db.prints[i], ...ch }; if (ch.stage === 'printing') db.prints[i].startedAt = Date.now(); toast('Zapisano zmiany'); }
+    if (ch.stage && ch.stage !== db.prints[i].stage) stageHook(db.prints[i], ch.stage); db.prints[i] = { ...db.prints[i], ...ch }; toast('Zapisano zmiany'); }
   else { const nid = uid(); db.prints.push({ id: nid, created: Date.now(), ...p, ...(p.stage === 'printing' ? { startedAt: Date.now() } : {}) }); flashRow(nid); toast('Zapisano wydruk ✓', { label: 'Paragon', fn: () => openThermal({ type: 'print', ids: [nid] }) }); }
   save(); renderAll();
 });
@@ -2719,6 +2733,7 @@ document.addEventListener('click', e => {
     case 'catFil': openCat('fil'); break;
     case 'calcWear': calcWear(id); break;
     case 'liveCfg': openLive(id); break;
+    case 'cam': openCam(id); break;
     case 'qrSheet': qrSheet(); break;
     case 'newPart': openPart(null); break;
     case 'editPart': openPart(id); break;
@@ -3218,6 +3233,7 @@ async function cPull(initial){
     const rows = isHelper() ? await cFetch('/rest/v1/rpc/helper_pull', { method: 'POST', body: { ws: cs.ws, p_since: since, p_offset: offset } }) : await cFetch(`/rest/v1/items?select=kind,id,data,deleted,updated_at&workspace_id=eq.${cs.ws}` +
       (since ? `&updated_at=gt.${encodeURIComponent(since)}` : '') + `&order=updated_at.asc&limit=500&offset=${offset}`);
     for (const row of rows){
+      if (row.kind === 'live'){ liveFromCloud(row); continue; }   // stan drukarek na żywo – nie jest częścią danych do synchronizacji
       const key = row.kind + ':' + row.id, local = recs.get(key);
       const localH = local ? hashOf(local.data) : undefined, dirty = !initial && localH !== cs.shadow[key];
       if (!maxTs || row.updated_at > maxTs) maxTs = row.updated_at;
@@ -3510,15 +3526,16 @@ async function cSetRole(userId, role){
    ===================================================================== */
 var hist = { rows: [], end: false, loading: false, err: '', item: null, user: '' };
 const H_KIND = { print: 'Zlecenie', filament: 'Filament', client: 'Klient', quote: 'Wycena', printer: 'Drukarka', part: 'Dodatek', settings: 'Ustawienia' };
-const H_LABEL = { name: 'nazwa', client: 'klient', date: 'data', qty: 'ilość', deadline: 'termin', stage: 'etap', filamentId: 'filament', mats: 'filamenty', printerId: 'drukarka', laborMin: 'praca ręczna', channel: 'platforma', fee: 'prowizja', ship: 'wysyłka', failReason: 'powód', tare: 'pusta szpula', weighedAt: 'zważono', hoursBase: 'godziny sprzed programu', tasks: 'przeglądy', log: 'historia serwisu', handRate: 'stawka za pracę ręczną', platforms: 'platformy sprzedaży', parts: 'dodatki', unit: 'jednostka', pack: 'w opakowaniu', low: 'ostrzeżenie', planGap: 'przerwa między wydrukami', planHours: 'godziny pracy', planFrom: 'od', planTo: 'do', weight: 'waga', wastePct: 'odpad', hours: 'godziny', minutes: 'minuty',
+const H_LABEL = { name: 'nazwa', client: 'klient', date: 'data', qty: 'ilość', deadline: 'termin', stage: 'etap', filamentId: 'filament', mats: 'filamenty', printerId: 'drukarka', est: 'szacunek', kwh: 'zmierzony prąd', liveAuto: 'automatyczne etapy', liveNotify: 'powiadomienia', laborMin: 'praca ręczna', channel: 'platforma', fee: 'prowizja', ship: 'wysyłka', failReason: 'powód', tare: 'pusta szpula', weighedAt: 'zważono', hoursBase: 'godziny sprzed programu', tasks: 'przeglądy', log: 'historia serwisu', handRate: 'stawka za pracę ręczną', platforms: 'platformy sprzedaży', parts: 'dodatki', unit: 'jednostka', pack: 'w opakowaniu', low: 'ostrzeżenie', planGap: 'przerwa między wydrukami', planHours: 'godziny pracy', planFrom: 'od', planTo: 'do', weight: 'waga', wastePct: 'odpad', hours: 'godziny', minutes: 'minuty',
   pricePerKg: 'cena filamentu', extra: 'inne koszty', price: 'cena', status: 'płatność', failed: 'nieudany', notes: 'notatki', photo: 'zdjęcie', billNo: 'nr rachunku', billDate: 'data rachunku', receiptNo: 'nr paragonu', track: 'link dla klienta', quoteNo: 'wycena',
   type: 'typ', color: 'kolor', colorHex: 'próbka koloru', spoolPrice: 'cena szpuli', spoolWeight: 'waga szpuli', bought: 'kupiono', shopUrl: 'link do sklepu', phone: 'telefon', email: 'e-mail', address: 'adres', note: 'notatka', watts: 'pobór mocy', wearPerHour: 'zużycie',
   validUntil: 'ważna do', shopName: 'nazwa firmy', shopContact: 'kontakt', monthlyGoal: 'cel miesięczny', kwhPrice: 'cena prądu', targetMargin: 'marża', laborPerHour: 'stawka', defaultPricePerKg: 'domyślna cena filamentu', bizMode: 'forma sprzedaży' };
-const H_SKIP = new Set(['id', 'filamentLabel', 'created', 'printId', 'at', 'failOf', 'startedAt', 'qOrder']);
+const H_SKIP = new Set(['id', 'filamentLabel', 'created', 'printId', 'at', 'failOf', 'startedAt', 'qOrder', 'doneAt', 'eStart']);
 function hVal(k, v, kind){
   if (v === undefined || v === null || v === '') return '—';
   if (k === 'mats') return Array.isArray(v) && v.length ? v.map(m => `${m.label || 'filament'} ${grams(num(m.g))}`).join(' + ').slice(0, 90) : '—';
   if (k === 'channel'){ const pl = platById(v); return pl ? pl.name || 'platforma' : 'inna'; } if (k === 'laborMin') return num(v) + ' min';
+  if (k === 'kwh') return String(num(v)).replace('.', ',') + ' kWh';
   if (k === 'parts') return Array.isArray(v) && v.length ? v.map(x => `${(x && x.name) || 'dodatek'} ×${num(x && x.q)}`).join(', ').slice(0, 80) : '—';
   if (k === 'tasks' || k === 'platforms') return Array.isArray(v) && v.length ? v.map(x => (x && x.name) || '?').join(', ').slice(0, 80) : '—'; if (k === 'log') return Array.isArray(v) ? v.length + ' wpisów' : '—';
   if (k === 'photo') return 'zdjęcie'; if (k === 'track') return 'włączony'; if (k === 'failed') return v ? 'tak' : 'nie'; if (k === 'stage') return STAGE[v] || v;
@@ -3806,9 +3823,9 @@ function delPlat(id){ const L = db.settings.platforms = plats(), i = L.findIndex
   toast('Usunięto ' + (pl.name || 'platformę'), { label: 'Cofnij', fn: () => { L.splice(i, 0, pl); save(); renderPlats(); fillChSelects(); } }); }
 
 // nieudany wydruk: strata zapisuje się jako osobny wpis, samo zlecenie zostaje
-async function failPrint(id){
+async function failPrint(id, pct0){
   const p = db.prints.find(x => x.id === id); if (!p || p.failed) return; const c0 = calc(p);
-  const pr = ask('Nie wyszło: ' + p.name, `<div class="fg" style="grid-template-columns:1fr 1fr"><label class="f" style="grid-column:1/-1">Co poszło nie tak<select id="flWhy">${FAIL_R.map(r => `<option>${esc(r)}</option>`).join('')}</select></label><label class="f">Ile się wydrukowało<div class="input-suffix"><input id="flPct" type="number" min="1" max="100" step="5" value="50"><b>%</b></div></label><div class="f ws-out" style="align-self:end" id="flLoss"></div></div><p class="hint">Strata zapisze się jako osobny wpis „Nieudany”: zdejmie zużyty filament ze szpuli i trafi do statystyk. Zlecenie zostaje bez zmian.</p>`,
+  const pr = ask('Nie wyszło: ' + p.name, `<div class="fg" style="grid-template-columns:1fr 1fr"><label class="f" style="grid-column:1/-1">Co poszło nie tak<select id="flWhy">${FAIL_R.map(r => `<option>${esc(r)}</option>`).join('')}</select></label><label class="f">Ile się wydrukowało<div class="input-suffix"><input id="flPct" type="number" min="1" max="100" step="5" value="${pct0 != null && num(pct0) > 0 ? Math.max(1, Math.min(100, Math.round(num(pct0)))) : 50}"><b>%</b></div></label><div class="f ws-out" style="align-self:end" id="flLoss"></div></div><p class="hint">Strata zapisze się jako osobny wpis „Nieudany”: zdejmie zużyty filament ze szpuli i trafi do statystyk. Zlecenie zostaje bez zmian.</p>`,
     [{ v: '', label: 'Anuluj' }, { v: 'only', label: 'Zapisz stratę' }, { v: 'again', label: 'Zapisz i drukuj ponownie', cls: 'primary' }]);
   const kOf = () => Math.min(100, Math.max(1, num($('#flPct').value) || 1)) / 100, upd = () => { const k = kOf(); $('#flLoss').innerHTML = `Strata ok. <b class="neg">${zl((c0.filament + c0.electricity + c0.wear) * k)}</b><br><span class="muted">${grams(c0.usedG * k)} filamentu, ${dur(Math.round(c0.minutesTotal * k))}</span>`; };
   $('#flPct').addEventListener('input', upd); upd();
@@ -4005,7 +4022,7 @@ function renderPlan(force){
 function planRow(g, r){
   const p = r.p, c = calc(p), q = g.rows.filter(x => !x.now), qi = q.indexOf(r), h = isHelper(), hm = t => when(t).replace(/^dziś /, '');
   return `<div class="pl-item ${r.now ? 'now' : ''} ${r.late ? 'late' : ''}"><div class="pl-time"><b>${r.now ? 'koniec ' + hm(r.end) : when(r.start)}</b><span>${r.now ? 'drukuje' + (r.pct ? ' · ' + Math.round(r.pct * 100) + '%' : '') : 'koniec ' + hm(r.end)}</span></div>
-    <div class="grow" data-act="edit" data-id="${p.id}" style="cursor:pointer;min-width:0"><b class="pl-name">${esc(p.name)}${p.qty > 1 ? ' ×' + p.qty : ''}</b><small>${esc([p.client, dur(c.minutesTotal)].filter(Boolean).join(' · '))}${p.deadline ? ` · <span class="${r.late ? 'neg' : 'pos'}">${r.late ? 'nie zdąży, termin ' : 'termin '}${fmtDate(p.deadline)}</span>` : ''}</small>${r.now ? `<div class="srv-bar"><i style="width:${Math.max(2, Math.round((r.pct || 0) * 100))}%"></i></div>` : ''}</div>
+    <div class="grow" data-act="edit" data-id="${p.id}" style="cursor:pointer;min-width:0"><b class="pl-name">${esc(p.name)}${p.qty > 1 ? ' ×' + p.qty : ''}</b><small>${esc([p.client, dur(c.minutesTotal)].filter(Boolean).join(' · '))}${h ? '' : ` · <span class="pl-money">koszt ~${zl(c.cost)}${num(p.price) ? ', cena ' + zl(num(p.price)) : ''}</span>`}${p.deadline ? ` · <span class="${r.late ? 'neg' : 'pos'}">${r.late ? 'nie zdąży, termin ' : 'termin '}${fmtDate(p.deadline)}</span>` : ''}</small>${r.now ? `<div class="srv-bar"><i style="width:${Math.max(2, Math.round((r.pct || 0) * 100))}%"></i></div>` : ''}</div>
     ${h ? '' : `<div class="pl-acts">${r.now ? `<button class="btn sm" data-act="next" data-id="${p.id}">${I('check')}Gotowe</button>`
       : `<button class="btn sm icon" data-pl="up" data-id="${p.id}" ${qi === 0 ? 'disabled' : ''} title="Wyżej w kolejce" aria-label="Wyżej w kolejce">↑</button><button class="btn sm icon" data-pl="down" data-id="${p.id}" ${qi === q.length - 1 ? 'disabled' : ''} title="Niżej w kolejce" aria-label="Niżej w kolejce">↓</button>${db.printers.length ? `<select data-pl="pr" data-id="${p.id}" aria-label="Drukarka">${g.pr ? '' : '<option value="" selected>— drukarka —</option>'}${db.printers.map(pr => `<option value="${pr.id}" ${pr.id === p.printerId ? 'selected' : ''}>${esc(prLabel(pr))}</option>`).join('')}</select>` : ''}<button class="btn sm" data-pl="start" data-id="${p.id}">${I('printer')}Start</button>`}</div>`}</div>`;
 }
@@ -4084,46 +4101,62 @@ window.addEventListener('hashchange', scanHash); setTimeout(scanHash, 700);
 var LIVE = null, liveState = {}, livePrev = {};
 function liveConf(){ if (!LIVE){ try { LIVE = JSON.parse(localStorage.getItem('wydrukowo-live')) || {}; } catch { LIVE = {}; } if (typeof LIVE !== 'object' || Array.isArray(LIVE)) LIVE = {}; } return LIVE; }
 function liveSave(){ try { localStorage.setItem('wydrukowo-live', JSON.stringify(LIVE || {})); } catch {} }
-function liveOf(id){ const s = (liveState || {})[id]; return s && Date.now() - s.at < 120e3 ? s : null; }
-var LIVE_ST = { printing: 'drukuje', paused: 'pauza', idle: 'wolna', done: 'skończyła', error: 'błąd', offline: 'brak połączenia' };
-function liveChip(id){ const c = liveConf()[id]; if (!c || !c.type) return ''; const s = liveOf(id); if (!s) return '<span class="live-chip">łączę…</span>';
-  if (!s.ok) return `<span class="live-chip off" title="${esc(s.msg || '')}">brak połączenia</span>`;
+function liveOf(id){ const s = (liveState || {})[id]; if (s && Date.now() - s.at < 120e3) return s; const k = (cloudLive || {})[id]; return k && Date.now() - k.at < 180e3 ? k : null; }
+var LIVE_ST = { printing: 'drukuje', paused: 'pauza', idle: 'wolna', done: 'skończyła', error: 'błąd', cancelled: 'przerwany', offline: 'brak połączenia' };
+function liveChip(id){
+  const c = liveConf()[id] || {}, s = liveOf(id), g = plugOf(id), w = g && g.w != null ? ` · ${Math.round(g.w)} W` : '';
+  const cam = NATIVE?.printerSnapshot && c.type ? `<button type="button" class="cam-btn" data-act="cam" data-id="${esc(id)}" title="Podgląd z kamery" aria-label="Podgląd z kamery">${I('camera')}</button>` : '';
+  if (!s){ if (c.type && NATIVE?.printerStatus) return '<span class="live-chip">łączę…</span>' + cam; return g ? `<span class="live-chip">gniazdko${w}</span>` : ''; }
+  if (!s.ok) return `<span class="live-chip off" title="${esc(s.msg || '')}">brak połączenia</span>` + cam;
   const run = s.state === 'printing' || s.state === 'paused';
-  return `<span class="live-chip ${esc(s.state)}" title="${esc(s.file || '')}">${esc(LIVE_ST[s.state] || s.state)}${run && s.pct != null ? ' ' + Math.round(s.pct) + '%' : ''}${run && s.leftMin != null ? ' · zostało ' + dur(s.leftMin) : ''}${s.nozzle != null ? ` · ${Math.round(s.nozzle)}°C` : ''}</span>`; }
+  return `<span class="live-chip ${esc(s.state)}" title="${esc([s.file, s.cloud ? 'stan z komputera z programem wydrukowo.pl' : ''].filter(Boolean).join(' · '))}">${esc(LIVE_ST[s.state] || s.state)}${run && s.pct != null ? ' ' + Math.round(s.pct) + '%' : ''}${run && s.leftMin != null ? ' · zostało ' + dur(s.leftMin) : ''}${s.nozzle != null ? ` · ${Math.round(s.nozzle)}°C` : ''}${w || (s.cloud && s.w != null ? ` · ${Math.round(s.w)} W` : '')}</span>` + cam;
+}
 function liveRender(){ $$('[data-live]').forEach(el => el.innerHTML = liveChip(el.dataset.live)); if (!$('#view-board').classList.contains('hidden') && bMode() === 'plan') renderPlan(); }
 var livePolling = false;
 async function livePoll(){
   if (!NATIVE?.printerStatus || document.hidden || livePolling) return; livePolling = true; const C = liveConf();
-  try { for (const pr of db.printers){ const c = C[pr.id]; if (!c || !c.type) continue;
+  try { for (const pr of db.printers){ const c = C[pr.id]; if (!c) continue;
+    if (c.plug?.type && NATIVE.plugStatus){ const g = await NATIVE.plugStatus(c.plug).catch(e => ({ ok: false, msg: String(e) })); plugState[pr.id] = { ...g, at: Date.now() }; }
+    if (!c.type) continue;
     const s = await NATIVE.printerStatus({ id: pr.id, ...c }).catch(e => ({ ok: false, state: 'offline', msg: String(e) })), prev = livePrev[pr.id];
     liveState[pr.id] = { ...s, at: Date.now() }; if (s.ok) livePrev[pr.id] = s.state;
-    if (prev === 'printing' && s.ok && (s.state === 'done' || s.state === 'idle')){ const job = db.prints.find(p => p.printerId === pr.id && p.stage === 'printing'); if (job) toast(`${prLabel(pr)} skończyła: „${job.name}”`, { label: 'Oznacz jako gotowe', fn: () => setStage(job.id, 'done') }); }
+    if (s.ok) try { liveEvents(pr, prev, s); } catch (e){ console.error(e); }
   } } finally { livePolling = false; }
-  liveRender();
+  liveRender(); liveUpload();
 }
 if (NATIVE?.printerStatus){ setInterval(livePoll, 15000); setTimeout(livePoll, 2500); document.addEventListener('visibilitychange', () => { if (!document.hidden) livePoll(); }); }
 async function openLive(id){
   const pr = printerById(id); if (!pr || isHelper()) return;
-  if (!NATIVE?.printerStatus){ await ask('Podgląd drukarki na żywo', `<p style="margin-top:0">${NATIVE ? 'Zaktualizuj program wydrukowo.pl do najnowszej wersji – podgląd na żywo jest w nowszych wersjach.' : 'Podgląd na żywo działa w programie wydrukowo.pl na Windows. Komputer musi być w tej samej sieci co drukarka.'}</p><p class="hint">Obsługiwane: Bambu Lab (w sieci lokalnej), OctoPrint, Klipper (Moonraker – Mainsail, Fluidd) i Prusa (PrusaLink).</p>`, [{ v: '', label: 'OK', cls: 'primary' }]); return; }
-  const c = liveConf()[id] || {}, T = { bambu: ['Bambu Lab (sieć lokalna)', 'Kod dostępu (Access Code)', 'Adres IP i kod dostępu znajdziesz na ekranie drukarki w ustawieniach sieci (WLAN), a numer seryjny w informacjach o urządzeniu. Nowsze oprogramowanie drukarki może wymagać włączenia trybu LAN.'],
+  if (!NATIVE?.printerStatus){ await ask('Podgląd drukarki na żywo', `<p style="margin-top:0">${NATIVE ? 'Zaktualizuj program wydrukowo.pl do najnowszej wersji – podgląd na żywo jest w nowszych wersjach.' : 'Połączenie z drukarką robi program wydrukowo.pl na Windows – komputer musi być w tej samej sieci co drukarka. Gdy jesteś zalogowany, stan drukarek widać potem także tutaj, na telefonie i u osób z zespołu.'}</p><p class="hint">Obsługiwane: Bambu Lab (w sieci lokalnej), OctoPrint, Klipper (Moonraker – Mainsail, Fluidd), Prusa (PrusaLink) oraz gniazdka Shelly i Tasmota.</p>`, [{ v: '', label: 'OK', cls: 'primary' }]); return; }
+  const c = liveConf()[id] || {}, s = db.settings, T = { bambu: ['Bambu Lab (sieć lokalna)', 'Kod dostępu (Access Code)', 'Adres IP i kod dostępu znajdziesz na ekranie drukarki w ustawieniach sieci (WLAN), a numer seryjny w informacjach o urządzeniu. Nowsze oprogramowanie drukarki może wymagać włączenia trybu LAN. Kamera działa w seriach A1 i P1.'],
     octoprint: ['OctoPrint', 'Klucz API', 'Klucz utworzysz w OctoPrint: Ustawienia → Application Keys albo API.'], moonraker: ['Klipper (Moonraker – Mainsail, Fluidd)', 'Klucz API (tylko z logowaniem)', 'Wpisz adres IP. Port 7125 dopiszemy sami, jeśli go nie podasz.'],
     prusalink: ['Prusa (PrusaLink)', 'Hasło lub klucz API PrusaLink', 'Adres IP i hasło PrusaLink znajdziesz na drukarce w ustawieniach sieci.'] };
-  const ans = ask('Na żywo: ' + prLabel(pr), `<div class="fg" style="grid-template-columns:1fr 1fr"><label class="f" style="grid-column:1/-1">Rodzaj drukarki<select id="lvType"><option value="">— wybierz —</option>${Object.entries(T).map(([k, t]) => `<option value="${k}" ${c.type === k ? 'selected' : ''}>${t[0]}</option>`).join('')}</select></label>
-    <label class="f">Adres IP drukarki<input id="lvHost" value="${esc(c.host || '')}" placeholder="192.168.1.50" autocomplete="off" spellcheck="false"></label><label class="f"><span id="lvKeyL">Klucz</span><input id="lvKey" type="password" value="${esc(c.key || '')}" autocomplete="off"></label>
-    <label class="f lv-bambu" style="grid-column:1/-1">Numer seryjny<input id="lvSerial" value="${esc(c.serial || '')}" autocomplete="off" spellcheck="false" placeholder="np. 01S00C123456789"></label></div>
-    <p class="hint" id="lvHint"></p><div class="row" style="gap:10px"><button class="btn sm" type="button" id="lvTest">Sprawdź połączenie</button><span id="lvRes" class="ws-out"></span></div>
-    <p class="hint">Adres i klucz zapisują się tylko na tym komputerze – nie trafiają do chmury ani do zespołu.</p>`, [{ v: '', label: 'Anuluj' }, ...(c.type ? [{ v: 'del', label: 'Rozłącz' }] : []), { v: 'ok', label: 'Zapisz', cls: 'primary' }]);
-  const read = () => ({ type: $('#lvType').value, host: $('#lvHost').value.trim(), key: $('#lvKey').value, serial: $('#lvSerial').value.trim() });
-  const sync = () => { const t = T[$('#lvType').value]; $('#lvKeyL').textContent = t ? t[1] : 'Klucz'; $('#lvHint').textContent = t ? t[2] : 'Wybierz, jak drukarka udostępnia swój stan w sieci.'; $$('.lv-bambu').forEach(e => e.classList.toggle('hidden', $('#lvType').value !== 'bambu')); };
+  const ans = ask('Na żywo: ' + prLabel(pr), `<div class="fg" style="grid-template-columns:1fr 1fr"><label class="f" style="grid-column:1/-1">Rodzaj drukarki<select id="lvType"><option value="">— bez podglądu drukarki —</option>${Object.entries(T).map(([k, t]) => `<option value="${k}" ${c.type === k ? 'selected' : ''}>${t[0]}</option>`).join('')}</select></label>
+    <label class="f lv-pr">Adres IP drukarki<input id="lvHost" value="${esc(c.host || '')}" placeholder="192.168.1.50" autocomplete="off" spellcheck="false"></label><label class="f lv-pr"><span id="lvKeyL">Klucz</span><input id="lvKey" type="password" value="${esc(c.key || '')}" autocomplete="off"></label>
+    <label class="f lv-bambu" style="grid-column:1/-1">Numer seryjny<input id="lvSerial" value="${esc(c.serial || '')}" autocomplete="off" spellcheck="false" placeholder="np. 01S00C123456789"></label>
+    <label class="f lv-pr" style="grid-column:1/-1">Adres zdjęcia z kamery (opcjonalnie)<input id="lvCam" value="${esc(c.cam || '')}" placeholder="zostaw puste – program sam znajdzie kamerę" autocomplete="off" spellcheck="false"></label>
+    <div class="lv-sec">Gniazdko z pomiarem prądu (opcjonalnie) – liczy prawdziwy koszt prądu każdego wydruku</div>
+    <label class="f">Gniazdko<select id="lvPlugT"><option value="">— brak —</option><option value="shelly" ${c.plug?.type === 'shelly' ? 'selected' : ''}>Shelly (Plug, Plus, Gen1)</option><option value="tasmota" ${c.plug?.type === 'tasmota' ? 'selected' : ''}>Tasmota</option></select></label>
+    <label class="f">Adres IP gniazdka<input id="lvPlugH" value="${esc(c.plug?.host || '')}" placeholder="192.168.1.60" autocomplete="off" spellcheck="false"></label></div>
+    <p class="hint" id="lvHint"></p>
+    <div class="row" style="gap:8px"><button class="btn sm lv-pr" type="button" id="lvTest">Sprawdź drukarkę</button><button class="btn sm lv-pr" type="button" id="lvCamT">Sprawdź kamerę</button><button class="btn sm" type="button" id="lvPlugTest">Sprawdź gniazdko</button></div><div id="lvRes" class="ws-out" style="margin-top:8px"></div>
+    <div class="lv-sec" style="margin-top:12px">Dla wszystkich drukarek</div>
+    <label class="check"><input type="checkbox" id="lvAuto" ${s.liveAuto === false ? '' : 'checked'}> Sam zmieniaj etapy zleceń i wpisuj prawdziwy czas druku</label>
+    <label class="check"><input type="checkbox" id="lvNotify" ${s.liveNotify === false ? '' : 'checked'}> Powiadomienia Windows (koniec, pauza, błąd)</label>
+    <p class="hint">Adresy i klucze zapisują się tylko na tym komputerze – nie trafiają do chmury ani do zespołu. Do chmury idzie tylko stan druku (procent i czas do końca).</p>`, [{ v: '', label: 'Anuluj' }, ...(c.type || c.plug ? [{ v: 'del', label: 'Rozłącz' }] : []), { v: 'ok', label: 'Zapisz', cls: 'primary' }]);
+  const read = () => ({ type: $('#lvType').value, host: $('#lvHost').value.trim(), key: $('#lvKey').value, serial: $('#lvSerial').value.trim(), cam: $('#lvCam').value.trim() });
+  const plugR = () => $('#lvPlugT').value ? { type: $('#lvPlugT').value, host: $('#lvPlugH').value.trim() } : null, res = h => { if ($('#lvRes')) $('#lvRes').innerHTML = h; };
+  const sync = () => { const t = T[$('#lvType').value]; $('#lvKeyL').textContent = t ? t[1] : 'Klucz'; $('#lvHint').textContent = t ? t[2] : 'Wybierz, jak drukarka udostępnia swój stan w sieci. Możesz też ustawić samo gniazdko.'; $$('.lv-bambu').forEach(e => e.classList.toggle('hidden', $('#lvType').value !== 'bambu')); $$('#askBody .lv-pr').forEach(e => e.classList.toggle('hidden', !t)); };
   $('#lvType').addEventListener('change', sync); sync();
-  $('#lvTest').addEventListener('click', async () => { $('#lvRes').textContent = 'Łączę…'; const s = await NATIVE.printerStatus({ id, ...read() }).catch(e => ({ ok: false, msg: String(e) }));
-    if (!$('#lvRes')) return; $('#lvRes').innerHTML = s.ok ? `<b class="pos">Działa</b> – ${esc(LIVE_ST[s.state] || s.state)}${s.pct != null && s.state === 'printing' ? ' ' + Math.round(s.pct) + '%' : ''}${s.file ? ', ' + esc(s.file) : ''}` : `<b class="neg">${esc(s.msg || 'Nie udało się połączyć')}</b>`; });
-  const v = await ans;
-  if (v === 'del'){ delete liveConf()[id]; delete liveState[id]; delete livePrev[id]; liveSave(); renderPrinters(); toast('Rozłączono podgląd na żywo'); return; }
-  if (v !== 'ok') return; const r = read(); if (!r.type || !r.host){ toast('Wybierz rodzaj drukarki i wpisz jej adres'); return; }
-  liveConf()[id] = r; liveSave(); delete liveState[id]; renderPrinters(); toast('Zapisano. Stan pojawi się za chwilę'); livePoll();
+  $('#lvTest').addEventListener('click', async () => { res('Łączę…'); const r = await NATIVE.printerStatus({ id, ...read() }).catch(e => ({ ok: false, msg: String(e) })); res(r.ok ? `<b class="pos">Drukarka działa</b> – ${esc(LIVE_ST[r.state] || r.state)}${r.pct != null && r.state === 'printing' ? ' ' + Math.round(r.pct) + '%' : ''}${r.file ? ', ' + esc(cleanFile(r.file)) : ''}` : `<b class="neg">${esc(r.msg || 'Nie udało się połączyć')}</b>`); });
+  $('#lvCamT').addEventListener('click', async () => { if (!NATIVE.printerSnapshot){ res('<b class="neg">Zaktualizuj program, żeby używać kamery</b>'); return; } res('Łączę z kamerą…'); const r = await NATIVE.printerSnapshot({ id, ...read() }).catch(e => ({ ok: false, msg: String(e) })); res(r.ok ? `<b class="pos">Kamera działa</b><br><img src="${r.jpg}" alt="" style="max-width:100%;max-height:180px;border-radius:10px;margin-top:6px">` : `<b class="neg">${esc(r.msg || 'Brak obrazu')}</b>`); });
+  $('#lvPlugTest').addEventListener('click', async () => { const p = plugR(); if (!p){ res('Wybierz rodzaj gniazdka'); return; } if (!NATIVE.plugStatus){ res('<b class="neg">Zaktualizuj program, żeby używać gniazdka</b>'); return; } res('Łączę z gniazdkiem…'); const r = await NATIVE.plugStatus(p).catch(e => ({ ok: false, msg: String(e) })); res(r.ok ? `<b class="pos">Gniazdko działa</b> – teraz ${Math.round(num(r.w))} W, licznik ${num(r.kwh).toFixed(2).replace('.', ',')} kWh` : `<b class="neg">${esc(r.msg || 'Nie udało się połączyć')}</b>`); });
+  const v = await ans; if (v === 'ok' || v === 'del'){ const a = $('#lvAuto').checked, nt = $('#lvNotify').checked; if ((s.liveAuto !== false) !== a || (s.liveNotify !== false) !== nt){ s.liveAuto = a; s.liveNotify = nt; save(); } if (nt && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission(); }
+  if (v === 'del'){ delete liveConf()[id]; delete liveState[id]; delete livePrev[id]; delete plugState[id]; liveSave(); renderPrinters(); toast('Rozłączono podgląd na żywo'); return; }
+  if (v !== 'ok') return; const r = read(), p = plugR();
+  if (r.type && !r.host){ toast('Wpisz adres IP drukarki'); return; } if (p && !p.host){ toast('Wpisz adres IP gniazdka'); return; } if (!r.type && !p){ toast('Wybierz drukarkę albo gniazdko'); return; }
+  const cfg = r.type ? r : {}; if (!cfg.cam) delete cfg.cam; if (p) cfg.plug = p; liveConf()[id] = cfg; liveSave(); delete liveState[id]; delete plugState[id]; renderPrinters(); toast('Zapisano. Stan pojawi się za chwilę'); livePoll();
 }
-
 /* ---- raport: drukuj, pobierz PDF (program) lub plik (przeglądarka), CSV ---- */
 var REPORT_CSS = 'body{font:13px/1.5 system-ui,sans-serif;color:#000;max-width:860px;margin:0 auto;padding:10mm}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border-bottom:1px solid #ccc;padding:6px 8px;text-align:left}.num{text-align:right}h2{font-size:15px;margin:22px 0 2px}.rp2{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media print{body{padding:0}h2{page-break-after:avoid}tr{page-break-inside:avoid}}';
 async function openReport(){
@@ -4142,6 +4175,106 @@ function reportCsv(ym){
   const lines = L.map(p => { const c = calc(p); return [p.date, p.name, p.client, p.qty, p.channel ? platById(p.channel)?.name || '' : '', n2(c.price), n2(c.filament), n2(c.electricity), n2(c.wear), n2(c.labor), n2(c.fee), n2(c.ship), n2(c.parts), n2(c.extra), n2(c.cost), n2(c.profit), p.failed ? 'tak' : '', p.failReason || ''].map(q).join(';'); });
   download(`raport-${ym}.csv`, '﻿' + [head.map(q).join(';'), ...lines].join('\r\n'), 'text/csv;charset=utf-8'); toast('Pobrano CSV');
 }
+
+/* =====================================================================
+   1.0.15: AUTOMATYCZNE ETAPY Z DRUKARKI, PRAWDZIWY CZAS I GRAMY, POWIADOMIENIA, KAMERA, GNIAZDKO Z POMIAREM,
+   WYKORZYSTANIE DRUKAREK, STAN NA ŻYWO W CHMURZE (telefon, zespół, link dla klienta)
+   ===================================================================== */
+var plugState = {}, cloudLive = {}, liveRun = {}, liveSent = {}, liveRenderT = null;
+function plugOf(id){ const g = (plugState || {})[id]; return g && g.ok && Date.now() - g.at < 120e3 ? g : null; }
+function plugKwh(pid){ const g = plugOf(pid); return g && g.kwh != null ? g.kwh : null; }
+// zmiana etapu: czas startu/końca i licznik energii z gniazdka
+function stageHook(p, stage){
+  if (!p || p.stage === stage) return; const k = plugKwh(p.printerId);
+  if (stage === 'printing'){ p.startedAt = Date.now(); if (k != null) p.eStart = k; else delete p.eStart; }
+  else if ((stage === 'done' || stage === 'delivered') && p.stage === 'printing'){ p.doneAt = Date.now(); if (k != null && p.eStart != null && k >= num(p.eStart)) p.kwh = Math.round((k - num(p.eStart)) * 1000) / 1000; }
+}
+function jobOn(pid){ return db.prints.filter(p => p.printerId === pid && p.stage === 'printing' && !p.failed).sort((a, b) => num(a.startedAt) - num(b.startedAt))[0] || null; }
+const fileKey = s => cNorm(String(s || '').replace(/\.(gcode|bgcode|3mf)(\.3mf)?$/i, '').replace(/[_\-.]+/g, ' ').replace(/\b(plate|plyta)\s*\d+\b/gi, '')).replace(/ /g, '');
+const cleanFile = s => String(s || '').replace(/^.*[\\/]/, '').replace(/\.(gcode|bgcode|3mf)(\.3mf)?$/i, '').replace(/_+/g, ' ').trim().slice(0, 80);
+const dens = t => ({ PLA: 1.24, PETG: 1.27, PCTG: 1.23, ABS: 1.04, ASA: 1.07, TPU: 1.21, PA: 1.14, PC: 1.2, PVA: 1.23, HIPS: 1.04 })[String(t || '').toUpperCase().replace(/[^A-Z]/g, '').replace(/^(PETG|PCTG|PLA|ABS|ASA|TPU|PVA|HIPS|PA|PC).*/, '$1')] || 1.24;
+function notify(title, body){
+  try { if (!('Notification' in window) || db.settings.liveNotify === false) return;
+    const show = () => { const n = new Notification(title, { body: body || '' }); n.onclick = () => { NATIVE?.focus?.(); window.focus(); }; };
+    if (Notification.permission === 'granted') show(); else if (Notification.permission === 'default') Notification.requestPermission().then(p => { if (p === 'granted') show(); }); } catch {}
+}
+// zdarzenia z drukarki: start, koniec, pauza, błąd
+function liveEvents(pr, prev, s){
+  const run = liveRun[pr.id] || (liveRun[pr.id] = {});
+  if (s.state === 'printing'){
+    if (prev !== 'printing' && prev !== 'paused'){ run.start = Date.now() - (num(s.elapsedMin) || 0) * 6e4; run.el = null; run.mm = null; autoStart(pr, s); if (prev) notify(`${prLabel(pr)} zaczęła drukować`, cleanFile(s.file)); }
+    if (s.elapsedMin != null) run.el = s.elapsedMin; if (s.usedMm != null) run.mm = s.usedMm; if (s.pct != null) run.pct = s.pct; return;
+  }
+  if (s.state === 'paused'){ if (prev === 'printing') notify(`${prLabel(pr)} wstrzymała druk`, jobOn(pr.id)?.name || cleanFile(s.file)); return; }
+  if (prev !== 'printing' && prev !== 'paused') return;
+  if (s.elapsedMin != null && s.elapsedMin >= num(run.el)) run.el = s.elapsedMin; if (s.usedMm != null && s.usedMm >= num(run.mm)) run.mm = s.usedMm;
+  const job = jobOn(pr.id), early = s.state === 'idle' && num(run.pct ?? 100) < 95;
+  if (s.state === 'done' || (s.state === 'idle' && !early)) autoFinish(pr, s, run);
+  else { notify(`${prLabel(pr)}: druk przerwany`, job ? job.name : cleanFile(s.file)); if (job) toast(`${prLabel(pr)} przerwała „${job.name}”${run.pct != null ? ` przy ${Math.round(run.pct)}%` : ''}`, { label: 'Nie wyszło…', fn: () => failPrint(job.id, run.pct) }); }
+}
+function autoStart(pr, s){
+  if (db.settings.liveAuto === false || isHelper() || jobOn(pr.id)) return;
+  const f = fileKey(s.file), cand = db.prints.filter(p => !p.failed && p.stage === 'queue' && (!printerById(p.printerId) || p.printerId === pr.id));
+  const hit = f ? cand.filter(p => { const k = fileKey(p.name); return k.length >= 3 && (f.includes(k) || (k.includes(f) && f.length >= 3)); }).sort(qSort) : [];
+  const job = hit.find(p => p.printerId === pr.id) || hit[0];
+  if (job){ const was = { stage: job.stage, printerId: job.printerId, startedAt: job.startedAt, eStart: job.eStart };
+    job.printerId = pr.id; stageHook(job, 'printing'); job.startedAt = Date.now() - (num(s.elapsedMin) || 0) * 6e4; job.stage = 'printing'; save(); renderAll();
+    toast(`${prLabel(pr)} drukuje „${job.name}” – zlecenie jest teraz „W druku”`, { label: 'Cofnij', fn: () => { for (const k in was){ if (was[k] === undefined) delete job[k]; else job[k] = was[k]; } save(); renderAll(); } }); }
+  else if (s.file) toast(`${prLabel(pr)} drukuje „${cleanFile(s.file)}” – nie ma takiego zlecenia w kolejce`, { label: 'Dodaj zlecenie', fn: () => openPrint(null, { name: cleanFile(s.file), printerId: pr.id, stage: 'printing', status: 'unpaid' }) });
+}
+function autoFinish(pr, s, run){
+  const job = jobOn(pr.id); notify(`${prLabel(pr)} skończyła drukować`, job ? job.name : cleanFile(s.file)); if (!job) return;
+  if (db.settings.liveAuto === false || isHelper()){ toast(`${prLabel(pr)} skończyła: „${job.name}”`, { label: 'Oznacz jako gotowe', fn: () => setStage(job.id, 'done') }); return; }
+  const before = JSON.parse(JSON.stringify(job)), c0 = calc(job);
+  if (!job.est) job.est = { weight: num(job.weight), hours: num(job.hours), minutes: num(job.minutes), wastePct: num(job.wastePct), cost: Math.round(c0.cost * 100) / 100 };
+  const min = run.el != null ? run.el : run.start ? (Date.now() - run.start) / 6e4 : null;
+  if (min != null && min >= 1){ const m = Math.round(min); job.hours = Math.floor(m / 60); job.minutes = m % 60; }
+  if (num(run.mm) > 0){ const g = num(run.mm) / 10 * Math.PI * 0.0875 ** 2 * dens(filById(job.filamentId)?.type); if (g > .5){ job.weight = Math.round(g * 10) / 10; job.wastePct = 0; } }
+  stageHook(job, 'done'); job.stage = 'done'; save(); renderAll(); camAuto(pr, job);
+  const c1 = calc(job); toast(`Gotowe: „${job.name}” – ${dur(c1.minutesTotal)} (szacunek ${dur(num(job.est.hours) * 60 + num(job.est.minutes))}), koszt ${zl(c1.cost)}`, { label: 'Cofnij', fn: () => { const i = db.prints.findIndex(x => x.id === job.id); if (i >= 0) db.prints[i] = before; save(); renderAll(); } });
+}
+// w formularzu: szacunek sprzed druku obok rzeczywistych wartości
+function pfKeep(){ const o = editingId ? db.prints.find(x => x.id === editingId) : null, r = {}; if (o){ if (num(o.kwh) > 0) r.kwh = o.kwh; if (o.est && typeof o.est === 'object') r.est = o.est; } return r; }
+function estBlock(p, c){ const e = p.est; if (!e || typeof e !== 'object') return ''; const em = num(e.hours) * 60 + num(e.minutes);
+  return `<hr><div class="muted" style="font-size:12px;margin-bottom:2px">Szacunek przed drukiem → rzeczywiście</div><div class="r"><span>Czas</span><b>${dur(em)} → ${dur(c.minutesTotal)}</b></div><div class="r"><span>Filament</span><b>${grams(num(e.weight) * (1 + num(e.wastePct) / 100))} → ${grams(c.usedG)}</b></div><div class="r"><span>Koszt</span><b>${zl(num(e.cost))} → ${zl(c.cost)}</b></div>${num(p.kwh) > 0 ? `<div class="r"><span>Prąd z gniazdka</span><b>${String(num(p.kwh)).replace('.', ',')} kWh</b></div>` : ''}`; }
+// wykorzystanie drukarek
+function utilCell(list, r){
+  const now = Date.now(), first = list.reduce((a, p) => Math.min(a, new Date((p.date || today()) + 'T00:00').getTime()), now), from = r.from && r.from !== '0000' ? new Date(r.from + 'T00:00').getTime() : first;
+  const hours = Math.max(1, (now - from) / 36e5), mins = list.reduce((a, p) => a + calc(p).minutesTotal, 0), pct = Math.min(100, Math.round(mins / 60 / hours * 100));
+  return list.length ? `<span class="util" title="Drukowała ${dur(mins)} z ${Math.round(hours)} h w tym okresie"><i><b style="width:${pct}%"></b></i>${pct}%</span>` : '–';
+}
+function idleTxt(pid){ const t = db.prints.filter(p => p.printerId === pid && num(p.doneAt) > 0).reduce((a, p) => Math.max(a, num(p.doneAt)), 0); return t ? `<div class="t-sub">wolna od ${dur(Math.max(1, Math.round((Date.now() - t) / 6e4)))}</div>` : ''; }
+
+/* ---- stan na żywo w chmurze: program na Windows wysyła, telefon i zespół widzą ---- */
+function liveFromCloud(row){
+  if (row.deleted || !row.data || typeof row.data !== 'object') delete cloudLive[row.id];
+  else cloudLive[row.id] = { ...row.data, ok: row.data.state !== 'offline', cloud: true, at: Math.min(Date.now(), Date.parse(row.updated_at) || Date.now()) };
+  clearTimeout(liveRenderT); liveRenderT = setTimeout(liveRender, 300);
+}
+async function liveUpload(){
+  if (!cloudOn() || isHelper() || !cs?.ws) return; const rows = [];
+  for (const pr of db.printers){ const s = liveState[pr.id]; if (!s || !s.ok) continue; const g = plugOf(pr.id);
+    const d = { state: s.state, pct: s.pct, leftMin: s.leftMin, nozzle: s.nozzle, bed: s.bed, w: g?.w ?? null, file: cleanFile(s.file) }, last = liveSent[pr.id];
+    if (last && last.state === d.state && Date.now() - last.t < 45e3) continue;
+    rows.push({ workspace_id: cs.ws, kind: 'live', id: pr.id, data: { ...d, at: Date.now() }, deleted: false }); liveSent[pr.id] = { state: d.state, t: Date.now() }; }
+  if (rows.length) try { await cFetch('/rest/v1/items?on_conflict=workspace_id,kind,id', { method: 'POST', body: rows, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } }); } catch (e){ console.warn('live upload', e); for (const r of rows) delete liveSent[r.id]; }
+}
+
+/* ---- kamera ---- */
+var camTimer = null, camId = null;
+function openCam(id){ const pr = printerById(id), c = liveConf()[id]; if (!pr || !c?.type || !NATIVE?.printerSnapshot) return; camId = id;
+  $('#camTitle').textContent = 'Kamera: ' + prLabel(pr); $('#camImg').removeAttribute('src'); $('#camMsg').textContent = 'Łączę z kamerą…'; $('#camSave').classList.add('hidden'); $('#camDlg').showModal();
+  camShot(); clearInterval(camTimer); camTimer = setInterval(() => { if (!$('#camDlg').open){ clearInterval(camTimer); return; } camShot(); }, 5000); }
+var camBusy = false;
+async function camShot(){ const id = camId, c = liveConf()[id]; if (!c || camBusy) return; camBusy = true;
+  try { const r = await NATIVE.printerSnapshot({ id, ...c }).catch(e => ({ ok: false, msg: String(e) })); if (camId !== id || !$('#camDlg').open) return;
+    if (r.ok){ $('#camImg').src = r.jpg; $('#camMsg').textContent = 'Odświeża się co 5 sekund.'; } else $('#camMsg').textContent = r.msg || 'Brak obrazu';
+    const job = jobOn(id); $('#camSave').classList.toggle('hidden', !r.ok || !job); $('#camSave').dataset.job = job?.id || ''; } finally { camBusy = false; } }
+async function photoFromUrl(u){ return resizeImage(await (await fetch(u)).blob()); }
+$('#camSave').addEventListener('click', async () => { const p = db.prints.find(x => x.id === $('#camSave').dataset.job), src = $('#camImg').getAttribute('src'); if (!p || !src) return; p.photo = await photoFromUrl(src); save(); renderAll(); toast(`Zdjęcie dodane do „${p.name}”`); });
+$('#camDlg').addEventListener('close', () => { clearInterval(camTimer); camId = null; });
+async function camAuto(pr, job){ const c = liveConf()[pr.id]; if (!c?.type || !NATIVE?.printerSnapshot || job.photo) return;
+  const r = await NATIVE.printerSnapshot({ id: pr.id, ...c }).catch(() => null); if (r?.ok && !job.photo){ job.photo = await photoFromUrl(r.jpg); save(); renderAll(); } }
 
 if (DONATE_URL){   // przyciski „Wesprzyj”
   for (const id of ['#donateBtn', '#donateLink']) $(id).href = DONATE_URL;
