@@ -3024,12 +3024,14 @@ async function cAuth(kind){
   });
 }
 async function cBusy(fn){ const l = () => $$('#cloudBox button'); l().forEach(b => b.disabled = true); try { await fn(); } catch (e){ toast('⚠ ' + e.message); } finally { l().forEach(b => b.disabled = false); } }
+// wysyłka e-maila może trwać kilkanaście sekund; gdy serwer poczty nie odpowiada, mówimy to wprost
+async function mailSend(fn){ try { return await fn(); } catch (e){ if (e.status >= 500) throw new Error('Nie udało się wysłać e-maila – serwer poczty nie odpowiada. Spróbuj za kilka minut.'); throw e; } }
 async function cForgot(){
   const email = $('#ceEmail').value.trim(); if (!email){ toast('Wpisz swój e-mail, a potem kliknij „Nie pamiętam hasła”'); $('#ceEmail').focus(); return; }
-  await cBusy(async () => { await cFetch('/auth/v1/recover', { method: 'POST', auth: false, body: { email } }); authFlow = { type: 'recovery', email }; renderCloud(); toast('Jeśli to konto istnieje, wysłaliśmy kod na e-mail'); });
+  toast('Wysyłam kod na e-mail…'); await cBusy(async () => { await mailSend(() => cFetch('/auth/v1/recover', { method: 'POST', auth: false, body: { email } })); authFlow = { type: 'recovery', email }; renderCloud(); toast('Jeśli to konto istnieje, wysłaliśmy kod na e-mail'); });
 }
 async function cResend(){
-  await cBusy(async () => { const f = authFlow; await cFetch(f.type === 'signup' ? '/auth/v1/resend' : '/auth/v1/recover', { method: 'POST', auth: false, body: f.type === 'signup' ? { type: 'signup', email: f.email } : { email: f.email } }); toast('Wysłano nowy kod'); });
+  toast('Wysyłam nowy kod…'); await cBusy(async () => { const f = authFlow; await mailSend(() => cFetch(f.type === 'signup' ? '/auth/v1/resend' : '/auth/v1/recover', { method: 'POST', auth: false, body: f.type === 'signup' ? { type: 'signup', email: f.email } : { email: f.email } })); toast('Wysłano nowy kod'); });
 }
 async function cVerify(){
   const f = authFlow, token = $('#ceCode').value.replace(/\s/g, ''), pw = $('#ceNew')?.value;
