@@ -622,6 +622,21 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 .mats{display:flex;flex-direction:column;gap:10px}.mat-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;animation:viewIn .25s var(--ease)}
 #qMats .mat-row{grid-template-columns:1fr 1fr auto}#qMats .mat-row label:first-child{grid-column:1/-1}.pr-row{grid-template-columns:minmax(0,1fr) 120px 120px auto}.pr-info{grid-column:1/-1;margin:-4px 0 4px}
 
+.fail-top{display:flex;gap:30px;flex-wrap:wrap;margin-bottom:14px}.big-num{font-size:26px;font-weight:700;line-height:1.15}
+.fail-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.fail-h{font-size:12px;color:var(--muted);margin-bottom:4px}
+#failCard .r,.srv-log .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}#failCard .r span,.srv-log .r span{color:var(--muted);min-width:0;overflow-wrap:anywhere}#failCard .r b{white-space:nowrap}
+.srv-hours{display:flex;gap:22px;align-items:end;flex-wrap:wrap;margin-bottom:8px}.srv-hours .f{width:220px;max-width:100%}
+.srv-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.srv-task{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--bg2)}.srv-task .grow{flex:1;min-width:0}.srv-task b,.srv-task small{display:block}.srv-task small{color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+.srv-bar{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.srv-bar i{display:block;height:100%;border-radius:9px;background:var(--accent2);transition:width .5s var(--ease)}
+.srv-task.soon .srv-bar i{background:var(--warn)}.srv-task.due .srv-bar i{background:var(--bad)}.srv-task.due small{color:var(--bad)}
+.srv-ex{display:flex;flex-wrap:wrap;gap:8px}.srv-add{display:grid;grid-template-columns:1fr 130px auto;gap:10px;align-items:end;margin-top:6px}
+.srv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-left:6px}
+.pl-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 120px auto;gap:10px;align-items:end;margin-bottom:10px}
+.ws-out{font-size:13.5px;line-height:1.5}
+@media (max-width:560px){.srv-add{grid-template-columns:1fr 1fr}.srv-add .btn{grid-column:1/-1}.srv-task{flex-wrap:wrap}.srv-task .grow{flex-basis:100%}.pl-row{grid-template-columns:1fr 1fr auto}.pl-row>.f:first-child{grid-column:1/-1}}
+@media print{#printArea h2{font-size:15px;margin:22px 0 2px;page-break-after:avoid}#printArea tr{page-break-inside:avoid}#printArea .rp2{display:grid;grid-template-columns:1fr 1fr;gap:22px}}
+
 /* ---- dolny pasek na telefonie ---- */
 #tabbar{display:none}
 #moreDlg .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -728,7 +743,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.2C1.8 7 4.2 4.5 7.2 4.5c2 0 3.6 1 4.8 2.8 1.2-1.8 2.8-2.8 4.8-2.8 3 0 5.4 2.5 4.2 6.3C19.500 15.400 12 20 12 20z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 10.500 3.800 3.800 0 0 1 17.500 18z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 11h9.800l2-8H6.500"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h7V3M8 21v-7h9v7"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14h.01"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h14v17H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M4 4h16v13H4zM9 4v4h6V4M12 8v3M8 14h8M3 20h18"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.500-5-4-5.600"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.500"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 12L20 4M16 8l3 3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-spool" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M5 16.500l7 4 7-4v-9l-7-4-7 4z"/><path d="M5 7.500l7 4 7-4M12 11.500v9"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.500"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.500 6h.01M3.500 12h.01M3.500 18h.01"/></symbol><symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1.500"/><rect x="10" y="3" width="5" height="12" rx="1.500"/><rect x="17" y="3" width="4" height="8" rx="1.500"/></symbol><symbol id="i-hands" viewBox="0 0 24 24"><path d="M2 8l5-3 5 3 5-3 5 3v8l-5 3-5-4-5 4-5-3z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.2C1.8 7 4.2 4.5 7.2 4.5c2 0 3.6 1 4.8 2.8 1.2-1.8 2.8-2.8 4.8-2.8 3 0 5.4 2.5 4.2 6.3C19.500 15.400 12 20 12 20z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 10.500 3.800 3.800 0 0 1 17.500 18z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 11h9.800l2-8H6.500"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 20h16l-2.2-11H6.2z"/><path d="M9 9a3 3 0 0 1 6 0M12 13.5v3"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 3.5a5 5 0 0 0-4.6 6.9L3.5 17.3l3.2 3.2 6.9-6.9A5 5 0 0 0 20.5 9l-3.2 3.2-3-1-1-3z"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h7V3M8 21v-7h9v7"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14h.01"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h14v17H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M4 4h16v13H4zM9 4v4h6V4M12 8v3M8 14h8M3 20h18"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.500-5-4-5.600"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.500"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 12L20 4M16 8l3 3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-spool" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M5 16.500l7 4 7-4v-9l-7-4-7 4z"/><path d="M5 7.500l7 4 7-4M12 11.500v9"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.500"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.500 6h.01M3.500 12h.01M3.500 18h.01"/></symbol><symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1.500"/><rect x="10" y="3" width="5" height="12" rx="1.500"/><rect x="17" y="3" width="4" height="8" rx="1.500"/></symbol><symbol id="i-hands" viewBox="0 0 24 24"><path d="M2 8l5-3 5 3 5-3 5 3v8l-5 3-5-4-5 4-5-3z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></symbol></defs></svg>
 
 <aside>
   <div class="brand">
@@ -775,7 +790,8 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
     <div class="hero">
       <div class="hero-l">
         <div class="hero-top"><div style="flex:1;min-width:180px"><div id="greet"></div><div class="muted" style="font-size:14px" id="todayStr"></div></div>
-          <div class="seg" id="dashPeriod"><button data-p="month">Miesiąc</button><button data-p="30d">30 dni</button><button data-p="year">Rok</button><button data-p="all">Wszystko</button></div></div>
+          <div class="seg" id="dashPeriod"><button data-p="month">Miesiąc</button><button data-p="30d">30 dni</button><button data-p="year">Rok</button><button data-p="all">Wszystko</button></div>
+          <button class="btn sm" type="button" data-act="report" title="Raport miesięczny do wydruku lub PDF"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Raport</button></div>
         <div class="kpis" id="kpis"></div>
       </div>
       <div class="hero-r"><div id="vase"></div><div id="goal"></div></div>
@@ -792,6 +808,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
       <div class="card hidden" id="limitCard"></div>
     </div>
     <div class="g2 dash-extra">
+      <div class="card hidden" id="failCard"></div>
       <div class="card hidden" id="prCard"><h3>Drukarki <span class="spacer"></span><span class="muted" style="font-size:12px;font-weight:400">w wybranym okresie</span></h3><div class="tw"><table id="prStats"></table></div></div>
     </div>
   </section>
@@ -860,6 +877,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
           <label class="f">Czas – minuty<input type="number" name="minutes" min="0" max="59" value="0"></label>
           <label class="f">Ilość sztuk<input type="number" name="qty" min="1" value="1"></label>
           <label class="f">Inne koszty<div class="input-suffix"><input type="number" name="extra" min="0" step="0.01" value="0"><b>zł</b></div></label>
+          <label class="f">Praca ręczna<div class="input-suffix"><input type="number" name="laborMin" min="0" step="5" placeholder="0" title="usuwanie podpór, szlifowanie, malowanie, pakowanie"><b>min</b></div></label>
           <label class="f">Własna cena (opcjonalnie)<div class="input-suffix"><input type="number" name="price" min="0" step="0.01" placeholder="z marży"><b>zł</b></div></label>
           <label class="f" style="grid-column:1/-1">Uwagi dla klienta<input name="notes" placeholder="np. kolor do wyboru, czas realizacji 3 dni"></label>
           <div id="qPhoto" class="hidden" style="grid-column:1/-1"></div>
@@ -907,7 +925,9 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
           <label class="f">Pobór mocy drukarki<div class="input-suffix"><input type="number" name="printerWatts" min="0" step="1"><b>W</b></div></label>
           <label class="f">Zużycie drukarki<div class="input-suffix"><input type="number" name="wearPerHour" min="0" step="0.01"><b>zł/h</b></div></label>
           <label class="f">Domyślny odpad / podpory<div class="input-suffix"><input type="number" name="wastePct" min="0" step="1"><b>%</b></div></label>
+          <label class="f">Praca ręczna (obróbka, pakowanie)<div class="input-suffix"><input type="number" name="handRate" min="0" step="1"><b>zł/h</b></div></label>
         </div>
+        <p class="hint">Praca ręczna to koszt Twojego czasu przy wydruku: usuwanie podpór, szlifowanie, malowanie, pakowanie. Minuty wpisujesz przy wydruku.</p>
       </div>
       <div class="card">
         <h3><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> Wycena i cele</h3>
@@ -948,6 +968,11 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
       <h3><svg class="i" aria-hidden="true"><use href="#i-factory"/></svg> Moje drukarki 3D <span class="spacer"></span><button class="btn sm" data-act="catPrinter">+ Drukarka</button></h3>
       <p class="muted" style="margin-top:0">Każda drukarka może mieć własny pobór prądu i koszt zużycia – koszt wydruku liczy się wtedy dla tej drukarki, na której drukujesz. Wydruki bez wybranej drukarki używają wartości z „Koszty druku”.</p>
       <div id="printersBox"></div>
+    </div>
+    <div class="card" id="platCard">
+      <h3><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg> Sprzedaż i wysyłka <span class="spacer"></span><button class="btn sm" type="button" data-act="addPlat">+ Platforma</button></h3>
+      <p class="muted" style="margin-top:0">Dodaj miejsca, w których sprzedajesz. Przy wydruku wybierasz platformę, a prowizja liczy się sama i zmniejsza zysk. Koszt wysyłki wpisujesz przy wydruku.</p>
+      <div id="platBox"></div>
     </div>
     <div class="card hidden" id="donateCard">
       <h3><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Wesprzyj wydrukowo.pl</h3>
@@ -1012,10 +1037,15 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
         </div>
         <div class="fsec money">Rozliczenie</div>
         <div class="fg money">
-          <label class="f">Inne koszty<div class="input-suffix"><input type="number" name="extra" min="0" step="0.01" title="farba, magnesy, wysyłka, opakowanie"><b>zł</b></div></label>
+          <label class="f">Inne koszty<div class="input-suffix"><input type="number" name="extra" min="0" step="0.01" title="farba, magnesy, opakowanie"><b>zł</b></div></label>
+          <label class="f">Praca ręczna<div class="input-suffix"><input type="number" name="laborMin" min="0" step="5" placeholder="0" title="usuwanie podpór, szlifowanie, malowanie, pakowanie"><b>min</b></div></label>
           <label class="f">Cena dla klienta<div class="input-suffix"><input type="number" name="price" min="0" step="0.01"><b>zł</b></div></label>
           <label class="f">Płatność<select name="status"><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option><option value="gift">Gratis / własny</option></select></label>
+          <label class="f">Gdzie sprzedane<select name="channel" class="chSelect"></select></label>
+          <label class="f">Prowizja<div class="input-suffix"><input type="number" name="fee" min="0" step="0.01" placeholder="0"><b>zł</b></div></label>
+          <label class="f">Wysyłka (Twój koszt)<div class="input-suffix"><input type="number" name="ship" min="0" step="0.01" placeholder="0"><b>zł</b></div></label>
           <label class="check"><input type="checkbox" name="failed"> Nieudany wydruk (strata)</label>
+          <label class="f fail-why hidden">Co poszło nie tak<select name="failReason"></select></label>
         </div>
         <div class="fsec">Zdjęcie i notatki</div>
         <div class="fg" style="grid-template-columns:200px 1fr">
@@ -1141,6 +1171,13 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
   <div class="dlg-foot"><span class="muted" style="font-size:12.5px;align-self:center;flex:1;min-width:150px">Nie ma na liście? Filamenty: <a href="https://github.com/Donkie/SpoolmanDB" target="_blank" rel="noopener" style="color:inherit">SpoolmanDB</a> (MIT), orientacyjnie.</span><button class="btn primary" type="button" id="catOwn"></button></div>
 </dialog>
 
+<!-- ============ DIALOG: SERWIS DRUKARKI ============ -->
+<dialog id="srvDlg" style="width:min(660px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2 id="srvTitle">Serwis</h2><button class="btn ghost icon" type="button" data-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body" id="srvBody"></div>
+  <div class="dlg-foot"><div class="spacer"></div><button class="btn primary" type="button" data-close>Gotowe</button></div>
+</dialog>
+
 <!-- ============ DIALOG: PYTANIE ============ -->
 <dialog id="askDlg" style="width:min(540px,calc(100vw - 24px))">
   <div class="dlg-head"><h2 id="askTitle"></h2><button class="btn ghost icon" type="button" id="askX"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1170,7 +1207,7 @@ const UPD = NATIVE?.update || null;   // aktualizacje programu (tylko .exe)
 let updManual = false, updLast = { type: 'idle' }, updDismissed = null;
 let cloudKick = () => {};             // chmura: wywoływane po każdym zapisie (ustawiane niżej)
 if (NATIVE) document.documentElement.classList.add('native');
-const DEF = { defaultPricePerKg: 80, kwhPrice: 1.0, printerWatts: 150, wearPerHour: 0.5, targetMargin: 50, laborPerHour: 0,
+const DEF = { defaultPricePerKg: 80, kwhPrice: 1.0, printerWatts: 150, wearPerHour: 0.5, targetMargin: 50, laborPerHour: 0, handRate: 0,
   wastePct: 0, monthlyGoal: 1000, lowStockG: 200, shopName: '', shopContact: '', theme: 'dark',
   printerEnergy: 'normal', receiptFooter: 'Dziękuję za zamówienie!',
   // działalność i rachunki
@@ -1208,7 +1245,7 @@ function guessColor(name){ const n = String(name || '').toLowerCase(); for (cons
 
 function migrate(d){
   d = d && typeof d === 'object' ? d : {};
-  d.settings = { ...DEF, ...(d.settings || {}) };
+  d.settings = { ...DEF, ...(d.settings || {}) }; d.settings.platforms = Array.isArray(d.settings.platforms) ? d.settings.platforms.filter(x => x && typeof x === "object" && typeof x.id === "string") : [];
   d.filaments = (d.filaments || []).map(f => ({ bought: num(f.spoolWeight) || 1000, colorHex: guessColor(f.color), ...f }));
   d.prints = (d.prints || []).map(p => ({ stage: 'delivered', failed: false, wastePct: 0, deadline: '', photo: '', qty: 1, ...p }));
   d.clients = d.clients || {};
@@ -1242,14 +1279,14 @@ function calc(p){
   const pr = printerById(p.printerId);   // własny pobór prądu i zużycie wybranej drukarki
   const electricity = h * num(pr ? pr.watts : s.printerWatts) / 1000 * num(s.kwhPrice);
   const wear = h * num(pr ? pr.wearPerHour : s.wearPerHour);
-  const extra = num(p.extra);
-  const cost = filament + electricity + wear + extra;
+  const extra = num(p.extra), labor = num(p.laborMin) / 60 * num(s.handRate), fee = p.failed || p.status === 'gift' ? 0 : num(p.fee), ship = num(p.ship);
+  const cost = filament + electricity + wear + extra + labor + fee + ship;
   const price = (p.status === 'gift' || p.failed) ? 0 : num(p.price);
   const profit = price - cost;
   const margin = price > 0 ? profit / price * 100 : null;
-  const base = cost + h * num(s.laborPerHour);
-  const suggest = base * (1 + num(s.targetMargin) / 100);
-  return { minutesTotal, h, usedG, filament, electricity, wear, extra, cost, price, profit, margin, base, suggest };
+  const base = cost - fee + h * num(s.laborPerHour);   // prowizję doliczamy na końcu, od ceny
+  const suggest = grossUp(p, base * (1 + num(s.targetMargin) / 100));
+  return { minutesTotal, h, usedG, filament, electricity, wear, extra, labor, fee, ship, cost, price, profit, margin, base, suggest };
 }
 const filPPK = f => num(f.spoolWeight) > 0 ? num(f.spoolPrice) / num(f.spoolWeight) * 1000 : 0;
 const filLabel = f => [f.name, f.type, f.color].filter(Boolean).join(' · ');
@@ -1384,7 +1421,7 @@ function renderPrinters(){
       <label class="f">Nazwa<input data-k="name" value="${esc(p.name)}" placeholder="np. Bambu P1S"></label>
       <label class="f">Pobór mocy<div class="input-suffix"><input type="number" min="0" step="1" data-k="watts" value="${num(p.watts)}"><b>W</b></div></label>
       <label class="f">Zużycie<div class="input-suffix"><input type="number" min="0" step="0.01" data-k="wearPerHour" value="${num(p.wearPerHour)}"><b>zł/h</b></div></label>
-      <div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn sm" type="button" data-act="calcWear" data-id="${p.id}" title="Policz zużycie z ceny drukarki">Policz zużycie</button><button class="btn sm icon danger" data-act="delPrinter" data-id="${p.id}" title="Usuń drukarkę" aria-label="Usuń drukarkę"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>${Array.isArray(p.bed) ? `<span class="hint pr-info">Pole ${p.bed.map(num).join(' × ')} mm. ${p.wattsFrom === 'maker' ? 'Pobór orientacyjny, przy PLA.' : p.wattsFrom === 'default' ? 'Pobór domyślny – wpisz swój.' : ''}</span>` : ''}</div>`).join('') ||
+      <div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn sm" type="button" data-act="srv" data-id="${p.id}" title="Przeglądy i godziny pracy">${I('wrench')}Serwis${srvDue(p).some(x => x.pct >= 1) ? '<i class="srv-dot" title="Pora na przegląd"></i>' : ''}</button><button class="btn sm" type="button" data-act="calcWear" data-id="${p.id}" title="Policz zużycie z ceny drukarki">Policz zużycie</button><button class="btn sm icon danger" data-act="delPrinter" data-id="${p.id}" title="Usuń drukarkę" aria-label="Usuń drukarkę"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>${Array.isArray(p.bed) || prHours(p) >= 1 ? `<span class="hint pr-info">${Array.isArray(p.bed) ? `Pole ${p.bed.map(num).join(' × ')} mm. ` : ''}${p.wattsFrom === 'maker' ? 'Pobór orientacyjny, przy PLA. ' : p.wattsFrom === 'default' ? 'Pobór domyślny – wpisz swój. ' : ''}${prHours(p) >= 1 ? `Przepracowała ${Math.round(prHours(p)).toLocaleString('pl-PL')} h.` : ''}</span>` : ''}</div>`).join('') ||
     '<div class="muted" style="font-size:13px">Nie dodano jeszcze drukarek – wszystkie wydruki liczą się z domyślnymi kosztami.</div>';
 }
 $('#printersBox').addEventListener('input', e => {
@@ -1467,6 +1504,7 @@ function renderDashboard(){
   const t = today(), soon = isoDate(Date.now() + 3 * 864e5);
   const due = db.prints.filter(p => p.deadline && !['done','delivered'].includes(p.stage) && p.deadline <= soon);
   for (const p of due.slice(0, 3)) al.push([p.deadline < t ? 'bad' : 'warn', `${p.deadline < t ? 'Po terminie' : 'Termin ' + fmtDate(p.deadline)}: <b>${esc(p.name)}</b>${p.client ? ' dla ' + esc(p.client) : ''}`, `<button class="btn sm" data-act="edit" data-id="${p.id}">Otwórz</button>`]);
+  for (const pr of db.printers) for (const x of srvDue(pr)) if (x.pct >= .9) al.push([x.pct >= 1 ? 'warn' : 'info', `Serwis ${esc(prLabel(pr))}: <b>${esc(x.t.name || 'przegląd')}</b> – ${x.pct >= 1 ? 'pora go zrobić' : 'za ' + Math.max(0, Math.round(x.left)) + ' h pracy'}`, `<button class="btn sm" data-act="srv" data-id="${pr.id}">Serwis</button>`]);
   for (const f of db.filaments){ const rem = filRemaining(f); if (rem < num(db.settings.lowStockG)) al.push([rem <= 0 ? 'bad' : 'warn', `Kończy się filament <b>${esc(filLabel(f))}</b> – zostało ${grams(Math.max(0, rem))}`, `${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button>`]); }
   if (fsHandle && !fsReady) al.push(['info', 'Autozapis do pliku jest wstrzymany (przeglądarka wymaga potwierdzenia po ponownym otwarciu).', `<button class="btn sm" data-act="resumeFs">Wznów</button>`]);
   else if (NATIVE && !db.prints.length && !db.filaments.length)
@@ -1521,7 +1559,7 @@ function renderDashboard(){
 
   // ostatnie
   const rec = [...db.prints].sort((a,b) => (b.date + (b.created||'')).localeCompare(a.date + (a.created||''))).slice(0, 6);
-  renderPrinterStats(r); renderLimitCard();
+  renderPrinterStats(r); renderFails(r); renderLimitCard();
   $('#recent').innerHTML = rec.map(p => { const c = calc(p); return `<div class="li" data-act="edit" data-id="${p.id}">${thumbHTML(p)}<div class="grow"><b>${esc(p.name)}</b><span>${esc(p.client || '—')} · ${fmtDate(p.date)}</span></div><b class="${cls(c.profit)}">${zl(c.profit)}</b></div>`; }).join('') ||
     '<div class="muted" style="font-size:13px">Dodaj pierwszy wydruk przyciskiem „Nowy wydruk”.</div>';
 }
@@ -1622,7 +1660,7 @@ function renderPrints(){
   const acts = p => `<div class="acts">
       ${p.status === 'unpaid' && !p.failed ? `<button class="btn sm pay" data-act="pay" data-id="${p.id}" title="Oznacz jako zapłacone">${I('check')}<span class="tl2">Zapłacone</span></button>` : ''}
       <button class="btn sm icon" type="button" data-act="menu" aria-label="Więcej działań" title="Więcej działań">${I('more')}</button>
-      <div class="menu" popover="auto" data-act="noop">${mi('edit', 'doc', 'Otwórz', p)}${mi('thermal', 'printer', 'Paragon termiczny', p)}${mi('receipt', 'receipt', 'Potwierdzenie PDF', p)}${db.settings.bizMode && !p.failed && p.status !== 'gift' ? mi('bill', 'book', p.billNo ? 'Rachunek ' + esc(p.billNo) : 'Wystaw rachunek', p) : ''}${mi('track', 'link', p.track ? 'Link dla klienta (włączony)' : 'Link dla klienta', p)}${mi('dup', 'copy', 'Powiel', p)}<hr>${mi('del', 'trash', 'Usuń', p, 'danger')}</div></div>`;
+      <div class="menu" popover="auto" data-act="noop">${mi('edit', 'doc', 'Otwórz', p)}${mi('thermal', 'printer', 'Paragon termiczny', p)}${mi('receipt', 'receipt', 'Potwierdzenie PDF', p)}${db.settings.bizMode && !p.failed && p.status !== 'gift' ? mi('bill', 'book', p.billNo ? 'Rachunek ' + esc(p.billNo) : 'Wystaw rachunek', p) : ''}${mi('track', 'link', p.track ? 'Link dla klienta (włączony)' : 'Link dla klienta', p)}${mi('dup', 'copy', 'Powiel', p)}${!p.failed ? mi('fail', 'x', 'Nie wyszło…', p) : ''}<hr>${mi('del', 'trash', 'Usuń', p, 'danger')}</div></div>`;
 
   if (pView === 'table'){
     $('#pRows').innerHTML = rows.map(({p, c}) => `<tr data-act="edit" data-id="${p.id}" style="cursor:pointer">
@@ -1732,8 +1770,8 @@ function renderFilaments(){
       <div class="row" style="flex-wrap:nowrap;gap:14px">${reel(f, pct)}
       <div style="min-width:0;flex:1"><b style="display:block">${esc(f.name)}</b><span class="muted" style="font-size:12px">${esc([f.type, f.color].filter(Boolean).join(' · '))}</span>
       <div style="margin-top:6px;font-size:13px" class="${rem < low ? (rem <= 0 ? 'neg' : 'warn') : ''}"><b>${grams(Math.max(0, rem))}</b> na stanie${spools > 1.05 ? ` <span class="muted">(${spools.toLocaleString('pl-PL', { maximumFractionDigits: 1 })} szpuli)</span>` : ''}</div></div></div>
-      <div class="kv"><span>Cena / kg</span><b>${zl(filPPK(f))}</b><span>Szpula</span><b>${zl(num(f.spoolPrice))} / ${grams(sw)}</b><span>Zużyto łącznie</span><b>${grams(used)}</b><span>Wydruki</span><b>${db.prints.filter(p => matsOf(p).some(m => m.filamentId === f.id)).length}</b></div>
-      <div class="row">${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button><button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button><button class="btn sm icon" data-act="thermalFil" data-id="${f.id}" title="Etykieta na szpulę (MX06)"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></button><span class="spacer"></span><button class="btn sm icon danger" data-act="delFil" data-id="${f.id}" title="Usuń"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="kv"><span>Cena / kg</span><b>${zl(filPPK(f))}</b><span>Szpula</span><b>${zl(num(f.spoolPrice))} / ${grams(sw)}</b><span>Zużyto łącznie</span><b>${grams(used)}</b><span>Wydruki</span><b>${db.prints.filter(p => matsOf(p).some(m => m.filamentId === f.id)).length}</b>${f.weighedAt ? `<span>Zważono</span><b>${fmtDate(f.weighedAt)}</b>` : ''}</div>
+      <div class="row">${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button><button class="btn sm" data-act="weigh" data-id="${f.id}" title="Zważ szpulę i popraw stan">${I('scale')}Zważ</button><button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button><button class="btn sm icon" data-act="thermalFil" data-id="${f.id}" title="Etykieta na szpulę (MX06)"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></button><span class="spacer"></span><button class="btn sm icon danger" data-act="delFil" data-id="${f.id}" title="Usuń"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     </div>`; }).join('') || '<div class="empty" style="grid-column:1/-1"><div class="em"><svg class="i" aria-hidden="true"><use href="#i-spool"/></svg></div>Dodaj swoje szpule – aplikacja sama policzy cenę za kg i będzie pilnować, ile zostało.</div>';
 }
 let editingFil = null;
@@ -1783,8 +1821,10 @@ function openPrint(id, preset = {}, dup = false){
   for (const k of ['date','client','name','qty','deadline','stage','pricePerKg','weight','wastePct','hours','minutes','extra','price','status','notes']) PF[k].value = v[k] ?? '';
   PF.filamentId.value = filById(v.filamentId) ? v.filamentId : '';
   PF.printerId.value = printerById(v.printerId) ? v.printerId : '';
+  fillChSelects(v.channel); PF.channel.value = v.channel || ''; for (const k of ['laborMin', 'fee', 'ship']) PF[k].value = num(v[k]) ? v[k] : ''; PF.failReason.value = v.failReason || '';
+  feeAuto = !(num(v.fee) > 0) || Math.abs(num(v.fee) - autoFee(v)) < .01;
   pfHadMats = !!(p && Array.isArray(p.mats) && p.mats.length); matsFill(PF, v);
-  PF.failed.checked = !!v.failed;
+  PF.failed.checked = !!v.failed; failWhy();
   setPhoto(v.photo); slicerInfo('print');
   $('#pfTitle').textContent = editingId ? 'Edycja wydruku' : dup ? 'Nowy wydruk (kopia)' : 'Nowy wydruk';
   $('#pfDelete').classList.toggle('hidden', !editingId);
@@ -1802,11 +1842,12 @@ function readPF(){
   return { date: PF.date.value, client: PF.client.value.trim(), name: PF.name.value.trim(), qty: Math.max(1, Math.round(num(PF.qty.value)) || 1),
     deadline: PF.deadline.value, stage: PF.stage.value, ...m, printerId: printerById(PF.printerId.value) ? PF.printerId.value : '',
     wastePct: num(PF.wastePct.value), hours: num(PF.hours.value), minutes: num(PF.minutes.value),
-    extra: num(PF.extra.value), price: num(PF.price.value), status: PF.status.value, failed: PF.failed.checked, notes: PF.notes.value.trim(), photo: photoData };
+    extra: num(PF.extra.value), price: num(PF.price.value), status: PF.status.value, failed: PF.failed.checked, failReason: PF.failed.checked ? PF.failReason.value : '',
+    laborMin: num(PF.laborMin.value), channel: PF.channel.value.slice(0, 24), fee: num(PF.fee.value), ship: num(PF.ship.value), notes: PF.notes.value.trim(), photo: photoData };
 }
 function updateLive(){
   const p = readPF(), c = calc(p);
-  const seg = [[c.filament, '#7c5cff', 'Filament'], [c.electricity, '#22d3ee', 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne']];
+  const seg = [[c.filament, '#7c5cff', 'Filament'], [c.electricity, '#22d3ee', 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne']].concat([[c.labor, '#a3e635', 'Praca ręczna'], [c.fee, '#fb923c', 'Prowizja'], [c.ship, '#94a3b8', 'Wysyłka']].filter(x => x[0] > 0));
   const old = editingId ? db.prints.find(x => x.id === editingId) : null;
   const rems = [...new Set(matsOf(p).map(m => m.filamentId))].map(filById).filter(Boolean).map(f => ({ f, rem: filRemaining(f) + (old ? usedOf(old, f.id) : 0) - usedOf(p, f.id) }));
   $('#pfMini').innerHTML = `<span>Zysk <b class="${cls(c.profit)}">${zl(c.profit)}</b></span><span>sugerowana ${zl(c.suggest)}</span>`;
@@ -1814,6 +1855,7 @@ function updateLive(){
     <div class="muted" style="font-size:12px;margin-bottom:6px">${c.margin == null ? (p.failed ? 'nieudany wydruk – koszt to strata' : p.status === 'gift' ? 'gratis – bez przychodu' : 'wpisz cenę dla klienta') : 'marża ' + c.margin.toFixed(0) + '%'}${p.qty > 1 && c.price ? ' · ' + zl(c.price / p.qty) + '/szt.' : ''}</div>
     <div class="breakdown" style="margin:4px 0 8px">${seg.map(([v, col]) => `<i style="width:${c.cost ? v / c.cost * 100 : 0}%;background:${col}"></i>`).join('')}</div>
     ${seg.map(([v, col, l]) => `<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${col};margin-right:6px"></i>${l}</span><b>${zl(v)}</b></div>`).join('')}
+    ${num(p.laborMin) > 0 && !num(db.settings.handRate) ? '<div class="hint" style="margin:4px 0 0">Ustaw stawkę za pracę ręczną w Ustawieniach → Koszty druku.</div>' : ''}
     <hr><div class="r"><span>Koszt całkowity</span><b>${zl(c.cost)}</b></div>
     <div class="r"><span>Cena</span><b>${zl(c.price)}</b></div>
     ${c.usedG ? `<div class="r"><span>Zużyje</span><b>${grams(c.usedG)}</b></div>` : ''}
@@ -1825,8 +1867,8 @@ function updateLive(){
 PF.addEventListener('input', updateLive);
 PF.filamentId.addEventListener('change', () => { const f = filById(PF.filamentId.value); if (f) PF.pricePerKg.value = filPPK(f).toFixed(2); updateLive(); });
 $('#pfLive').addEventListener('click', e => {
-  if (e.target.id === 'useSuggest'){ PF.price.value = calc(readPF()).suggest.toFixed(2); updateLive(); }
-  const m = e.target.dataset.margin; if (m){ PF.price.value = (calc(readPF()).base * (1 + m / 100)).toFixed(2); updateLive(); }
+  if (e.target.id === 'useSuggest'){ PF.price.value = calc(readPF()).suggest.toFixed(2); feeSync(); updateLive(); }
+  const m = e.target.dataset.margin; if (m){ PF.price.value = grossUp(readPF(), calc(readPF()).base * (1 + m / 100)).toFixed(2); feeSync(); updateLive(); }
 });
 PF.addEventListener('submit', e => {
   if (!PF.name.value.trim() || !PF.date.value) return;
@@ -2405,7 +2447,7 @@ $$('[form=setForm]').forEach(el => el.addEventListener('input', () => { db.setti
 const QF = $('#qForm');
 function qData(){ return { name: QF.name.value.trim(), ...matsRead(QF), printerId: printerById(QF.printerId.value) ? QF.printerId.value : '',
   wastePct: num(QF.wastePct.value),
-  hours: num(QF.hours.value), minutes: num(QF.minutes.value), qty: Math.max(1, Math.round(num(QF.qty.value)) || 1), extra: num(QF.extra.value), status: 'paid' }; }
+  hours: num(QF.hours.value), minutes: num(QF.minutes.value), qty: Math.max(1, Math.round(num(QF.qty.value)) || 1), extra: num(QF.extra.value), laborMin: num(QF.laborMin.value), status: 'paid' }; }
 let qPick = null;
 function renderCalc(){
   if (!$('#qMats')._m) matsDraw(QF, []);
@@ -2413,7 +2455,7 @@ function renderCalc(){
   if (QF.wastePct.value === '') QF.wastePct.value = num(db.settings.wastePct);
   const d = qData(), c = calc(d);
   $('#qCost').textContent = zl(c.cost);
-  const seg = [[c.filament, '#7c5cff', 'Filament (' + grams(c.usedG) + ')'], [c.electricity, '#22d3ee', 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne koszty']];
+  const seg = [[c.filament, '#7c5cff', 'Filament (' + grams(c.usedG) + ')'], [c.electricity, '#22d3ee', 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne koszty']].concat(c.labor > 0 ? [[c.labor, '#a3e635', 'Praca ręczna']] : []);
   $('#qBar').innerHTML = seg.map(([v, col]) => `<i style="width:${c.cost ? v / c.cost * 100 : 0}%;background:${col}"></i>`).join('');
   $('#qLegend').innerHTML = seg.map(([v, col, l]) => `<span><i style="background:${col}"></i>${l}</span><b>${zl(v)}</b>`).join('') + (c.h && num(db.settings.laborPerHour) ? `<span><i style="background:var(--muted)"></i>Twoja praca</span><b>${zl(c.h * num(db.settings.laborPerHour))}</b>` : '');
   const tm = num(db.settings.targetMargin);
@@ -2466,7 +2508,7 @@ $('#qSaveQuote').addEventListener('click', () => {
 });
 function editQuote(id){
   const q = db.quotes.find(x => x.id === id); if (!q) return; go('calc'); editingQuote = id;
-  for (const k of ['name', 'client', 'pricePerKg', 'weight', 'wastePct', 'hours', 'minutes', 'qty', 'extra', 'price', 'notes']) QF[k].value = q[k] ?? '';
+  for (const k of ['name', 'client', 'pricePerKg', 'weight', 'wastePct', 'hours', 'minutes', 'qty', 'extra', 'price', 'notes']) QF[k].value = q[k] ?? ''; QF.laborMin.value = num(q.laborMin) || '';
   QF.filamentId.value = filById(q.filamentId) ? q.filamentId : ''; QF.printerId.value = printerById(q.printerId) ? q.printerId : ''; matsFill(QF, q);
   setQPhoto(q.photo); $('#qTitle').textContent = 'Edycja wyceny ' + q.no; $('#qSaveQuote').innerHTML = I('save') + 'Zapisz zmiany'; $('#qReset').classList.remove('hidden');
   renderCalc(); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2474,7 +2516,7 @@ function editQuote(id){
 function acceptQuote(id){
   const q = db.quotes.find(x => x.id === id); if (!q) return;
   if (q.printId && db.prints.some(p => p.id === q.printId)){ openPrint(q.printId); return; }
-  const pid = uid(), keys = ['name', 'client', 'qty', 'filamentId', 'filamentLabel', 'printerId', 'pricePerKg', 'weight', 'wastePct', 'hours', 'minutes', 'extra', 'price', 'notes', 'photo'];
+  const pid = uid(), keys = ['name', 'client', 'qty', 'filamentId', 'filamentLabel', 'printerId', 'pricePerKg', 'weight', 'wastePct', 'hours', 'minutes', 'extra', 'laborMin', 'price', 'notes', 'photo'];
   const p = { id: pid, created: Date.now(), date: today(), stage: 'queue', status: 'unpaid', failed: false, deadline: '', quoteNo: q.no };
   for (const k of keys) p[k] = q[k] ?? ''; if (q.mats?.length) p.mats = q.mats.map(m => ({ ...m })); p.notes = [q.notes, 'Z wyceny ' + q.no].filter(Boolean).join('\n');
   db.prints.push(migrateOne('print', p)); q.status = 'accepted'; q.printId = pid;
@@ -2521,7 +2563,7 @@ function quotePdf(id){
 /* ======================= USTAWIENIA / KOPIE ======================= */
 const SF = $('#setForm');
 function renderSettings(){
-  renderPrinters(); renderBizFields(); setTimeout(setNav, 0);
+  renderPrinters(); renderPlats(); renderBizFields(); setTimeout(setNav, 0);
   for (const k in DEF) if (SF[k] && document.activeElement !== SF[k]) SF[k].value = db.settings[k];
   const kb = (JSON.stringify(db).length / 1024);
   const box = $('#fsBox');
@@ -2585,11 +2627,11 @@ $('#importFile').addEventListener('change', async e => {
   e.target.value = '';
 });
 $('#exportCsv').addEventListener('click', () => {
-  const head = ['Data','Klient','Wydruk','Ilość','Etap','Termin','Filament','Cena zł/kg','Waga g','Odpad %','Czas min','Koszt filamentu','Koszt prądu','Zużycie drukarki','Inne koszty','Koszt całkowity','Cena','Zysk','Płatność','Nieudany','Notatki'];
+  const head = ['Data','Klient','Wydruk','Ilość','Etap','Termin','Filament','Cena zł/kg','Waga g','Odpad %','Czas min','Koszt filamentu','Koszt prądu','Zużycie drukarki','Inne koszty','Koszt całkowity','Cena','Zysk','Płatność','Nieudany','Notatki','Praca ręczna min','Koszt pracy','Platforma','Prowizja','Wysyłka','Powód nieudania'];
   const n2 = v => v.toFixed(2).replace('.', ','), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const lines = [...db.prints].sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(p => { const c = calc(p); return [p.date, p.client, p.name, p.qty, STAGE[p.stage], p.deadline,
     p.filamentLabel, n2(num(p.pricePerKg)), String(num(p.weight)).replace('.', ','), num(p.wastePct), Math.round(c.minutesTotal), n2(c.filament), n2(c.electricity), n2(c.wear), n2(c.extra), n2(c.cost), n2(c.price), n2(c.profit),
-    STATUS[p.status], p.failed ? 'tak' : '', p.notes].map(q).join(';'); });
+    STATUS[p.status], p.failed ? 'tak' : '', p.notes, num(p.laborMin), n2(c.labor), p.channel ? platById(p.channel)?.name || '' : '', n2(c.fee), n2(c.ship), p.failReason || ''].map(q).join(';'); });
   download(`wydrukowo-${today()}.csv`, '﻿' + [head.map(q).join(';'), ...lines].join('\r\n'), 'text/csv;charset=utf-8');
 });
 $('#wipe').addEventListener('click', () => {
@@ -2650,6 +2692,12 @@ document.addEventListener('click', e => {
     case 'catPrinter': openCat('printer'); break;
     case 'catFil': openCat('fil'); break;
     case 'calcWear': calcWear(id); break;
+    case 'srv': openSrv(id); break;
+    case 'weigh': weighFil(id); break;
+    case 'fail': failPrint(id); break;
+    case 'report': openReport(); break;
+    case 'addPlat': addPlat(b.dataset.name || ''); break;
+    case 'delPlat': delPlat(id); break;
     case 'addPrinter': addPrinter(); break;
     case 'delPrinter': delPrinter(id); break;
     case 'thermal': openThermal({ type: 'print', ids: [id] }); break;
@@ -3428,18 +3476,20 @@ async function cSetRole(userId, role){
    ===================================================================== */
 var hist = { rows: [], end: false, loading: false, err: '', item: null, user: '' };
 const H_KIND = { print: 'Zlecenie', filament: 'Filament', client: 'Klient', quote: 'Wycena', printer: 'Drukarka', settings: 'Ustawienia' };
-const H_LABEL = { name: 'nazwa', client: 'klient', date: 'data', qty: 'ilość', deadline: 'termin', stage: 'etap', filamentId: 'filament', mats: 'filamenty', printerId: 'drukarka', weight: 'waga', wastePct: 'odpad', hours: 'godziny', minutes: 'minuty',
+const H_LABEL = { name: 'nazwa', client: 'klient', date: 'data', qty: 'ilość', deadline: 'termin', stage: 'etap', filamentId: 'filament', mats: 'filamenty', printerId: 'drukarka', laborMin: 'praca ręczna', channel: 'platforma', fee: 'prowizja', ship: 'wysyłka', failReason: 'powód', tare: 'pusta szpula', weighedAt: 'zważono', hoursBase: 'godziny sprzed programu', tasks: 'przeglądy', log: 'historia serwisu', handRate: 'stawka za pracę ręczną', platforms: 'platformy sprzedaży', weight: 'waga', wastePct: 'odpad', hours: 'godziny', minutes: 'minuty',
   pricePerKg: 'cena filamentu', extra: 'inne koszty', price: 'cena', status: 'płatność', failed: 'nieudany', notes: 'notatki', photo: 'zdjęcie', billNo: 'nr rachunku', billDate: 'data rachunku', receiptNo: 'nr paragonu', track: 'link dla klienta', quoteNo: 'wycena',
   type: 'typ', color: 'kolor', colorHex: 'próbka koloru', spoolPrice: 'cena szpuli', spoolWeight: 'waga szpuli', bought: 'kupiono', shopUrl: 'link do sklepu', phone: 'telefon', email: 'e-mail', address: 'adres', note: 'notatka', watts: 'pobór mocy', wearPerHour: 'zużycie',
   validUntil: 'ważna do', shopName: 'nazwa firmy', shopContact: 'kontakt', monthlyGoal: 'cel miesięczny', kwhPrice: 'cena prądu', targetMargin: 'marża', laborPerHour: 'stawka', defaultPricePerKg: 'domyślna cena filamentu', bizMode: 'forma sprzedaży' };
-const H_SKIP = new Set(['id', 'filamentLabel', 'created', 'printId', 'at']);
+const H_SKIP = new Set(['id', 'filamentLabel', 'created', 'printId', 'at', 'failOf']);
 function hVal(k, v, kind){
   if (v === undefined || v === null || v === '') return '—';
   if (k === 'mats') return Array.isArray(v) && v.length ? v.map(m => `${m.label || 'filament'} ${grams(num(m.g))}`).join(' + ').slice(0, 90) : '—';
+  if (k === 'channel'){ const pl = platById(v); return pl ? pl.name || 'platforma' : 'inna'; } if (k === 'laborMin') return num(v) + ' min';
+  if (k === 'tasks' || k === 'platforms') return Array.isArray(v) && v.length ? v.map(x => (x && x.name) || '?').join(', ').slice(0, 80) : '—'; if (k === 'log') return Array.isArray(v) ? v.length + ' wpisów' : '—';
   if (k === 'photo') return 'zdjęcie'; if (k === 'track') return 'włączony'; if (k === 'failed') return v ? 'tak' : 'nie'; if (k === 'stage') return STAGE[v] || v;
   if (k === 'status') return kind === 'quote' ? ({ open: 'otwarta', accepted: 'przyjęta', rejected: 'odrzucona' }[v] || v) : STATUS[v] || v;
   if (k === 'filamentId'){ const f = filById(v); return f ? filLabel(f) : 'inny'; } if (k === 'printerId'){ const p = printerById(v); return p ? prLabel(p) : 'inna'; }
-  if (['price', 'extra', 'spoolPrice', 'pricePerKg'].includes(k)) return zl(num(v)); if (['weight', 'spoolWeight', 'bought'].includes(k)) return grams(num(v)); if (['date', 'deadline', 'validUntil', 'billDate'].includes(k)) return fmtDate(v);
+  if (['price', 'extra', 'spoolPrice', 'pricePerKg', 'fee', 'ship'].includes(k)) return zl(num(v)); if (['weight', 'spoolWeight', 'bought', 'tare'].includes(k)) return grams(num(v)); if (['date', 'deadline', 'validUntil', 'billDate', 'weighedAt'].includes(k)) return fmtDate(v);
   const s = typeof v === 'object' ? '…' : String(v); return s.length > 40 ? s.slice(0, 40) + '…' : s;
 }
 function hKeys(h){ const b = h.before || {}, a = h.after || {}, nz = v => v === '' || v === false || v === undefined || (Array.isArray(v) && !v.length) ? null : v; return [...new Set([...Object.keys(b), ...Object.keys(a)])].filter(k => !H_SKIP.has(k) && canon(nz(b[k])) !== canon(nz(a[k]))); }
@@ -3689,6 +3739,142 @@ function matsImport(F, list){
 }
 
 matsBind(PF, updateLive); matsBind(QF, renderCalc); $('#ffCat').addEventListener('click', () => { $('#filDlg').close(); openCat('fil'); });
+
+/* =====================================================================
+   PRACA RĘCZNA, PLATFORMY SPRZEDAŻY, NIEUDANE WYDRUKI, WAŻENIE SZPUL, SERWIS DRUKAREK, RAPORT
+   Nowe pola są dodatkowe – starsze wersje programu po prostu je pomijają.
+   ===================================================================== */
+function plats(a = db.settings.platforms){ return Array.isArray(a) ? a.filter(x => x && typeof x === 'object' && typeof x.id === 'string') : []; }
+function platById(id){ return id ? plats().find(x => x.id === id) || null : null; }
+function grossUp(p, net){ const pl = platById(p.channel); return pl ? (net + num(pl.fixed)) / (1 - Math.min(90, num(pl.pct)) / 100) : net; }   // cena, z której po prowizji zostaje „net”
+function autoFee(p){ const pl = platById(p.channel); return pl ? Math.round((num(p.price) * Math.min(90, num(pl.pct)) / 100 + num(pl.fixed)) * 100) / 100 : 0; }
+let feeAuto = true;
+function feeSync(){ if (feeAuto) PF.fee.value = autoFee({ channel: PF.channel.value, price: PF.price.value }) || ''; }
+function fillChSelects(keep){ $$('.chSelect').forEach(s => { const v = keep ?? s.value; s.innerHTML = '<option value="">Bezpośrednio – bez prowizji</option>' + plats().map(pl => `<option value="${esc(pl.id)}">${esc(pl.name || 'Platforma')}${num(pl.pct) || num(pl.fixed) ? ' (' + [num(pl.pct) ? num(pl.pct).toLocaleString('pl-PL') + '%' : '', num(pl.fixed) ? zl(num(pl.fixed)) : ''].filter(Boolean).join(' + ') + ')' : ''}</option>`).join('') + (v && !platById(v) ? `<option value="${esc(String(v).slice(0, 24))}">Usunięta platforma</option>` : ''); s.value = v || ''; }); }
+PF.addEventListener('input', e => { if (e.target === PF.fee) feeAuto = false; else if (e.target === PF.channel){ feeAuto = true; feeSync(); } else if (e.target === PF.price || e.target === PF.status) feeSync(); }, true);
+const FAIL_R = ['Odkleiło się od stołu', 'Spaghetti / przesunięte warstwy', 'Zatkana dysza / brak ekstruzji', 'Skończył się filament', 'Awaria / zanik prądu', 'Błąd modelu lub ustawień slicera', 'Wymiar lub wygląd do poprawki', 'Inny powód'];
+PF.failReason.innerHTML = '<option value="">— wybierz —</option>' + FAIL_R.map(r => `<option>${esc(r)}</option>`).join('');
+function failWhy(){ $('.fail-why').classList.toggle('hidden', !PF.failed.checked); }
+PF.failed.addEventListener('change', failWhy);
+function renderPlats(){
+  if ($('#platBox').contains(document.activeElement) && document.activeElement.matches('input')) return;
+  const L = plats();
+  $('#platBox').innerHTML = L.map(pl => `<div class="pl-row" data-pl="${esc(pl.id)}"><label class="f">Nazwa<input data-k="name" maxlength="40" value="${esc(pl.name || '')}" placeholder="np. Allegro"></label><label class="f">Prowizja<div class="input-suffix"><input type="number" min="0" max="90" step="0.1" data-k="pct" value="${num(pl.pct) || ''}" placeholder="0"><b>%</b></div></label><label class="f">Stała opłata<div class="input-suffix"><input type="number" min="0" step="0.01" data-k="fixed" value="${num(pl.fixed) || ''}" placeholder="0"><b>zł</b></div></label><button class="btn sm icon danger" type="button" data-act="delPlat" data-id="${esc(pl.id)}" title="Usuń platformę" aria-label="Usuń platformę">${I('x')}</button></div>`).join('') +
+    (L.length ? '' : `<div class="row" style="gap:8px">${['Allegro', 'Vinted', 'Etsy', 'OLX', 'Własny sklep'].map(n => `<button class="btn sm" type="button" data-act="addPlat" data-name="${n}">${I('plus')}${n}</button>`).join('')}</div>`) +
+    '<p class="hint">Prowizje zależą od kategorii i cennika – wpisz te ze swojego konta. Stała opłata to kwota od każdej sprzedaży.</p>';
+}
+$('#platBox').addEventListener('input', e => { const r = e.target.closest('[data-pl]'), k = e.target.dataset.k; if (!r || !k) return; const pl = plats().find(x => x.id === r.dataset.pl); if (!pl) return;
+  pl[k] = k === 'name' ? e.target.value.slice(0, 40) : Math.max(0, Math.min(k === 'pct' ? 90 : 1e6, num(e.target.value))); save(); fillChSelects(); });
+function addPlat(name){ db.settings.platforms = plats(); db.settings.platforms.push({ id: uid(), name, pct: 0, fixed: 0 }); save(); renderPlats(); fillChSelects();
+  setTimeout(() => { const r = $$('#platBox .pl-row').pop(); r?.querySelector(name ? '[data-k=pct]' : '[data-k=name]')?.focus(); }, 30); }
+function delPlat(id){ const L = db.settings.platforms = plats(), i = L.findIndex(x => x.id === id); if (i < 0) return; const [pl] = L.splice(i, 1); save(); renderPlats(); fillChSelects();
+  toast('Usunięto ' + (pl.name || 'platformę'), { label: 'Cofnij', fn: () => { L.splice(i, 0, pl); save(); renderPlats(); fillChSelects(); } }); }
+
+// nieudany wydruk: strata zapisuje się jako osobny wpis, samo zlecenie zostaje
+async function failPrint(id){
+  const p = db.prints.find(x => x.id === id); if (!p || p.failed) return; const c0 = calc(p);
+  const pr = ask('Nie wyszło: ' + p.name, `<div class="fg" style="grid-template-columns:1fr 1fr"><label class="f" style="grid-column:1/-1">Co poszło nie tak<select id="flWhy">${FAIL_R.map(r => `<option>${esc(r)}</option>`).join('')}</select></label><label class="f">Ile się wydrukowało<div class="input-suffix"><input id="flPct" type="number" min="1" max="100" step="5" value="50"><b>%</b></div></label><div class="f ws-out" style="align-self:end" id="flLoss"></div></div><p class="hint">Strata zapisze się jako osobny wpis „Nieudany”: zdejmie zużyty filament ze szpuli i trafi do statystyk. Zlecenie zostaje bez zmian.</p>`,
+    [{ v: '', label: 'Anuluj' }, { v: 'only', label: 'Zapisz stratę' }, { v: 'again', label: 'Zapisz i drukuj ponownie', cls: 'primary' }]);
+  const kOf = () => Math.min(100, Math.max(1, num($('#flPct').value) || 1)) / 100, upd = () => { const k = kOf(); $('#flLoss').innerHTML = `Strata ok. <b class="neg">${zl((c0.filament + c0.electricity + c0.wear) * k)}</b><br><span class="muted">${grams(c0.usedG * k)} filamentu, ${dur(Math.round(c0.minutesTotal * k))}</span>`; };
+  $('#flPct').addEventListener('input', upd); upd();
+  const v = await pr; if (v !== 'only' && v !== 'again') return;
+  const k = kOf(), why = $('#flWhy').value, mins = Math.round(c0.minutesTotal * k), was = p.stage;
+  const f = { id: uid(), created: Date.now(), date: today(), name: p.name, client: p.client || '', qty: 1, stage: 'delivered', status: 'paid', failed: true, failReason: why, failOf: p.id,
+    filamentId: p.filamentId || '', filamentLabel: p.filamentLabel || '', printerId: p.printerId || '', pricePerKg: num(p.pricePerKg), wastePct: num(p.wastePct),
+    weight: Math.round(num(p.weight) * k * 100) / 100, hours: Math.floor(mins / 60), minutes: mins % 60, extra: 0, price: 0, deadline: '', photo: '', notes: `Nieudana próba (${Math.round(k * 100)}%): ${why}` };
+  if (Array.isArray(p.mats) && p.mats.length > 1) f.mats = matsOf(p).map(m => ({ ...m, g: Math.round(m.g * k * 100) / 100 }));
+  db.prints.push(f); if (v === 'again') p.stage = 'queue'; save(); renderAll();
+  toast(v === 'again' ? `Zapisano stratę. „${p.name}” wraca do kolejki` : 'Zapisano stratę', { label: 'Cofnij', fn: () => { const i = db.prints.findIndex(x => x.id === f.id); if (i >= 0) db.prints.splice(i, 1); p.stage = was; save(); renderAll(); } });
+}
+function renderFails(r){
+  const L = db.prints.filter(p => p.failed && inR(p, r.from, r.to)), card = $('#failCard'); card.classList.toggle('hidden', !L.length); if (!L.length) return;
+  const all = db.prints.filter(p => isDone(p) && inR(p, r.from, r.to)).length, cost = L.reduce((a, p) => a + calc(p).cost, 0), g = L.reduce((a, p) => a + calc(p).usedG, 0);
+  const by = key => { const m = new Map(); for (const p of L){ const k = key(p), e = m.get(k) || { n: 0, c: 0 }; e.n++; e.c += calc(p).cost; m.set(k, e); } return [...m].sort((a, b) => b[1].n - a[1].n || b[1].c - a[1].c).slice(0, 5); };
+  const rows = list => list.map(([k, e]) => `<div class="r"><span>${esc(k)}</span><b>${e.n} ${e.n === 1 ? "próba" : e.n % 10 >= 2 && e.n % 10 <= 4 && !(e.n % 100 >= 12 && e.n % 100 <= 14) ? "próby" : "prób"} · ${zl(e.c)}</b></div>`).join('');
+  card.innerHTML = `<h3>Nieudane wydruki <span class="spacer"></span><span class="muted" style="font-size:12px;font-weight:400">w wybranym okresie</span></h3>
+    <div class="fail-top"><div><div class="big-num neg">${zl(cost)}</div><span class="muted" style="font-size:13px">strata · ${grams(g)} filamentu</span></div><div><div class="big-num">${all ? Math.round(L.length / all * 100) : 0}%</div><span class="muted" style="font-size:13px">wydruków nie wyszło (${L.length})</span></div></div>
+    <div class="fail-cols"><div><div class="fail-h">Powody</div>${rows(by(p => p.failReason || 'Bez powodu'))}</div>${db.printers.length ? `<div><div class="fail-h">Drukarki</div>${rows(by(p => printerById(p.printerId) ? prLabel(printerById(p.printerId)) : 'Bez drukarki'))}</div>` : ''}</div>`;
+}
+
+// ważenie szpuli
+async function weighFil(id){
+  const f = filById(id); if (!f) return; const sw = num(f.spoolWeight) || 1000, rem = Math.max(0, filRemaining(f));
+  const same = db.filaments.find(x => x !== f && num(x.tare) > 0 && cNorm(x.name) === cNorm(f.name)), tare = num(f.tare) || num(same?.tare) || '', full = rem > sw ? Math.ceil(rem / sw) - 1 : 0;
+  const pr = ask('Zważ szpulę', `<p style="margin-top:0"><b>${esc(filLabel(f))}</b><br>Połóż otwartą szpulę na wadze kuchennej i wpisz wynik.</p><div class="fg" style="grid-template-columns:1fr 1fr"><label class="f">Szpula na wadze<div class="input-suffix"><input id="wsG" type="number" min="0" step="1" inputmode="numeric"><b>g</b></div></label><label class="f">Pusta szpula<div class="input-suffix"><input id="wsT" type="number" min="0" step="1" value="${tare}"><b>g</b></div></label><label class="f">Do tego pełne, zamknięte szpule<input id="wsN" type="number" min="0" step="1" value="${full}"></label><div class="f ws-out" style="align-self:end" id="wsOut"></div></div><p class="hint">${num(f.tare) ? 'Waga pustej szpuli jest zapamiętana przy tym filamencie.' : tare ? 'Waga pustej szpuli z innej szpuli tej serii – sprawdź, jeśli możesz.' : 'Nie znasz wagi pustej szpuli? Zważ pustą szpulę tej samej firmy – program ją zapamięta.'}</p>`,
+    [{ v: '', label: 'Anuluj' }, { v: 'ok', label: 'Popraw stan', cls: 'primary' }]);
+  const now = () => Math.max(0, num($('#wsG').value) - num($('#wsT').value)) + Math.max(0, Math.round(num($('#wsN').value))) * sw;
+  const upd = () => { const n = now(), d = n - rem; $('#wsOut').innerHTML = num($('#wsG').value) ? `<span class="muted">Program liczył ${grams(rem)}</span><br>Będzie <b>${grams(n)}</b> <span class="${Math.abs(d) < 1 ? 'muted' : d > 0 ? 'pos' : 'neg'}">(${d >= 0 ? '+' : '−'}${grams(Math.abs(d))})</span>` : `<span class="muted">Program liczy teraz ${grams(rem)}</span>`; };
+  ['#wsG', '#wsT', '#wsN'].forEach(s => $(s).addEventListener('input', upd)); upd(); setTimeout(() => $('#wsG')?.focus(), 60);
+  if (await pr !== 'ok') return; const g = num($('#wsG').value), t = num($('#wsT').value);
+  if (!(g > 0)){ toast('Wpisz wagę szpuli'); return; } if (t >= g && t > 0 && !(num($('#wsN').value) > 0)){ toast('Szpula na wadze musi ważyć więcej niż pusta'); return; }
+  const before = { bought: f.bought, tare: f.tare, weighedAt: f.weighedAt }, n = now();
+  f.bought = Math.round((filUsed(f.id) + n) * 10) / 10; if (t > 0) f.tare = t; f.weighedAt = today(); save(); renderAll();
+  toast(`Stan ${f.name}: ${grams(n)}`, { label: 'Cofnij', fn: () => { for (const k in before){ if (before[k] === undefined) delete f[k]; else f[k] = before[k]; } save(); renderAll(); } });
+}
+
+// serwis drukarki: godziny pracy z gotowych wydruków + przeglądy co N godzin
+function prHours(pr){ return num(pr.hoursBase) + db.prints.reduce((a, p) => a + (p.printerId === pr.id && isDone(p) ? (num(p.hours) * 60 + num(p.minutes)) / 60 : 0), 0); }
+function srvTasks(pr){ return Array.isArray(pr.tasks) ? pr.tasks.filter(t => t && typeof t === 'object' && typeof t.id === 'string') : []; }
+function srvDue(pr){ const h = prHours(pr); return srvTasks(pr).filter(t => num(t.every) > 0).map(t => { const since = h - num(t.lastH); return { t, since, left: num(t.every) - since, pct: since / num(t.every) }; }); }
+const SRV_EX = [['Czyszczenie stołu', 50], ['Smarowanie osi i prowadnic', 200], ['Sprawdzenie napięcia pasków', 300], ['Czyszczenie lub wymiana dyszy', 500]];
+let srvId = null;
+function openSrv(id){ if (isHelper() || !printerById(id)) return; srvId = id; renderSrv(); $('#srvDlg').showModal(); }
+function renderSrv(){
+  const pr = printerById(srvId); if (!pr){ if ($('#srvDlg').open) $('#srvDlg').close(); return; }
+  const h = prHours(pr), D = srvDue(pr).sort((a, b) => b.pct - a.pct), log = Array.isArray(pr.log) ? pr.log.filter(x => x && typeof x === 'object') : [];
+  $('#srvTitle').textContent = 'Serwis: ' + prLabel(pr);
+  $('#srvBody').innerHTML = `<div class="srv-hours"><div><div class="muted" style="font-size:12px">Przepracowane godziny</div><div class="big-num">${Math.round(h).toLocaleString('pl-PL')} h</div></div><label class="f">Godziny sprzed programu<div class="input-suffix"><input type="number" min="0" step="1" id="srvBase" value="${num(pr.hoursBase) || ''}" placeholder="0"><b>h</b></div></label></div>
+    <p class="hint" style="margin-top:0">Liczą się gotowe wydruki przypisane do tej drukarki. Godziny sprzed programu znajdziesz zwykle w menu drukarki.</p>
+    <div class="srv-list">${D.map(({ t, left, pct }) => `<div class="srv-task ${pct >= 1 ? 'due' : pct >= .9 ? 'soon' : ''}"><div class="grow"><b>${esc(t.name || 'Przegląd')}</b><small>co ${num(t.every)} h · ${pct >= 1 ? `po czasie o ${Math.round(-left)} h` : `zostało ${Math.round(left)} h`}${t.lastD ? ' · ostatnio ' + fmtDate(t.lastD) : t.from ? ' · liczone od ' + fmtDate(t.from) : ''}</small><div class="srv-bar"><i style="width:${Math.min(100, Math.max(2, pct * 100)).toFixed(1)}%"></i></div></div><button class="btn sm" type="button" data-sv="done" data-t="${esc(t.id)}">${I('check')}Zrobione</button><button class="btn sm icon" type="button" data-sv="del" data-t="${esc(t.id)}" title="Usuń przegląd" aria-label="Usuń przegląd">${I('x')}</button></div>`).join('') || '<div class="muted" style="font-size:13.5px">Nie masz jeszcze przeglądów. Dodaj własny albo wybierz przykład:</div>'}</div>
+    <div class="srv-ex">${SRV_EX.filter(([n]) => !srvTasks(pr).some(t => t.name === n)).map(([n, e]) => `<button class="btn sm" type="button" data-sv="ex" data-n="${esc(n)}" data-e="${e}">${I('plus')}${esc(n)}<span class="muted">&nbsp;co ${e} h</span></button>`).join('')}</div>
+    <p class="hint">Odstępy są przykładowe – ustaw je według instrukcji swojej drukarki.</p>
+    <div class="srv-add"><label class="f">Własny przegląd<input id="srvName" maxlength="60" placeholder="np. Wymiana rurki PTFE"></label><label class="f">Co ile godzin<div class="input-suffix"><input id="srvEvery" type="number" min="1" step="10" placeholder="200"><b>h</b></div></label><button class="btn" type="button" data-sv="add">${I('plus')}Dodaj</button></div>
+    ${log.length ? `<div class="fsec">Historia serwisu</div><div class="srv-log">${log.slice(-12).reverse().map(x => `<div class="r"><span>${fmtDate(x.d)} · ${esc(x.name || '')}</span><b>${Math.round(num(x.h)).toLocaleString('pl-PL')} h</b></div>`).join('')}</div>` : ''}`;
+}
+$('#srvBody').addEventListener('change', e => { if (e.target.id !== 'srvBase') return; const pr = printerById(srvId); if (!pr) return; pr.hoursBase = Math.max(0, num(e.target.value)); save(); renderSrv(); renderAll(); });
+$('#srvBody').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'srvName' || e.target.id === 'srvEvery')){ e.preventDefault(); $('#srvBody [data-sv=add]').click(); } });
+$('#srvBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-sv]'); if (!b) return; const pr = printerById(srvId); if (!pr) return; const T = pr.tasks = srvTasks(pr), h = Math.round(prHours(pr) * 10) / 10, a = b.dataset.sv;
+  if (a === 'done'){ const t = T.find(x => x.id === b.dataset.t); if (!t) return; const prev = { lastH: t.lastH, lastD: t.lastD }; t.lastH = h; t.lastD = today(); pr.log = [...(Array.isArray(pr.log) ? pr.log : []), { d: today(), name: t.name, h }].slice(-50); save();
+    toast('Zapisano: ' + t.name, { label: 'Cofnij', fn: () => { Object.assign(t, prev); if (!prev.lastD) delete t.lastD; pr.log.pop(); save(); renderSrv(); renderAll(); } }); }
+  else if (a === 'del'){ const i = T.findIndex(x => x.id === b.dataset.t); if (i < 0) return; const [t] = T.splice(i, 1); save(); toast('Usunięto przegląd: ' + t.name, { label: 'Cofnij', fn: () => { T.splice(i, 0, t); save(); renderSrv(); renderAll(); } }); }
+  else { const name = String(a === 'ex' ? b.dataset.n : $('#srvName').value).trim().slice(0, 60), every = num(a === 'ex' ? b.dataset.e : $('#srvEvery').value); if (!name || !(every > 0)){ toast('Wpisz nazwę i co ile godzin'); return; } T.push({ id: uid(), name, every, lastH: h, from: today() }); save(); }
+  renderSrv(); renderAll();
+});
+
+// raport miesięczny (drukowanie / PDF)
+async function openReport(){
+  const d = new Date(), def = (d.getDate() <= 7 ? isoDate(new Date(d.getFullYear(), d.getMonth() - 1, 1)) : today()).slice(0, 7), ms = [...new Set([today().slice(0, 7), def, ...months()])].sort().reverse();
+  const v = await ask('Raport miesięczny', `<label class="f">Miesiąc<select id="rpM">${ms.map(m => `<option value="${m}" ${m === def ? 'selected' : ''}>${esc(monthName(m))}</option>`).join('')}</select></label><p class="hint">Przychód, koszty, zysk, najlepsze produkty i klienci, sprzedaż na platformach, nieudane wydruki i lista zleceń. Żeby zapisać PDF, wybierz w oknie drukowania „Zapisz jako PDF”.</p>`, [{ v: '', label: 'Anuluj' }, { v: 'ok', label: 'Utwórz raport', cls: 'primary' }]);
+  if (v === 'ok') report($('#rpM').value);
+}
+function report(ym){
+  const s = db.settings, [y, m] = ym.split('-').map(Number), pym = isoDate(new Date(y, m - 2, 1)).slice(0, 7);
+  const L = db.prints.filter(p => isDone(p) && inR(p, ym + '-01', ym + '-31')).sort((a, b) => (a.date || '').localeCompare(b.date || '')), P = db.prints.filter(p => isDone(p) && inR(p, pym + '-01', pym + '-31'));
+  const KS = ['filament', 'electricity', 'wear', 'labor', 'fee', 'ship', 'extra'];
+  const sum = list => { const a = { qty: 0, rev: 0, cost: 0, profit: 0, g: 0, mins: 0 }; KS.forEach(k => a[k] = 0); for (const p of list){ const c = calc(p); if (!p.failed) a.qty += Math.max(1, num(p.qty) || 1); a.rev += c.price; a.cost += c.cost; a.profit += c.profit; a.g += c.usedG; a.mins += c.minutesTotal; KS.forEach(k => a[k] += c[k]); } return a; };
+  const ok = L.filter(p => !p.failed), fails = L.filter(p => p.failed), A = sum(L), B = sum(P), F = sum(fails);
+  const pct = (a, b) => b ? `${a >= b ? '+' : '−'}${Math.abs(Math.round((a - b) / Math.abs(b) * 100))}% vs ${esc(monthName(pym))}` : '';
+  const group = (list, key) => { const mp = new Map(); for (const p of list){ const k = key(p); if (!k) continue; const c = calc(p), e = mp.get(k) || { n: 0, rev: 0, profit: 0, fee: 0, cost: 0 }; e.n += p.failed ? 1 : Math.max(1, num(p.qty) || 1); e.rev += c.price; e.profit += c.profit; e.fee += c.fee; e.cost += c.cost; mp.set(k, e); } return [...mp].sort((a, b) => b[1].rev - a[1].rev || b[1].n - a[1].n || b[1].cost - a[1].cost); };
+  const tbl = (head, rows, foot) => rows.length ? `<table><thead><tr>${head.map((h, i) => `<th class="${i ? 'num' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody>${foot ? `<tfoot><tr>${foot.map((c, i) => `<th class="${i ? 'num' : ''}">${c}</th>`).join('')}</tr></tfoot>` : ''}</table>` : '<p style="color:#666">Brak danych w tym miesiącu.</p>';
+  const chName = id => { const pl = platById(id); return pl ? pl.name || 'Platforma' : id ? 'Usunięta platforma' : 'Sprzedaż bezpośrednia'; };
+  const box = (l, v, sub = '') => `<div style="border:1px solid #bbb;border-radius:8px;padding:9px 12px"><div style="font-size:11px;color:#555">${l}</div><div style="font-size:19px;font-weight:700">${v}</div><div style="font-size:11px;color:#555;min-height:14px">${sub}</div></div>`;
+  const byType = new Map(); for (const p of L) for (const mm of matsOf(p)){ const f = filById(mm.filamentId), k = f ? f.type || 'Inny' : 'Bez szpuli'; byType.set(k, (byType.get(k) || 0) + mm.g * (1 + num(p.wastePct) / 100)); }
+  const costRows = [['Filament', A.filament], ['Prąd', A.electricity], ['Zużycie drukarek', A.wear], ['Praca ręczna', A.labor], ['Prowizje platform', A.fee], ['Wysyłka', A.ship], ['Inne koszty', A.extra]].filter(x => x[1] > .004);
+  const unpaid = ok.filter(p => p.status === 'unpaid' && num(p.price) > 0), showCh = plats().length || ok.some(p => p.channel || num(p.fee) > 0);
+  $('#printArea').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:10px"><div><h1 style="margin:0;font-size:22px">${esc(s.shopName || 'Druk 3D')}</h1><div>${esc(s.shopContact || '')}</div></div><div style="text-align:right"><b style="font-size:17px">Raport miesięczny</b><br>${esc(monthName(ym))}<br><small style="color:#555">utworzono ${fmtDate(today())}</small></div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px">${box('Przychód', zl(A.rev), pct(A.rev, B.rev))}${box('Koszty', zl(A.cost), pct(A.cost, B.cost))}${box('Zysk', zl(A.profit), pct(A.profit, B.profit))}${box('Marża', A.rev > 0 ? Math.round(A.profit / A.rev * 100) + '%' : '–')}${box('Zlecenia', ok.length, A.qty + ' szt.')}${box('Czas druku', dur(A.mins), A.mins ? zl(A.profit / (A.mins / 60)) + ' zysku na godzinę' : '')}${box('Filament', grams(A.g))}${box('Nieudane', fails.length, fails.length ? 'strata ' + zl(F.cost) : '')}</div>
+    <h2>Koszty</h2>${tbl(['Rodzaj', 'Kwota', 'Udział'], costRows.map(([l, v]) => [l, zl(v), A.cost ? Math.round(v / A.cost * 100) + '%' : '']), costRows.length ? ['Razem', zl(A.cost), ''] : null)}
+    <div class="rp2"><div><h2>Najlepsze produkty</h2>${tbl(['Produkt', 'Szt.', 'Przychód', 'Zysk'], group(ok, p => p.name).slice(0, 8).map(([k, e]) => [esc(k), e.n, zl(e.rev), zl(e.profit)]))}</div>
+    <div><h2>Najlepsi klienci</h2>${tbl(['Klient', 'Szt.', 'Przychód'], group(ok, p => p.client).slice(0, 8).map(([k, e]) => [esc(k), e.n, zl(e.rev)]))}</div></div>
+    ${showCh ? `<h2>Sprzedaż według platformy</h2>${tbl(['Platforma', 'Szt.', 'Przychód', 'Prowizje', 'Zysk'], group(ok, p => chName(p.channel)).map(([k, e]) => [esc(k), e.n, zl(e.rev), zl(e.fee), zl(e.profit)]))}` : ''}
+    <div class="rp2"><div><h2>Nieudane wydruki</h2>${tbl(['Powód', 'Ile', 'Strata'], group(fails, p => p.failReason || 'Bez powodu').map(([k, e]) => [esc(k), e.n, zl(e.cost)]))}</div>
+    <div><h2>Filament według typu</h2>${tbl(['Typ', 'Zużycie'], [...byType].sort((a, b) => b[1] - a[1]).map(([k, g]) => [esc(k), grams(g)]))}</div></div>
+    ${unpaid.length ? `<h2>Czeka na zapłatę</h2>${tbl(['Zlecenie', 'Klient', 'Kwota'], unpaid.map(p => [esc(p.name), esc(p.client || '—'), zl(calc(p).price)]), ['Razem', '', zl(unpaid.reduce((a, p) => a + calc(p).price, 0))])}` : ''}
+    <h2>Wszystkie zlecenia</h2>${tbl(['Data · zlecenie', 'Klient', 'Cena', 'Koszt', 'Zysk'], L.map(p => { const c = calc(p); return [`${fmtDate(p.date)} · ${esc(p.name)}${p.qty > 1 ? ' ×' + p.qty : ''}${p.failed ? ' <i>(nieudany)</i>' : ''}`, esc(p.client || '—'), zl(c.price), zl(c.cost), zl(c.profit)]; }), L.length ? ['Razem', '', zl(A.rev), zl(A.cost), zl(A.profit)] : null)}
+    <p style="margin-top:26px;color:#666;font-size:11px">Zestawienie z programu wydrukowo.pl. Liczą się zlecenia gotowe i wydane z datą w tym miesiącu. Koszty filamentu, prądu i zużycia są szacunkowe.</p>`;
+  window.print();
+}
 
 if (DONATE_URL){   // przyciski „Wesprzyj”
   for (const id of ['#donateBtn', '#donateLink']) $(id).href = DONATE_URL;
