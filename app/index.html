@@ -3604,7 +3604,7 @@ $('#histBox').addEventListener('change', e => { if (e.target.id === 'hUser'){ hi
 /* =====================================================================
    LINK ZE STATUSEM DLA KLIENTA – strona bez logowania, bez cen
    ===================================================================== */
-var SITE_URL = 'https://doester1.github.io/wydrukowo-pobierz/', trkId = null;
+var SITE_URL = 'https://wydrukowo.pl/', trkId = null;   // dawny adres doester1.github.io/wydrukowo-pobierz/ przekierowuje tutaj
 const trkUrl = p => SITE_URL + 'status/#' + p.track;
 async function openTrack(id){
   const p = db.prints.find(x => x.id === id); if (!p || isHelper()) return;
