@@ -81,6 +81,50 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
 #lb.on{display:grid}
 #lb img{max-width:100%;max-height:100%;border-radius:12px}
 @media (max-width:720px){.gal{grid-template-columns:1fr}nav a.l{display:none}section{padding:56px 0}}
+/* przewodnik po programie */
+.tour{display:grid;grid-template-columns:290px 1fr;gap:28px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:2px;position:sticky;top:20px}
+.tabs .grp{font-size:13px;color:var(--muted);padding:16px 14px 6px}
+.tabs .grp:first-child{padding-top:0}
+.tab{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:9px 14px;border-radius:12px;border-left:3px solid transparent;color:var(--muted);transition:background .15s,color .15s}
+.tab b{display:block;color:var(--ink);font-size:15px;font-weight:650}
+.tab span{display:block;font-size:13px;line-height:1.35}
+.tab:hover{background:rgba(255,255,255,.04)}
+.tab[aria-selected=true]{background:var(--card);border-left-color:var(--accent2)}
+.tab:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.panel{margin:0}
+.panel+.panel{margin-top:48px}
+.js .panel+.panel{margin-top:0}
+.panel .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.panel .frame{aspect-ratio:16/10;position:relative}
+.panel .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;cursor:zoom-in}
+.panel .frame.fit img{object-fit:contain;object-position:center}
+.panel .frame.tall{background:radial-gradient(circle at 50% 30%,rgba(124,92,255,.18),transparent 60%),var(--card)}
+.panel .frame.tall img{position:absolute;inset:0;margin:auto;width:auto;height:calc(100% - 44px);max-width:calc(100% - 44px);object-fit:contain;border-radius:22px;border:1px solid var(--line)}
+.panel .frame.paper{background:#fff}
+.panel h3{font-size:22px;margin:22px 0 8px}
+.panel p{color:var(--muted);margin:0 0 12px;max-width:70ch}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;max-width:820px}
+.panel li{position:relative;padding-left:22px;font-size:15px;color:var(--ink)}
+.panel li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--accent2)}
+@media (max-width:900px){
+  .tour{grid-template-columns:1fr}
+  .tabs{position:relative;top:0;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:thin}
+  .tabs .grp{display:none}
+  .tab{flex:none;border:1px solid var(--line);border-left-width:1px;padding:8px 14px}
+  .tab span{display:none}
+  .tab[aria-selected=true]{border-color:var(--accent2)}
+  .panel ul{grid-template-columns:1fr}
+  .panel .frame.tall{aspect-ratio:4/5}
+}
+/* wszystkie możliwości */
+.caps{columns:3 300px;column-gap:20px}
+.cap{break-inside:avoid;margin:0 0 20px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.cap h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:10px}
+.cap h3 i{font-style:normal;font-size:20px}
+.cap ul{margin:0;padding:0 0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.55}
+.cap li{margin:3px 0}
+.cap li b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -90,6 +134,8 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
     <a class="logo" href="#"><img src="img/icon.png" alt="">wydrukowo.pl</a>
     <div class="sp"></div>
     <a class="l" href="#funkcje">Funkcje</a>
+    <a class="l" href="#przewodnik">Przewodnik</a>
+    <a class="l" href="#mozliwosci">Wszystkie możliwości</a>
     <a class="l" href="#instalacja">Instalacja</a>
     <a class="l" href="#pytania">Pytania</a>
     <a class="l don-nav" href="#wesprzyj" hidden>❤️ Wesprzyj</a>
@@ -108,7 +154,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
     </div>
     <div class="dlcount" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><b class="dln"></b> <span class="dlw"></span></div>
     <div class="meta">Bez reklam i bez rejestracji. Działa bez internetu. Aktualizuje się sam.</div>
-    <div class="shot"><img src="img/pulpit.png" alt="Pulpit programu wydrukowo.pl: zysk, przychód, koszty i wykres miesięczny" width="1440" height="900"></div>
+    <div class="shot"><img src="img/przewodnik/pulpit.webp" alt="Pulpit programu wydrukowo.pl: zysk, przychód, koszty, cel miesięczny i przypomnienia o terminach" width="1440" height="900"></div>
   </header>
 
   <section id="funkcje">
@@ -130,14 +176,186 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
     </div>
   </section>
 
-  <section>
+  <section id="przewodnik">
     <h2>Zobacz, jak wygląda</h2>
-    <p class="sub">Nowoczesny, ciemny lub jasny wygląd. Skróty klawiszowe i wyszukiwarka (Ctrl+K) do wszystkiego.</p>
-    <div class="gal">
-      <figure><img src="img/zlecenia.png" alt="Tablica zleceń" loading="lazy"><figcaption>Tablica zleceń – od kolejki do wydania</figcaption></figure>
-      <figure><img src="img/wydruki.png" alt="Lista wydruków" loading="lazy"><figcaption>Lista wydruków z kosztem i zyskiem każdego</figcaption></figure>
-      <figure><img src="img/filamenty.png" alt="Filamenty" loading="lazy"><figcaption>Magazyn filamentu</figcaption></figure>
-      <figure><img src="img/paragon.png" alt="Paragon termiczny" loading="lazy"><figcaption>Paragon na drukarkę termiczną</figcaption></figure>
+    <p class="sub">Przewodnik po programie: wybierz część z listy, żeby zobaczyć zrzut ekranu i opis. Dane na zrzutach są przykładowe.</p>
+    <div class="tour">
+      <div class="tabs" role="tablist" aria-label="Części programu">
+        <div class="grp">Codzienna praca</div>
+        <button class="tab" role="tab" id="t-pulpit" aria-controls="p-pulpit"><b>Pulpit</b><span>Zysk, cel i to, co pilne</span></button>
+        <button class="tab" role="tab" id="t-zlecenia" aria-controls="p-zlecenia"><b>Tablica zleceń</b><span>Od kolejki do wydania</span></button>
+        <button class="tab" role="tab" id="t-plan" aria-controls="p-plan"><b>Plan kolejki</b><span>Kiedy co się skończy drukować</span></button>
+        <button class="tab" role="tab" id="t-wydruki" aria-controls="p-wydruki"><b>Lista wydruków</b><span>Koszt, cena i zysk każdego</span></button>
+        <button class="tab" role="tab" id="t-klienci" aria-controls="p-klienci"><b>Klienci</b><span>Zamówienia i zaległości</span></button>
+        <div class="grp">Pieniądze</div>
+        <button class="tab" role="tab" id="t-formularz" aria-controls="p-formularz"><b>Koszt wydruku</b><span>Liczony na żywo, z ceną</span></button>
+        <button class="tab" role="tab" id="t-wyceny" aria-controls="p-wyceny"><b>Wyceny</b><span>Cena, zanim klient zamówi</span></button>
+        <button class="tab" role="tab" id="t-sprzedaz" aria-controls="p-sprzedaz"><b>Platformy sprzedaży</b><span>Prowizje Allegro, OLX i innych</span></button>
+        <button class="tab" role="tab" id="t-raport" aria-controls="p-raport"><b>Raport miesięczny</b><span>PDF, CSV albo wydruk</span></button>
+        <button class="tab" role="tab" id="t-statystyki" aria-controls="p-statystyki"><b>Wykresy i drukarki</b><span>Co zarabia najwięcej</span></button>
+        <div class="grp">Magazyn i drukarki</div>
+        <button class="tab" role="tab" id="t-filamenty" aria-controls="p-filamenty"><b>Filamenty</b><span>Stan każdej szpuli</span></button>
+        <button class="tab" role="tab" id="t-dodatki" aria-controls="p-dodatki"><b>Magazyn dodatków</b><span>Magnesy, śrubki, pudełka</span></button>
+        <button class="tab" role="tab" id="t-qr" aria-controls="p-qr"><b>Etykiety QR</b><span>Szpula zeskanowana telefonem</span></button>
+        <button class="tab" role="tab" id="t-serwis" aria-controls="p-serwis"><b>Drukarki i serwis</b><span>Przeglądy co określoną liczbę godzin</span></button>
+        <div class="grp">Dla klienta i w drodze</div>
+        <button class="tab" role="tab" id="t-paragon" aria-controls="p-paragon"><b>Paragony</b><span>Drukarka termiczna i PDF</span></button>
+        <button class="tab" role="tab" id="t-telefon" aria-controls="p-telefon"><b>Na telefonie</b><span>Te same dane w przeglądarce</span></button>
+      </div>
+      <div class="panels">
+        <figure class="panel" role="tabpanel" id="p-pulpit" aria-labelledby="t-pulpit">
+          <div class="frame"><img src="img/przewodnik/pulpit.webp" alt="Pulpit z zyskiem, celem miesięcznym i przypomnieniami" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Pulpit</h3><p>Zaraz po uruchomieniu widzisz zysk, przychód, koszty i marżę na tle poprzedniego miesiąca. Niżej są przypomnienia o terminach, zaległych płatnościach i kończącym się filamencie, każde z przyciskiem, który od razu przenosi do sprawy.</p>
+          <ul><li>Cel miesięczny i ile dziennie brakuje do niego</li><li>Zlecenia w toku z przewidywanym zyskiem</li><li>Okres: miesiąc, 30 dni, rok albo całość</li><li>Raport miesięczny jednym kliknięciem</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-zlecenia" aria-labelledby="t-zlecenia">
+          <div class="frame"><img src="img/przewodnik/zlecenia.webp" alt="Tablica zleceń z kolumnami Do zrobienia, W druku, Gotowe i Wydane" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Tablica zleceń</h3><p>Każde zamówienie to karta, którą przeciągasz między kolumnami „Do zrobienia”, „W druku”, „Gotowe” i „Wydane”. Na karcie widać klienta, drukarkę, termin i to, czy jest zapłacone.</p>
+          <ul><li>Przypomnienie, gdy wydajesz niezapłacone zamówienie</li><li>Następny etap jednym kliknięciem strzałki</li><li>Gratisy, wydruki wystawowe i nieudane mają własne oznaczenia</li><li>Zysk liczy się, gdy zlecenie jest gotowe</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-plan" aria-labelledby="t-plan">
+          <div class="frame"><img src="img/przewodnik/plan.webp" alt="Plan kolejki z godzinami zakończenia wydruków na każdej drukarce" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Plan kolejki</h3><p>Program układa zlecenia na drukarkach według czasu druku i pokazuje, o której skończy się każde z nich. Jeśli coś nie zdąży przed terminem, od razu to widzisz i możesz zmienić kolejność albo drukarkę.</p>
+          <ul><li>Przerwa między wydrukami do ustawienia</li><li>Drukowanie tylko w wybranych godzinach</li><li>Pasek postępu przy tym, co właśnie się drukuje</li><li>Start i „Gotowe” jednym przyciskiem</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-wydruki" aria-labelledby="t-wydruki">
+          <div class="frame"><img src="img/przewodnik/wydruki.webp" alt="Lista wydruków z kosztem, ceną, zyskiem i statusem płatności" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Lista wydruków</h3><p>Wszystkie wydruki w jednej tabeli: koszt, cena, zysk, etap i płatność. Filtrujesz po miesiącu, płatności, etapie i drukarce, a zaległość oznaczasz jako zapłaconą jednym kliknięciem.</p>
+          <ul><li>Widok tabeli albo galerii ze zdjęciami</li><li>Osobny filtr dla gratisów, wystawowych i nieudanych</li><li>Powielanie powtarzalnych zamówień</li><li>Eksport do Excela (CSV)</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-klienci" aria-labelledby="t-klienci">
+          <div class="frame"><img src="img/przewodnik/klienci.webp" alt="Karty klientów z liczbą zamówień, przychodem i kwotą do zapłaty" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Klienci</h3><p>Każdy klient ma kartę z kontaktem, historią zamówień, przychodem i kwotą do zapłaty. Możesz wysłać mu link, pod którym sam sprawdzi, na jakim etapie jest jego zamówienie i ile procent już się wydrukowało.</p>
+          <ul><li>Sortowanie po przychodzie, dacie albo zaległościach</li><li>Oznaczenie dłużników</li><li>Link dla klienta bez cen i bez Twoich danych</li><li>Zbiorcze oznaczanie płatności klienta</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-formularz" aria-labelledby="t-formularz">
+          <div class="frame"><img src="img/przewodnik/formularz.webp" alt="Formularz wydruku z kosztem i zyskiem liczonym na żywo" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Koszt każdego wydruku</h3><p>Wpisujesz wagę i czas albo wczytujesz plik ze slicera, a program liczy koszt filamentu z odpadem, prądu i zużycia drukarki. Do tego praca ręczna, dodatki, prowizja i wysyłka. Zysk i sugerowana cena zmieniają się na bieżąco.</p>
+          <ul><li>Import z .gcode i .gcode.3mf: waga, czas i podgląd</li><li>Kilka filamentów w jednym wydruku</li><li>Ile zostanie na szpuli po wydruku</li><li>Gratis albo wydruk wystawowy liczy się jako koszt</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-wyceny" aria-labelledby="t-wyceny">
+          <div class="frame"><img src="img/przewodnik/wyceny.webp" alt="Wycena z kosztem i pięcioma propozycjami ceny" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Wyceny</h3><p>Policz cenę, zanim klient zamówi. Program pokazuje koszt i pięć propozycji ceny z różną marżą. Wycena dostaje numer i datę ważności, a gdy klient się zgodzi, jednym kliknięciem staje się zleceniem.</p>
+          <ul><li>Wycena w PDF albo tekst do wysłania na Messengerze</li><li>Wczytanie danych z pliku slicera</li><li>Lista otwartych, przyjętych i wygasłych wycen</li><li>Własna cena zamiast wyliczonej</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-sprzedaz" aria-labelledby="t-sprzedaz">
+          <div class="frame"><img src="img/przewodnik/ust-sprzedaz.webp" alt="Ustawienia platform sprzedaży z prowizją procentową i stałą opłatą" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Platformy sprzedaży</h3><p>Dodajesz miejsca, w których sprzedajesz, z prowizją procentową i stałą opłatą. Przy wydruku wybierasz platformę, a prowizja odejmuje się od zysku sama. Sugerowana cena od razu ją uwzględnia.</p>
+          <ul><li>Allegro, OLX, Vinted, Etsy albo dowolna inna</li><li>Koszt wysyłki wpisywany przy wydruku</li><li>Sprzedaż według platformy w raporcie</li><li>Stawki zmieniasz w jednym miejscu</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-raport" aria-labelledby="t-raport">
+          <div class="frame paper"><img src="img/przewodnik/raport.webp" alt="Raport miesięczny z przychodem, kosztami, zyskiem i najlepszymi produktami" width="1440" height="1330" loading="lazy"></div>
+          <figcaption><h3>Raport miesięczny</h3><p>Podsumowanie miesiąca na jednej stronie: przychód, koszty z podziałem, zysk i porównanie z poprzednim miesiącem. Do tego najlepsze produkty i klienci, sprzedaż na platformach, nieudane i wystawowe wydruki oraz zużycie filamentu.</p>
+          <ul><li>PDF w programie na Windows, CSV do Excela</li><li>Albo wydrukuj od razu</li><li>Lista wszystkich zleceń z miesiąca</li><li>Strata na nieudanych wydrukach z powodami</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-statystyki" aria-labelledby="t-statystyki">
+          <div class="frame"><img src="img/przewodnik/pulpit-drukarki.webp" alt="Wykres filamentu według typu, najlepsi klienci i tabela drukarek" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Wykresy i drukarki</h3><p>Wykres przychodu i zysku z 12 miesięcy, zużycie filamentu według typu i najlepsi klienci. Tabela drukarek pokazuje, ile wydruków, godzin i zysku dała każda z nich, ile ma w kolejce i jak bardzo była zajęta.</p>
+          <ul><li>Zysk na godzinę druku dla każdej drukarki</li><li>Co drukuje się teraz</li><li>Procent czasu, w którym drukarka pracowała</li><li>Ten sam wybór okresu co na pulpicie</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-filamenty" aria-labelledby="t-filamenty">
+          <div class="frame"><img src="img/przewodnik/filamenty.webp" alt="Magazyn filamentu z procentem zostałym na każdej szpuli" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Filamenty</h3><p>Każdy zapisany wydruk zdejmuje gramy z wybranej szpuli, więc zawsze wiesz, ile zostało. Filament dodajesz z katalogu popularnych producentów, a po zważeniu szpuli program poprawia stan magazynu.</p>
+          <ul><li>Ostrzeżenie, gdy szpula się kończy</li><li>Średnia cena za kilogram z zakupów</li><li>Ważenie szpuli z wagą pustej szpuli</li><li>Liczba wydruków i zużycie każdego filamentu</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-dodatki" aria-labelledby="t-dodatki">
+          <div class="frame"><img src="img/przewodnik/dodatki.webp" alt="Magazyn dodatków z magnesami, kółkami do breloków, pudełkami i wkrętami" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Magazyn dodatków</h3><p>Magnesy, śrubki, kółka do breloków, pudełka. Wpisujesz cenę opakowania, a program liczy cenę za sztukę. Dodatek wybrany przy wydruku dolicza się do kosztu i schodzi ze stanu.</p>
+          <ul><li>Ostrzeżenie o niskim stanie</li><li>Dokupienie opakowania jednym przyciskiem</li><li>Zużycie każdego dodatku</li><li>Koszt dodatków w raporcie miesięcznym</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-qr" aria-labelledby="t-qr">
+          <div class="frame paper fit"><img src="img/przewodnik/etykiety-qr.webp" alt="Arkusz etykiet z kodami QR na szpule filamentu" width="1440" height="380" loading="lazy"></div>
+          <figcaption><h3>Etykiety QR na szpule</h3><p>Drukujesz arkusz etykiet i naklejasz je na szpule. Kod zeskanowany aparatem telefonu otwiera ten filament w programie, żeby od razu go zważyć albo dodać nową szpulę.</p>
+          <ul><li>Nazwa, typ, kolor i cena na etykiecie</li><li>Etykietę wydrukujesz też na drukarce termicznej</li><li>Działa na telefonie po zalogowaniu</li><li>Bez dodatkowej aplikacji</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-serwis" aria-labelledby="t-serwis">
+          <div class="frame"><img src="img/przewodnik/serwis.webp" alt="Okno serwisu drukarki z przeglądami i liczbą przepracowanych godzin" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Drukarki i serwis</h3><p>Każda drukarka ma własny pobór prądu i koszt zużycia, więc koszt wydruku zależy od tego, na której drukujesz. Program liczy przepracowane godziny i przypomina o przeglądach: smarowaniu, czyszczeniu dyszy, napięciu pasków.</p>
+          <ul><li>Podgląd na żywo: Bambu Lab, OctoPrint, Klipper, PrusaLink</li><li>Etapy, czas i gramy wpisują się same z drukarki</li><li>Prąd zmierzony gniazdkiem Shelly lub Tasmota</li><li>Kamera i zdjęcie gotowego wydruku</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-paragon" aria-labelledby="t-paragon">
+          <div class="frame"><img src="img/przewodnik/paragon.webp" alt="Podgląd paragonu na drukarkę termiczną" width="1440" height="900" loading="lazy"></div>
+          <figcaption><h3>Paragony i potwierdzenia</h3><p>Mini-paragon drukujesz na małej drukarce termicznej Bluetooth (MX06 i podobne „kotki”) albo zapisujesz jako obrazek. Dla klienta jest też potwierdzenie zamówienia w PDF, a przy działalności rachunki z kwotą słownie.</p>
+          <ul><li>„Zapłacono”, „Do zapłaty”, „Gratis” lub „Wystawowy” na paragonie</li><li>Opcjonalnie filament, waga i czas druku</li><li>Rachunki i pilnowanie limitu działalności nierejestrowanej</li><li>Własny tekst na dole paragonu</li></ul></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="p-telefon" aria-labelledby="t-telefon">
+          <div class="frame tall"><img src="img/przewodnik/telefon-pulpit.webp" alt="Pulpit programu na ekranie telefonu" width="390" height="844" loading="lazy"></div>
+          <figcaption><h3>Na telefonie</h3><p>Ta sama aplikacja działa w przeglądarce na telefonie, Macu i Linuksie. Po zalogowaniu do chmury widzisz te same dane co na komputerze, także stan drukarek na żywo, i możesz dodać wydruk albo zważyć szpulę bez podchodzenia do komputera.</p>
+          <ul><li>Dolny pasek i duży przycisk „+” pod kciukiem</li><li>Skanowanie kodów QR ze szpul</li><li>Praca w zespole z różnymi uprawnieniami</li><li>Działa także bez konta, na jednym urządzeniu</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="mozliwosci">
+    <h2>Wszystkie możliwości w skrócie</h2>
+    <p class="sub">Pełna lista tego, co potrafi program, w jednym miejscu.</p>
+    <div class="caps">
+      <div class="cap"><h3><i>📋</i>Zlecenia i wydruki</h3><ul>
+        <li><b>Tablica zleceń</b> z przeciąganiem: do zrobienia, w druku, gotowe, wydane</li>
+        <li><b>Plan kolejki</b> z godziną zakończenia i ostrzeżeniem przed terminem</li>
+        <li>Terminy oddania i przypomnienia na pulpicie</li>
+        <li>Zdjęcie lub podgląd przy każdym wydruku</li>
+        <li><b>Nieudane wydruki</b> z powodem, procentem straty i ponownym drukiem</li>
+        <li><b>Wydruki wystawowe i próbki</b>: koszt bez przychodu, później „Sprzedaj…”</li>
+        <li>Gratisy i wydruki na własny użytek</li>
+        <li>Powielanie zamówień i wyszukiwarka Ctrl+K</li></ul></div>
+      <div class="cap"><h3><i>💰</i>Koszty i ceny</h3><ul>
+        <li>Filament z odpadem i podporami, prąd, zużycie drukarki</li>
+        <li><b>Praca ręczna</b> według Twojej stawki za godzinę</li>
+        <li><b>Dodatki</b>, inne koszty, wysyłka i prowizje platform</li>
+        <li>Kilka filamentów w jednym wydruku</li>
+        <li><b>Sugerowana cena</b> z docelową marżą i prowizją</li>
+        <li><b>Wyceny</b> z numerem, datą ważności i PDF</li>
+        <li>Pięć propozycji ceny z różną marżą</li></ul></div>
+      <div class="cap"><h3><i>📂</i>Import ze slicera</h3><ul>
+        <li>Przeciągnij plik .gcode lub .gcode.3mf</li>
+        <li>Waga, czas druku i podgląd wpisują się same</li>
+        <li>Projekt .3mf z Bambu Studio: nazwa, podgląd, szacunkowa waga</li>
+</ul></div>
+      <div class="cap"><h3><i>👥</i>Klienci i sprzedaż</h3><ul>
+        <li>Karta klienta z historią, przychodem i zaległościami</li>
+        <li><b>Link dla klienta</b> ze statusem i postępem druku</li>
+        <li>Platformy sprzedaży z prowizją procentową i stałą</li>
+        <li>Przypomnienie przy wydaniu niezapłaconego zamówienia</li>
+        <li>Lista dłużników jednym kliknięciem</li></ul></div>
+      <div class="cap"><h3><i>🧵</i>Magazyn</h3><ul>
+        <li>Stan każdej szpuli liczony automatycznie</li>
+        <li><b>Katalog filamentów</b> popularnych producentów</li>
+        <li><b>Ważenie szpuli</b> poprawia stan magazynu</li>
+        <li><b>Etykiety QR</b> na szpule do skanowania telefonem</li>
+        <li><b>Magazyn dodatków</b> z ceną za sztukę i niskim stanem</li>
+        <li>Ostrzeżenia o kończącym się materiale</li></ul></div>
+      <div class="cap"><h3><i>🏭</i>Drukarki i automatyka</h3><ul>
+        <li>Kilka drukarek, każda z własnym poborem prądu i zużyciem</li>
+        <li><b>Katalog drukarek</b> z gotowymi wartościami</li>
+        <li><b>Serwis</b>: licznik godzin i przypomnienia o przeglądach</li>
+        <li><b>Stan na żywo</b>: Bambu Lab, OctoPrint, Klipper (Moonraker), PrusaLink</li>
+        <li>Etapy, prawdziwy czas i gramy wpisują się same, a szacunek zostaje do porównania</li>
+        <li><b>Kamera</b> i zdjęcie gotowego wydruku</li>
+        <li>Prąd zmierzony gniazdkiem <b>Shelly</b> lub <b>Tasmota</b></li>
+        <li>Powiadomienia Windows o końcu druku</li></ul></div>
+      <div class="cap"><h3><i>🧾</i>Dokumenty i raporty</h3><ul>
+        <li><b>Paragony</b> na drukarkę termiczną Bluetooth (MX06 i podobne)</li>
+        <li>Potwierdzenie zamówienia dla klienta w PDF</li>
+        <li><b>Rachunki</b> z kwotą słownie i ewidencja sprzedaży</li>
+        <li>Pilnowanie limitu działalności nierejestrowanej</li>
+        <li><b>Raport miesięczny</b> w PDF, CSV albo do druku</li>
+        <li>Wykres 12 miesięcy, cel miesięczny z prognozą</li>
+        <li>Statystyki drukarek, klientów i filamentów, eksport do Excela</li></ul></div>
+      <div class="cap"><h3><i>☁️</i>Chmura i zespół</h3><ul>
+        <li>Te same dane na komputerze, laptopie i telefonie</li>
+        <li><b>Zespół</b>: wspólnicy z pełnym dostępem albo pomocnik, który nie widzi cen</li>
+        <li><b>Historia zmian</b> z możliwością cofnięcia</li>
+        <li>Stan drukarek widoczny dla całego zespołu</li>
+        <li>Chmura jest opcjonalna, program działa bez konta</li></ul></div>
+      <div class="cap"><h3><i>🔒</i>Wygoda i bezpieczeństwo</h3><ul>
+        <li>Dane na Twoim komputerze, w folderze Dokumenty</li>
+        <li><b>Codzienna kopia zapasowa</b> z 30 ostatnich dni</li>
+        <li>Działa bez internetu</li>
+        <li>Ciemny i jasny wygląd, skróty klawiszowe</li>
+        <li>Aktualizuje się sam</li>
+        <li>Za darmo, bez reklam i bez limitów</li></ul></div>
     </div>
   </section>
 
@@ -212,9 +430,27 @@ fetch('https://api.github.com/repos/doester1/wydrukowo-aktualizacje/releases?per
   if (a) document.querySelectorAll('.size').forEach(e => e.textContent = 'wersja ' + v + ' · ' + Math.round(a.size / 1048576) + ' MB');
 }).catch(() => {});
 fetch('sklepy.json').then(r => r.json()).then(j => { if (j.dokumenty === true) document.getElementById('dok').hidden = false; }).catch(() => {});
+// przewodnik: zakładki (bez JS wszystkie opisy są widoczne jeden pod drugim)
+(() => {
+  const tabs = [...document.querySelectorAll('.tour .tab')]; if (!tabs.length) return;
+  document.documentElement.classList.add('js');
+  const pick = (t, focus) => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+    const c = t.parentElement; if (c.scrollWidth > c.clientWidth) c.scrollTo({ left: t.offsetLeft - (c.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });   // pasek zakładek na telefonie
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!k) return;
+      e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true);
+    });
+  });
+  pick(tabs[0]);
+})();
 // powiększanie zrzutów ekranu
 const lb = document.getElementById('lb');
-document.querySelectorAll('.gal img, .shot img').forEach(i => i.addEventListener('click', () => { lb.querySelector('img').src = i.src; lb.classList.add('on'); }));
+document.querySelectorAll('.gal img, .shot img, .panel img').forEach(i => i.addEventListener('click', () => { lb.querySelector('img').src = i.src; lb.classList.add('on'); }));
 lb.addEventListener('click', () => lb.classList.remove('on'));
 </script>
 </body>
