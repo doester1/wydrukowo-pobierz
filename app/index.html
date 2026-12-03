@@ -205,6 +205,7 @@ tr:hover .acts,.pcard:hover .acts{opacity:1}
 .c-paid{background:rgba(52,211,153,.13);color:var(--good)}
 .c-unpaid{background:rgba(251,191,36,.15);color:var(--warn)}
 .c-gift{background:rgba(138,147,167,.16);color:var(--muted)}
+.c-display{background:rgba(124,92,255,.15);color:#a996ff}
 .c-failed{background:rgba(248,113,113,.14);color:var(--bad)}
 .c-queue{background:rgba(138,147,167,.16);color:var(--muted)}
 .c-printing{background:rgba(124,92,255,.16);color:#a48bff}
@@ -840,7 +841,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
     <div class="filters">
       <input id="pSearch" placeholder="Szukaj: klient, model, notatki…">
       <select id="pMonth"></select>
-      <select id="pStatus"><option value="">Każda płatność</option><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option><option value="gift">Gratis</option><option value="failed">Nieudane</option></select>
+      <select id="pStatus"><option value="">Każda płatność</option><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option><option value="gift">Gratis</option><option value="display">Wystawowe</option><option value="failed">Nieudane</option></select>
       <select id="pStage"><option value="">Każdy etap</option></select>
       <select id="pPrinter" class="hidden"></select>
       <div class="spacer"></div>
@@ -1066,7 +1067,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
           <label class="f">Inne koszty<div class="input-suffix"><input type="number" name="extra" min="0" step="0.01" title="farba, opakowanie"><b>zł</b></div></label>
           <label class="f">Praca ręczna<div class="input-suffix"><input type="number" name="laborMin" min="0" step="5" placeholder="0" title="usuwanie podpór, szlifowanie, malowanie, pakowanie"><b>min</b></div></label>
           <label class="f">Cena dla klienta<div class="input-suffix"><input type="number" name="price" min="0" step="0.01"><b>zł</b></div></label>
-          <label class="f">Płatność<select name="status"><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option><option value="gift">Gratis / własny</option></select></label>
+          <label class="f">Płatność<select name="status"><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option><option value="gift">Gratis / własny</option><option value="display">Wystawowy / próbka (nie na sprzedaż)</option></select></label>
           <label class="f">Gdzie sprzedane<select name="channel" class="chSelect"></select></label>
           <label class="f">Prowizja<div class="input-suffix"><input type="number" name="fee" min="0" step="0.01" placeholder="0"><b>zł</b></div></label>
           <label class="f">Wysyłka (Twój koszt)<div class="input-suffix"><input type="number" name="ship" min="0" step="0.01" placeholder="0"><b>zł</b></div></label>
@@ -1250,7 +1251,8 @@ const DEF = { defaultPricePerKg: 80, kwhPrice: 1.0, printerWatts: 150, wearPerHo
 const DONATE_URL = 'https://buycoffee.to/wydrukowo';
 const STAGES = [['queue','Do zrobienia'],['printing','W druku'],['done','Gotowe'],['delivered','Wydane']];
 const STAGE = Object.fromEntries(STAGES);
-const STATUS = { paid: 'Zapłacone', unpaid: 'Do zapłaty', gift: 'Gratis' };
+const STATUS = { paid: 'Zapłacone', unpaid: 'Do zapłaty', gift: 'Gratis', display: 'Wystawowy' };
+const noSale = p => p.status === 'gift' || p.status === 'display';   // bez przychodu: gratis albo wydruk wystawowy / próbka
 const PALETTE = ['#7c5cff','#22d3ee','#34d399','#fbbf24','#f87171','#f472b6','#60a5fa','#a3e635'];
 
 const $ = s => document.querySelector(s);
@@ -1313,10 +1315,10 @@ function calc(p){
   const pr = printerById(p.printerId);   // własny pobór prądu i zużycie wybranej drukarki
   const electricity = num(p.kwh) > 0 ? num(p.kwh) * num(s.kwhPrice) : h * num(pr ? pr.watts : s.printerWatts) / 1000 * num(s.kwhPrice);   // zmierzone gniazdkiem albo z mocy drukarki
   const wear = h * num(pr ? pr.wearPerHour : s.wearPerHour);
-  const extra = num(p.extra), labor = num(p.laborMin) / 60 * num(s.handRate), fee = p.failed || p.status === 'gift' ? 0 : num(p.fee), ship = num(p.ship);
+  const extra = num(p.extra), labor = num(p.laborMin) / 60 * num(s.handRate), fee = p.failed || noSale(p) ? 0 : num(p.fee), ship = num(p.ship);
   const parts = partsOf(p).reduce((a, x) => a + num(x.q) * num(x.up), 0);
   const cost = filament + electricity + wear + extra + labor + fee + ship + parts;
-  const price = (p.status === 'gift' || p.failed) ? 0 : num(p.price);
+  const price = (noSale(p) || p.failed) ? 0 : num(p.price);
   const profit = price - cost;
   const margin = price > 0 ? profit / price * 100 : null;
   const base = cost - fee + h * num(s.laborPerHour);   // prowizję doliczamy na końcu, od ceny
@@ -1696,7 +1698,7 @@ function renderPrints(){
   const acts = p => `<div class="acts">
       ${p.status === 'unpaid' && !p.failed ? `<button class="btn sm pay" data-act="pay" data-id="${p.id}" title="Oznacz jako zapłacone">${I('check')}<span class="tl2">Zapłacone</span></button>` : ''}
       <button class="btn sm icon" type="button" data-act="menu" aria-label="Więcej działań" title="Więcej działań">${I('more')}</button>
-      <div class="menu" popover="auto" data-act="noop">${mi('edit', 'doc', 'Otwórz', p)}${mi('thermal', 'printer', 'Paragon termiczny', p)}${mi('receipt', 'receipt', 'Potwierdzenie PDF', p)}${db.settings.bizMode && !p.failed && p.status !== 'gift' ? mi('bill', 'book', p.billNo ? 'Rachunek ' + esc(p.billNo) : 'Wystaw rachunek', p) : ''}${mi('track', 'link', p.track ? 'Link dla klienta (włączony)' : 'Link dla klienta', p)}${mi('dup', 'copy', 'Powiel', p)}${!p.failed ? mi('fail', 'x', 'Nie wyszło…', p) : ''}<hr>${mi('del', 'trash', 'Usuń', p, 'danger')}</div></div>`;
+      <div class="menu" popover="auto" data-act="noop">${mi('edit', 'doc', 'Otwórz', p)}${mi('thermal', 'printer', 'Paragon termiczny', p)}${mi('receipt', 'receipt', 'Potwierdzenie PDF', p)}${p.status === 'display' && !p.failed ? mi('sell', 'wallet', 'Sprzedaj…', p) : ''}${db.settings.bizMode && !p.failed && !noSale(p) ? mi('bill', 'book', p.billNo ? 'Rachunek ' + esc(p.billNo) : 'Wystaw rachunek', p) : ''}${mi('track', 'link', p.track ? 'Link dla klienta (włączony)' : 'Link dla klienta', p)}${mi('dup', 'copy', 'Powiel', p)}${!p.failed ? mi('fail', 'x', 'Nie wyszło…', p) : ''}<hr>${mi('del', 'trash', 'Usuń', p, 'danger')}</div></div>`;
 
   if (pView === 'table'){
     $('#pRows').innerHTML = rows.map(({p, c}) => `<tr data-act="edit" data-id="${p.id}" style="cursor:pointer">
@@ -1890,7 +1892,7 @@ function updateLive(){
   const rems = [...new Set(matsOf(p).map(m => m.filamentId))].map(filById).filter(Boolean).map(f => ({ f, rem: filRemaining(f) + (old ? usedOf(old, f.id) : 0) - usedOf(p, f.id) }));
   $('#pfMini').innerHTML = `<span>Zysk <b class="${cls(c.profit)}">${zl(c.profit)}</b></span><span>sugerowana ${zl(c.suggest)}</span>`;
   $('#pfLive').innerHTML = `<div class="muted" style="font-size:12px">Zysk</div><div class="big-number" style="${c.profit < 0 ? 'background:none;color:var(--bad)' : ''}">${zl(c.profit)}</div>
-    <div class="muted" style="font-size:12px;margin-bottom:6px">${c.margin == null ? (p.failed ? 'nieudany wydruk – koszt to strata' : p.status === 'gift' ? 'gratis – bez przychodu' : 'wpisz cenę dla klienta') : 'marża ' + c.margin.toFixed(0) + '%'}${p.qty > 1 && c.price ? ' · ' + zl(c.price / p.qty) + '/szt.' : ''}</div>
+    <div class="muted" style="font-size:12px;margin-bottom:6px">${c.margin == null ? (p.failed ? 'nieudany wydruk – koszt to strata' : p.status === 'gift' ? 'gratis – bez przychodu' : p.status === 'display' ? 'wystawowy – koszt próbki, bez przychodu' : 'wpisz cenę dla klienta') : 'marża ' + c.margin.toFixed(0) + '%'}${p.qty > 1 && c.price ? ' · ' + zl(c.price / p.qty) + '/szt.' : ''}</div>
     <div class="breakdown" style="margin:4px 0 8px">${seg.map(([v, col]) => `<i style="width:${c.cost ? v / c.cost * 100 : 0}%;background:${col}"></i>`).join('')}</div>
     ${seg.map(([v, col, l]) => `<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${col};margin-right:6px"></i>${l}</span><b>${zl(v)}</b></div>`).join('')}
     ${num(p.laborMin) > 0 && !num(db.settings.handRate) ? '<div class="hint" style="margin:4px 0 0">Ustaw stawkę za pracę ręczną w Ustawieniach → Koszty druku.</div>' : ''}
@@ -2406,6 +2408,7 @@ async function drawJob(){
     L.space(4);
     if (single){
       if (single.status === 'gift') L.inverse('GRATIS');
+      else if (single.status === 'display') L.inverse('WYSTAWOWY');
       else if (single.status === 'paid' && !single.failed) L.inverse('ZAPŁACONO  ✓');
       else L.inverse('DO ZAPŁATY: ' + zl(total), 24);
       if (single.deadline && !['delivered'].includes(single.stage)) L.lr('Odbiór do:', fmtDate(single.deadline), { size: 21 });
@@ -2742,6 +2745,7 @@ document.addEventListener('click', e => {
     case 'srv': openSrv(id); break;
     case 'weigh': weighFil(id); break;
     case 'fail': failPrint(id); break;
+    case 'sell': sellDisplay(id); break;
     case 'report': openReport(); break;
     case 'addPlat': addPlat(b.dataset.name || ''); break;
     case 'delPlat': delPlat(id); break;
@@ -3823,6 +3827,20 @@ function delPlat(id){ const L = db.settings.platforms = plats(), i = L.findIndex
   toast('Usunięto ' + (pl.name || 'platformę'), { label: 'Cofnij', fn: () => { L.splice(i, 0, pl); save(); renderPlats(); fillChSelects(); } }); }
 
 // nieudany wydruk: strata zapisuje się jako osobny wpis, samo zlecenie zostaje
+async function sellDisplay(id){
+  const p = db.prints.find(x => x.id === id); if (!p || p.status !== 'display') return; const c0 = calc(p);
+  const clients = [...new Set(db.prints.map(x => x.client).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pl'));
+  const pr = ask('Sprzedaj: ' + p.name, `<div class="fg" style="grid-template-columns:1fr 1fr"><label class="f">Cena<div class="input-suffix"><input id="sdPrice" type="number" min="0" step="0.01" value="${num(p.price) > 0 ? num(p.price) : c0.suggest > 0 ? Math.ceil(c0.suggest) : ''}"><b>zł</b></div></label><label class="f">Data sprzedaży<input id="sdDate" type="date" value="${today()}"></label><label class="f">Klient<input id="sdClient" list="sdCl" value="${esc(p.client || '')}" placeholder="opcjonalnie"><datalist id="sdCl">${clients.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label><label class="f">Płatność<select id="sdPay"><option value="paid">Zapłacone</option><option value="unpaid">Do zapłaty</option></select></label></div><p class="hint">Koszt wydruku to <b>${zl(c0.cost)}</b>. Zlecenie dostanie datę sprzedaży, więc przychód trafi do tego miesiąca w statystykach.</p>`,
+    [{ v: '', label: 'Anuluj' }, { v: 'ok', label: 'Sprzedaj', cls: 'primary' }]);
+  const v = await pr; if (v !== 'ok') return;
+  const price = num($('#sdPrice').value); if (!(price > 0)){ toast('Wpisz cenę sprzedaży'); return; }
+  const old = { status: p.status, price: p.price, client: p.client, date: p.date, stage: p.stage, shownFrom: p.shownFrom, fee: p.fee };
+  p.shownFrom = p.shownFrom || p.date; p.status = $('#sdPay').value; p.price = price; p.date = $('#sdDate').value || today(); p.stage = 'delivered';
+  const cl = $('#sdClient').value.trim(); if (cl) p.client = cl;
+  if (p.channel && !(num(p.fee) > 0)){ const f = autoFee({ channel: p.channel, price }); if (f) p.fee = f; }
+  save(); renderAll(); flashRow(id);
+  toast(`Sprzedano „${p.name}” za ${zl(price)}`, { label: 'Cofnij', fn: () => { Object.assign(p, old); if (old.shownFrom == null) delete p.shownFrom; save(); renderAll(); } });
+}
 async function failPrint(id, pct0){
   const p = db.prints.find(x => x.id === id); if (!p || p.failed) return; const c0 = calc(p);
   const pr = ask('Nie wyszło: ' + p.name, `<div class="fg" style="grid-template-columns:1fr 1fr"><label class="f" style="grid-column:1/-1">Co poszło nie tak<select id="flWhy">${FAIL_R.map(r => `<option>${esc(r)}</option>`).join('')}</select></label><label class="f">Ile się wydrukowało<div class="input-suffix"><input id="flPct" type="number" min="1" max="100" step="5" value="${pct0 != null && num(pct0) > 0 ? Math.max(1, Math.min(100, Math.round(num(pct0)))) : 50}"><b>%</b></div></label><div class="f ws-out" style="align-self:end" id="flLoss"></div></div><p class="hint">Strata zapisze się jako osobny wpis „Nieudany”: zdejmie zużyty filament ze szpuli i trafi do statystyk. Zlecenie zostaje bez zmian.</p>`,
@@ -3900,7 +3918,7 @@ function reportBuild(ym){
   const L = db.prints.filter(p => isDone(p) && inR(p, ym + '-01', ym + '-31')).sort((a, b) => (a.date || '').localeCompare(b.date || '')), P = db.prints.filter(p => isDone(p) && inR(p, pym + '-01', pym + '-31'));
   const KS = ['filament', 'electricity', 'wear', 'labor', 'fee', 'ship', 'parts', 'extra'];
   const sum = list => { const a = { qty: 0, rev: 0, cost: 0, profit: 0, g: 0, mins: 0 }; KS.forEach(k => a[k] = 0); for (const p of list){ const c = calc(p); if (!p.failed) a.qty += Math.max(1, num(p.qty) || 1); a.rev += c.price; a.cost += c.cost; a.profit += c.profit; a.g += c.usedG; a.mins += c.minutesTotal; KS.forEach(k => a[k] += c[k]); } return a; };
-  const ok = L.filter(p => !p.failed), fails = L.filter(p => p.failed), A = sum(L), B = sum(P), F = sum(fails);
+  const ok = L.filter(p => !p.failed), fails = L.filter(p => p.failed), disp = ok.filter(p => p.status === 'display'), A = sum(L), B = sum(P), F = sum(fails);
   const pct = (a, b) => b ? `${a >= b ? '+' : '−'}${Math.abs(Math.round((a - b) / Math.abs(b) * 100))}% vs ${esc(monthName(pym))}` : '';
   const group = (list, key) => { const mp = new Map(); for (const p of list){ const k = key(p); if (!k) continue; const c = calc(p), e = mp.get(k) || { n: 0, rev: 0, profit: 0, fee: 0, cost: 0 }; e.n += p.failed ? 1 : Math.max(1, num(p.qty) || 1); e.rev += c.price; e.profit += c.profit; e.fee += c.fee; e.cost += c.cost; mp.set(k, e); } return [...mp].sort((a, b) => b[1].rev - a[1].rev || b[1].n - a[1].n || b[1].cost - a[1].cost); };
   const tbl = (head, rows, foot) => rows.length ? `<table><thead><tr>${head.map((h, i) => `<th class="${i ? 'num' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody>${foot ? `<tfoot><tr>${foot.map((c, i) => `<th class="${i ? 'num' : ''}">${c}</th>`).join('')}</tr></tfoot>` : ''}</table>` : '<p style="color:#666">Brak danych w tym miesiącu.</p>';
@@ -3916,6 +3934,7 @@ function reportBuild(ym){
     <div><h2>Najlepsi klienci</h2>${tbl(['Klient', 'Szt.', 'Przychód'], group(ok, p => p.client).slice(0, 8).map(([k, e]) => [esc(k), e.n, zl(e.rev)]))}</div></div>
     ${showCh ? `<h2>Sprzedaż według platformy</h2>${tbl(['Platforma', 'Szt.', 'Przychód', 'Prowizje', 'Zysk'], group(ok, p => chName(p.channel)).map(([k, e]) => [esc(k), e.n, zl(e.rev), zl(e.fee), zl(e.profit)]))}` : ''}
     <div class="rp2"><div><h2>Nieudane wydruki</h2>${tbl(['Powód', 'Ile', 'Strata'], group(fails, p => p.failReason || 'Bez powodu').map(([k, e]) => [esc(k), e.n, zl(e.cost)]))}</div>
+    ${disp.length ? `<div><h2>Wydruki wystawowe i próbki</h2>${tbl(['Wydruk', 'Szt.', 'Koszt'], group(disp, p => p.name).map(([k, e]) => [esc(k), e.n, zl(e.cost)]), ['Razem', disp.reduce((a, p) => a + Math.max(1, num(p.qty) || 1), 0), zl(disp.reduce((a, p) => a + calc(p).cost, 0))])}</div>` : ''}
     <div><h2>Filament według typu</h2>${tbl(['Typ', 'Zużycie'], [...byType].sort((a, b) => b[1] - a[1]).map(([k, g]) => [esc(k), grams(g)]))}</div></div>
     ${unpaid.length ? `<h2>Czeka na zapłatę</h2>${tbl(['Zlecenie', 'Klient', 'Kwota'], unpaid.map(p => [esc(p.name), esc(p.client || '—'), zl(calc(p).price)]), ['Razem', '', zl(unpaid.reduce((a, p) => a + calc(p).price, 0))])}` : ''}
     <h2>Wszystkie zlecenia</h2>${tbl(['Data · zlecenie', 'Klient', 'Cena', 'Koszt', 'Zysk'], L.map(p => { const c = calc(p); return [`${fmtDate(p.date)} · ${esc(p.name)}${p.qty > 1 ? ' ×' + p.qty : ''}${p.failed ? ' <i>(nieudany)</i>' : ''}`, esc(p.client || '—'), zl(c.price), zl(c.cost), zl(c.profit)]; }), L.length ? ['Razem', '', zl(A.rev), zl(A.cost), zl(A.profit)] : null)}
@@ -4161,7 +4180,7 @@ async function openLive(id){
 var REPORT_CSS = 'body{font:13px/1.5 system-ui,sans-serif;color:#000;max-width:860px;margin:0 auto;padding:10mm}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border-bottom:1px solid #ccc;padding:6px 8px;text-align:left}.num{text-align:right}h2{font-size:15px;margin:22px 0 2px}.rp2{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media print{body{padding:0}h2{page-break-after:avoid}tr{page-break-inside:avoid}}';
 async function openReport(){
   const d = new Date(), def = (d.getDate() <= 7 ? isoDate(new Date(d.getFullYear(), d.getMonth() - 1, 1)) : today()).slice(0, 7), ms = [...new Set([today().slice(0, 7), def, ...months()])].sort().reverse(), pdf = !!NATIVE?.savePdf;
-  const v = await ask('Raport miesięczny', `<label class="f">Miesiąc<select id="rpM">${ms.map(m => `<option value="${m}" ${m === def ? 'selected' : ''}>${esc(monthName(m))}</option>`).join('')}</select></label><p class="hint">Przychód, koszty, zysk, najlepsze produkty i klienci, sprzedaż na platformach, nieudane wydruki i lista zleceń.${pdf ? '' : ' „Pobierz plik” zapisze raport, który otworzysz w przeglądarce. PDF zrobisz przez „Drukuj” → „Zapisz jako PDF”.'} CSV otworzysz w Excelu.</p>`,
+  const v = await ask('Raport miesięczny', `<label class="f">Miesiąc<select id="rpM">${ms.map(m => `<option value="${m}" ${m === def ? 'selected' : ''}>${esc(monthName(m))}</option>`).join('')}</select></label><p class="hint">Przychód, koszty, zysk, najlepsze produkty i klienci, sprzedaż na platformach, nieudane i wystawowe wydruki oraz lista zleceń.${pdf ? '' : ' „Pobierz plik” zapisze raport, który otworzysz w przeglądarce. PDF zrobisz przez „Drukuj” → „Zapisz jako PDF”.'} CSV otworzysz w Excelu.</p>`,
     [{ v: '', label: 'Anuluj' }, { v: 'csv', label: 'Pobierz CSV' }, { v: 'file', label: pdf ? 'Pobierz PDF' : 'Pobierz plik' }, { v: 'print', label: 'Drukuj', cls: 'primary' }]);
   if (!v) return; const ym = $('#rpM').value;
   if (v === 'print') report(ym);
@@ -4171,8 +4190,8 @@ async function openReport(){
 }
 function reportCsv(ym){
   const L = db.prints.filter(p => isDone(p) && inR(p, ym + '-01', ym + '-31')).sort((a, b) => (a.date || '').localeCompare(b.date || '')), n2 = v => v.toFixed(2).replace('.', ','), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const head = ['Data', 'Zlecenie', 'Klient', 'Ilość', 'Platforma', 'Przychód', 'Filament', 'Prąd', 'Zużycie drukarki', 'Praca ręczna', 'Prowizja', 'Wysyłka', 'Dodatki', 'Inne koszty', 'Koszt', 'Zysk', 'Nieudany', 'Powód'];
-  const lines = L.map(p => { const c = calc(p); return [p.date, p.name, p.client, p.qty, p.channel ? platById(p.channel)?.name || '' : '', n2(c.price), n2(c.filament), n2(c.electricity), n2(c.wear), n2(c.labor), n2(c.fee), n2(c.ship), n2(c.parts), n2(c.extra), n2(c.cost), n2(c.profit), p.failed ? 'tak' : '', p.failReason || ''].map(q).join(';'); });
+  const head = ['Data', 'Zlecenie', 'Klient', 'Ilość', 'Platforma', 'Przychód', 'Filament', 'Prąd', 'Zużycie drukarki', 'Praca ręczna', 'Prowizja', 'Wysyłka', 'Dodatki', 'Inne koszty', 'Koszt', 'Zysk', 'Nieudany', 'Powód', 'Wystawowy'];
+  const lines = L.map(p => { const c = calc(p); return [p.date, p.name, p.client, p.qty, p.channel ? platById(p.channel)?.name || '' : '', n2(c.price), n2(c.filament), n2(c.electricity), n2(c.wear), n2(c.labor), n2(c.fee), n2(c.ship), n2(c.parts), n2(c.extra), n2(c.cost), n2(c.profit), p.failed ? 'tak' : '', p.failReason || '', p.status === 'display' ? 'tak' : ''].map(q).join(';'); });
   download(`raport-${ym}.csv`, '﻿' + [head.map(q).join(';'), ...lines].join('\r\n'), 'text/csv;charset=utf-8'); toast('Pobrano CSV');
 }
 
