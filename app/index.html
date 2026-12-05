@@ -354,7 +354,11 @@ section > .card + .card{margin-top:16px}
 @keyframes blink{50%{opacity:.3}}
 .upd-hero{display:flex;gap:14px;align-items:center}
 .upd-ic{width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:22px;font-weight:700;flex:none;box-shadow:0 8px 24px rgba(var(--a1),.35)}
-.upd-notes{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;white-space:pre-wrap;max-height:220px;overflow:auto;line-height:1.5}
+.upd-notes{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;max-height:300px;overflow:auto;line-height:1.5}
+.upd-clbtn{margin-top:14px;gap:8px}.upd-clbtn .upd-chev{transition:transform .2s;opacity:.7}.upd-clbtn[aria-expanded=true] .upd-chev{transform:rotate(180deg)}
+.upd-cl+.upd-cl{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.upd-cl h4{font-size:13px;margin:0 0 6px;display:flex;align-items:center;gap:8px}.upd-cl h4 span{font-weight:500;color:var(--muted);font-size:12px}
+.upd-cl ul{margin:0;padding-left:18px}.upd-cl li{margin:3px 0}.upd-cl li b{font-weight:650}
 .progress{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:var(--grad);transition:width .15s}
 @media (max-width:760px){.rc-layout{grid-template-columns:1fr}.paper{margin:0 auto}}
@@ -815,6 +819,29 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 .wr-ctl select{width:auto;min-width:90px}
 .wr-tg{display:flex;align-items:center;gap:8px;font-size:14px;color:#dfe2ef;cursor:pointer}
 @media (max-width:820px){.wr-nav{display:none}.wr-col{padding-top:46px}#wrCanvas{height:min(calc(100dvh - 210px),calc((100vw - 16px) * 16 / 9));border-radius:14px}.wr-x{top:6px;right:8px;width:40px;height:40px;font-size:18px}.wr-ctl{padding:0 8px}}
+/* 1.0.21: odznaki */
+.medal{display:block;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}.medal.off{filter:none;opacity:.55}
+.ach-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-height:62px;margin-bottom:12px}
+.ach-mini{border:0;background:none;padding:0;cursor:pointer;transition:transform .2s var(--spring)}.ach-mini:hover{transform:translateY(-3px) rotate(-4deg)}
+.ach-next{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px}
+.ach-bar{display:block;height:8px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:7px 0 4px}.ach-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#achAll{width:min(920px,calc(100vw - 24px))}
+.ach-g{margin:18px 0 10px;font-size:15px}.ach-g:first-child{margin-top:0}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ach-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 12px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--ink);font:inherit}
+.ach-tile.on{cursor:pointer;background:color-mix(in srgb,var(--accent) 9%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}.ach-tile.on:hover{transform:translateY(-2px)}
+.ach-tile:disabled{cursor:default;color:var(--ink)}
+.ach-tile .n{font-weight:700;font-size:14px;margin-top:6px}.ach-tile .d{font-size:12px;color:var(--muted)}.ach-tile .d.ok{color:var(--green,#34d399);font-weight:600}.ach-tile .ach-bar{width:100%}
+#achDlg{width:min(460px,calc(100vw - 24px));overflow:hidden;text-align:center}
+#achFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ach-box{position:relative;padding:30px 26px 24px}
+.ach-kick{font-weight:700;color:var(--accent);font-size:15px}
+.ach-big{display:grid;place-items:center;margin:14px 0 6px}.ach-big .medal{filter:drop-shadow(0 18px 40px rgba(0,0,0,.4))}
+#achDlg.go .ach-big .medal{animation:achIn .9s var(--spring) both}
+@keyframes achIn{0%{transform:scale(.2) rotate(-200deg);opacity:0}60%{opacity:1}100%{transform:none}}
+#achName{margin:6px 0 4px;font-family:var(--disp);font-size:30px}#achDesc{margin:0 0 4px;color:var(--muted)}#achDate{margin:0 0 18px;font-size:13px}
+.ach-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media (prefers-reduced-motion:reduce){#achDlg.go .ach-big .medal{animation:none}}
 </style>
 </head>
 <body>
@@ -882,6 +909,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
       <div class="card"><h3>Najlepsi klienci <span class="spacer"></span><button class="btn sm ghost" data-goto="clients">Wszyscy</button></h3><div class="list" id="topClients"></div></div>
       <div class="card hidden" id="limitCard"></div>
     </div>
+    <div class="card" id="achCard" style="margin-bottom:16px"></div>
     <div class="g2 dash-extra">
       <div class="card hidden" id="failCard"></div>
       <div class="card hidden" id="prCard"><h3>Drukarki <span class="spacer"></span><span class="muted" style="font-size:12px;font-weight:400">w wybranym okresie</span></h3><div class="tw"><table id="prStats"></table></div></div>
@@ -1221,6 +1249,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
   <div class="dlg-head"><h2 id="updTitle">Dostępna aktualizacja</h2><button class="btn ghost icon" type="button" data-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="dlg-body">
     <div class="upd-hero"><div class="upd-ic">⬆</div><div><b id="updVer"></b><div class="muted" id="updSub" style="font-size:13px"></div></div></div>
+    <button class="btn sm upd-clbtn hidden" type="button" id="updClBtn" aria-expanded="false" aria-controls="updNotes"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span id="updClLbl">Lista zmian</span><span class="upd-chev">▾</span></button>
     <div class="upd-notes hidden" id="updNotes"></div>
     <div class="progress hidden" id="updProg" style="margin-top:14px"><i></i></div>
     <p class="hint" id="updHint">Twoje dane zostają bez zmian – aktualizacja wymienia tylko sam program.</p>
@@ -1282,6 +1311,9 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 </dialog>
 
 <!-- ============ DIALOG: PALETA ============ -->
+<dialog id="achDlg" aria-label="Odznaka"><canvas id="achFx"></canvas><div class="ach-box"><div id="achKick" class="ach-kick"></div><div id="achBig" class="ach-big"></div><h2 id="achName"></h2><p id="achDesc"></p><p id="achDate" class="muted"></p>
+  <div class="ach-btns"><button type="button" class="btn sm" id="achPng">Pobierz obrazek</button><button type="button" class="btn sm" id="achShare">Udostępnij</button><button type="button" class="btn sm ghost" id="achSeeAll">Wszystkie odznaki</button><button type="button" class="btn sm primary" id="achMore">Super!</button></div></div></dialog>
+<dialog id="achAll" aria-label="Odznaki"><div class="dlg-head"><h2>Odznaki <span class="muted" id="achAllCount" style="font-size:15px;font-weight:500"></span></h2><button class="btn ghost icon" type="button" data-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="dlg-body" id="achAllBody"></div></dialog>
 <dialog id="wrDlg" aria-label="Twój rok w druku 3D"><button type="button" id="wrClose" class="wr-x" aria-label="Zamknij">✕</button><div class="wr-col">
   <div class="wr-stage"><button type="button" id="wrPrev" class="wr-nav" aria-label="Poprzedni slajd">‹</button><div class="wr-cv"><canvas id="wrCanvas" width="1080" height="1920" role="img" aria-label="Slajd podsumowania roku"></canvas><div id="wrBars"></div></div><button type="button" id="wrNext" class="wr-nav" aria-label="Następny slajd">›</button></div>
   <div class="wr-ctl"><select id="wrYear" aria-label="Rok"></select><label class="wr-tg"><input type="checkbox" id="wrMoney" checked> Pokaż kwoty</label><button type="button" id="wrPause" class="btn sm" title="Pauza">❚❚</button><button type="button" id="wrPng" class="btn sm">Pobierz obrazek</button><button type="button" id="wrAll" class="btn sm">Pobierz wszystkie</button><button type="button" id="wrShare" class="btn sm primary">Udostępnij</button></div>
@@ -1672,6 +1704,7 @@ function renderDashboard(){
   if (DONATE_URL && db.prints.length >= 25 && !donHidden)
     al.push(['love', `Masz już <b>${db.prints.length}</b> wydruków w programie 🎉 wydrukowo.pl jest darmowe – jeśli Ci pomaga, możesz wesprzeć jego rozwój.`,
       `<a class="btn sm primary" href="${esc(DONATE_URL)}" target="_blank" rel="noopener" data-act="donateHide"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Wesprzyj</a><button class="btn sm ghost" data-act="donateHide">Nie pokazuj</button>`]);
+  renderAch();
   $('#alerts').innerHTML = al.map(([k, m, b], i) => `<div class="alert ${k}" style="--i:${i}"><div class="dot"></div><span>${m}</span>${b || ''}</div>`).join('');
 
   // wykres 12 miesięcy
@@ -2860,6 +2893,8 @@ document.addEventListener('click', e => {
     case 'sell': sellDisplay(id); break;
     case 'report': openReport(); break;
     case 'wrapped': openWrapped(+b.dataset.y || 0); break;
+    case 'achAll': achOpenAll(); break;
+    case 'achShow': achShow(b.dataset.id, false); break;
     case 'wrappedNo': try { localStorage.setItem('wydrukowo-wrapped', 'no' + b.dataset.y); } catch {} renderDashboard(); break;
     case 'addPlat': addPlat(b.dataset.name || ''); break;
     case 'delPlat': delPlat(id); break;
@@ -2903,13 +2938,27 @@ function updStatusText(){
     : s.type === 'none' ? 'Masz najnowszą wersję'
     : s.type === 'error' ? 'Nie udało się sprawdzić aktualizacji (brak internetu?)' : '';
 }
+// lista zmian: każda wersja nowsza od zainstalowanej, zdania jako punkty
+function updItems(note){
+  return String(note || '').split(/\n+/).flatMap(l => l.replace(/^[•*-]\s*/, '').split(/(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ0-9„])/)).map(x => x.trim()).filter(Boolean);
+}
+function updChangelog(s){
+  const L = (s.changelog && s.changelog.length ? s.changelog : (s.notes ? [{ version: s.version, note: s.notes }] : [])).filter(x => x.note);
+  const btn = $('#updClBtn'), box = $('#updNotes');
+  btn.classList.toggle('hidden', !L.length);
+  if (!L.length){ box.classList.add('hidden'); return; }
+  $('#updClLbl').textContent = L.length > 1 ? `Lista zmian (${L.length} ${L.length < 5 ? 'wersje' : 'wersji'})` : 'Lista zmian';
+  box.innerHTML = L.map(x => `<div class="upd-cl"><h4>Wersja ${esc(x.version || '')}${x.version === s.version && L.length > 1 ? ' <span>najnowsza</span>' : ''}</h4><ul>${updItems(x.note).map(it => { const m = it.match(/^([^:]{2,40}):\s+(.+)$/); return '<li>' + (m ? '<b>' + esc(m[1]) + ':</b> ' + esc(m[2]) : esc(it)) + '</li>'; }).join('')}</ul></div>`).join('');
+  const open = btn.getAttribute('aria-expanded') === 'true'; box.classList.toggle('hidden', !open);
+}
+$('#updClBtn').addEventListener('click', () => { const b = $('#updClBtn'), open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); $('#updNotes').classList.toggle('hidden', !open); });
 function updOpen(){
   const s = updLast, d = $('#updDlg'), go = $('#updGo'), prog = $('#updProg');
   const cur = UPD.state().current;
   $('#updTitle').textContent = s.type === 'ready' ? 'Aktualizacja gotowa' : 'Dostępna nowa wersja';
   $('#updVer').textContent = 'wydrukowo.pl ' + (s.version || updLast.version || '');
   $('#updSub').textContent = s.type === 'ready' ? 'Pobrana i gotowa do instalacji' : `Masz teraz wersję ${cur}`;
-  if (s.notes){ $('#updNotes').textContent = s.notes; $('#updNotes').classList.remove('hidden'); }
+  updChangelog(s);
   prog.classList.toggle('hidden', s.type !== 'progress');
   if (s.type === 'progress') prog.querySelector('i').style.width = (s.percent || 0) + '%';
   go.disabled = s.type === 'progress';
@@ -3226,6 +3275,137 @@ $('#wrCanvas').addEventListener('pointerleave', () => { if (WR.down){ if (!WR.do
 window.wydrukowoWrapped = { WR, wrGo, wrPause, wrBlob, wrMoney, openWrapped };   // do testów automatycznych
 $('#wrDlg').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { wrGo(WR.i + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { wrGo(WR.i - 1); e.preventDefault(); } else if (e.key === ' ' && e.target.tagName !== 'SELECT') { wrPause(!WR.pausedAt); e.preventDefault(); } });
 
+/* =====================================================================
+   1.0.21: ODZNAKI – osiągnięcia za wydruki, filament, czas, zysk, klientów i wyzwania
+   Zdobyte zapisują się w ustawieniach (synchronizują się z chmurą); nowa odznaka = gratulacje + obrazek do udostępnienia.
+   ===================================================================== */
+// [id, grupa, nazwa, opis, napis na medalu, poziom 1–4, miara, próg, jednostka, kwoty?]
+const ACH = [
+  ['w1', 'Wydruki', 'Pierwszy wydruk', 'Wpisz i wykonaj pierwszy wydruk', '1', 1, S => S.jobs, 1, ''],
+  ['w10', 'Wydruki', 'Rozgrzewka', '10 wykonanych wydruków', '10', 1, S => S.jobs, 10, ''],
+  ['w50', 'Wydruki', 'Na rozpędzie', '50 wykonanych wydruków', '50', 2, S => S.jobs, 50, ''],
+  ['w100', 'Wydruki', 'Setka', '100 wykonanych wydruków', '100', 3, S => S.jobs, 100, ''],
+  ['w250', 'Wydruki', 'Mała fabryka', '250 wykonanych wydruków', '250', 3, S => S.jobs, 250, ''],
+  ['w500', 'Wydruki', 'Fabryka', '500 wykonanych wydruków', '500', 4, S => S.jobs, 500, ''],
+  ['w1000', 'Wydruki', 'Legenda dyszy', '1000 wykonanych wydruków', '1000', 4, S => S.jobs, 1000, ''],
+  ['f1', 'Filament', 'Pierwszy kilogram', 'Zużyj 1 kg filamentu', '1 kg', 1, S => S.kg, 1, 'kg'],
+  ['f5', 'Filament', 'Pięć szpul', 'Zużyj 5 kg filamentu', '5 kg', 2, S => S.kg, 5, 'kg'],
+  ['f10', 'Filament', 'Dziesięć kilo', 'Zużyj 10 kg filamentu', '10 kg', 3, S => S.kg, 10, 'kg'],
+  ['f25', 'Filament', 'Pożeracz filamentu', 'Zużyj 25 kg filamentu', '25 kg', 4, S => S.kg, 25, 'kg'],
+  ['h24', 'Czas druku', 'Doba na stole', '24 godziny druku', '24 h', 1, S => S.h, 24, 'h'],
+  ['h100', 'Czas druku', 'Sto godzin', '100 godzin druku', '100 h', 2, S => S.h, 100, 'h'],
+  ['h500', 'Czas druku', 'Maszynownia', '500 godzin druku', '500 h', 3, S => S.h, 500, 'h'],
+  ['h1000', 'Czas druku', 'Tysiąc godzin', '1000 godzin druku', '1000 h', 4, S => S.h, 1000, 'h'],
+  ['z100', 'Zysk', 'Pierwsza stówa', '100 zł zysku na czysto', '100 zł', 1, S => S.profit, 100, 'zł', 1],
+  ['z1000', 'Zysk', 'Pierwszy tysiąc', '1000 zł zysku na czysto', '1 tys.', 2, S => S.profit, 1000, 'zł', 1],
+  ['z5000', 'Zysk', 'Pięć tysięcy', '5000 zł zysku na czysto', '5 tys.', 3, S => S.profit, 5000, 'zł', 1],
+  ['z10000', 'Zysk', 'Dziesięć tysięcy', '10 000 zł zysku na czysto', '10 tys.', 4, S => S.profit, 10000, 'zł', 1],
+  ['zm', 'Zysk', 'Złota marża', 'Średnia marża co najmniej 60% przy 1000 zł przychodu', '60%', 3, S => S.rev >= 1000 ? S.margin : 0, 60, '%', 1],
+  ['k1', 'Klienci', 'Pierwszy klient', 'Wydruk dla pierwszego klienta', '1', 1, S => S.clients, 1, ''],
+  ['k10', 'Klienci', 'Dziesięciu klientów', 'Wydruki dla 10 różnych klientów', '10', 2, S => S.clients, 10, ''],
+  ['k25', 'Klienci', 'Ulubieniec klientów', 'Wydruki dla 25 różnych klientów', '25', 3, S => S.clients, 25, ''],
+  ['kw', 'Klienci', 'Wierny klient', 'Jeden klient zamówił co najmniej 5 razy', '×5', 2, S => S.loyal, 5, ''],
+  ['c5', 'Wyzwania', 'Paleta barw', 'Drukuj w 5 różnych kolorach', '5', 2, S => S.colors, 5, ''],
+  ['c10', 'Wyzwania', 'Tęcza', 'Drukuj w 10 różnych kolorach', '10', 3, S => S.colors, 10, ''],
+  ['m12', 'Wyzwania', 'Maraton', 'Jeden wydruk trwający co najmniej 12 godzin', '12 h', 2, S => S.maxH, 12, 'h'],
+  ['m24', 'Wyzwania', 'Ultramaraton', 'Jeden wydruk trwający co najmniej 24 godziny', '24 h', 3, S => S.maxH, 24, 'h'],
+  ['q20', 'Wyzwania', 'Hurtownik', 'Jedno zlecenie na co najmniej 20 sztuk', '×20', 2, S => S.maxQ, 20, ''],
+  ['s25', 'Wyzwania', 'Bez spaghetti', '25 udanych wydruków z rzędu', '25', 3, S => S.streak, 25, ''],
+  ['p3', 'Wyzwania', 'Farma drukarek', 'Dodaj 3 drukarki w ustawieniach', '3', 2, S => S.printers, 3, ''],
+  ['oops', 'Wyzwania', 'Pierwsze spaghetti', 'Pierwszy nieudany wydruk. Zdarza się najlepszym', 'Oops', 1, S => S.fails, 1, ''],
+  ['wy', 'Wyzwania', 'Na wystawę', 'Pierwszy wydruk wystawowy lub próbka', 'Wyst.', 1, S => S.display, 1, ''],
+  ['wc', 'Wyzwania', 'Pierwsza wycena', 'Przygotuj pierwszą wycenę dla klienta', 'Wyc.', 1, S => S.quotes, 1, ''],
+  ['bk', 'Wyzwania', 'Bezpiecznik', 'Pobierz kopię zapasową danych', 'Kopia', 1, S => S.backup, 1, ''],
+].map(([id, g, name, desc, s, t, v, goal, u, money]) => ({ id, g, name, desc, s, t, v, goal, u, money: !!money }));
+const ACH_TIER = [null, ['#f6c08f', '#a8642f', 'Brąz'], ['#f1f4fa', '#8d97a8', 'Srebro'], ['#ffe27a', '#c98a12', 'Złoto'], ['#c3adff', '#22d3ee', 'Legenda']];
+const achList = () => ACH.filter(b => !(b.money && isHelper()));
+let achQ = [], achCur = null;
+
+function achStats(){
+  const L = db.prints.filter(isDone), ok = L.filter(p => !p.failed); let g = 0, mins = 0, profit = 0, rev = 0, maxH = 0, maxQ = 0;
+  for (const p of L){ const c = calc(p); g += c.usedG; mins += c.minutesTotal; profit += c.profit; if (!p.failed){ rev += c.price; maxH = Math.max(maxH, c.h); maxQ = Math.max(maxQ, Math.round(num(p.qty))); } }
+  const cl = {}; for (const p of ok){ const k = String(p.client || '').trim().toLowerCase(); if (k) cl[k] = (cl[k] || 0) + 1; }
+  const cols = new Set(); for (const p of ok) for (const m of matsOf(p)){ const f = filById(m.filamentId); if (f && f.colorHex) cols.add(String(f.colorHex).toLowerCase()); }
+  let streak = 0, run = 0; for (const p of [...L].sort((a, b) => (a.date || '').localeCompare(b.date || '') || num(a.created) - num(b.created))){ run = p.failed ? 0 : run + 1; streak = Math.max(streak, run); }
+  return { jobs: ok.length, kg: g / 1000, h: mins / 60, profit, rev, margin: rev > 0 ? profit / rev * 100 : 0, clients: Object.keys(cl).length, loyal: Math.max(0, ...Object.values(cl)), colors: cols.size,
+    maxH, maxQ, streak, fails: L.length - ok.length, display: ok.filter(p => p.status === 'display').length, quotes: (db.quotes || []).length, printers: (db.printers || []).length, backup: db.lastBackup ? 1 : 0 };
+}
+const achGot = () => (db.settings.ach && typeof db.settings.ach === 'object') ? db.settings.ach : {};
+const achFmt = (b, v) => b.u === 'zł' ? zl0(v) : b.u === 'kg' ? (Math.floor(v * 10) / 10).toLocaleString('pl-PL') + ' kg' : b.u === 'h' ? Math.floor(v).toLocaleString('pl-PL') + ' h' : b.u === '%' ? Math.round(v) + '%' : Math.floor(v).toLocaleString('pl-PL');
+const achPl = (n, one, few, many) => { n = Math.abs(n); if (n === 1) return one; const d = n % 10, dd = n % 100; return d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? few : many; };
+// medal: sześciokąt z warstwami jak w wydruku
+function achMedal(b, on, sz = 64){
+  const [c1, c2] = on ? ACH_TIER[b.t] : ['#4b5066', '#262a38'], P = r => Array.from({ length: 6 }, (_, k) => { const a = (k * 60 - 90) * Math.PI / 180; return (50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1); }).join(' ');
+  const gid = 'ag' + b.id + (on ? 1 : 0) + Math.random().toString(36).slice(2, 6), cid = 'ac' + gid, fs = b.s.length <= 2 ? 34 : b.s.length <= 4 ? 25 : 20;
+  let lines = ''; for (let y = 14; y < 92; y += 7) lines += `<rect x="0" y="${y}" width="100" height="2.2" fill="rgba(0,0,0,.10)"/>`;
+  return `<svg class="medal${on ? '' : ' off'}" width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><clipPath id="${cid}"><polygon points="${P(46)}"/></clipPath></defs>`
+    + `<polygon points="${P(46)}" fill="url(#${gid})"/><g clip-path="url(#${cid})">${lines}<path d="M0 0H100V38Q50 26 0 46Z" fill="rgba(255,255,255,.22)"/></g><polygon points="${P(38)}" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>`
+    + `<text x="50" y="${50 + fs * .36}" text-anchor="middle" font-family="Saira,Bahnschrift,sans-serif" font-weight="900" font-size="${fs}" fill="${on ? (b.t === 4 ? '#10122a' : '#22170a') : '#8f95ab'}">${esc(b.s)}</text></svg>`;
+}
+// sprawdzanie – wywoływane przy każdym odświeżeniu widoku
+function achCheck(){
+  if (isHelper()) return; const S = achStats(), got = ACH.filter(b => b.v(S) >= b.goal).map(b => b.id), st = db.settings;
+  if (!st.ach || typeof st.ach !== 'object'){   // pierwsze uruchomienie: zaliczamy po cichu to, co już zdobyte
+    st.ach = {}; got.forEach(id => st.ach[id] = today()); save();
+    if (got.length >= 2) setTimeout(() => toast(`Masz już ${got.length} ${achPl(got.length, 'odznakę', 'odznaki', 'odznak')} za dotychczasowe wydruki 🏅`, { label: 'Pokaż', fn: achOpenAll }), 1800);
+    return; }
+  const fresh = got.filter(id => !st.ach[id]); if (!fresh.length) return;
+  fresh.forEach(id => st.ach[id] = today()); save(); achQ.push(...fresh); achFlush();
+}
+function achFlush(){ if (!achQ.length || $('#achDlg').open) return; if ($$('dialog[open]').length){ setTimeout(achFlush, 1500); return; } achShow(achQ.shift(), true); }
+function achShow(id, fresh){
+  const b = ACH.find(x => x.id === id); if (!b) return; achCur = b; const d = achGot()[id];
+  $('#achBig').innerHTML = achMedal(b, true, 200); $('#achKick').textContent = fresh ? 'Nowa odznaka!' : ACH_TIER[b.t][2];
+  $('#achName').textContent = b.name; $('#achDesc').textContent = b.desc; $('#achDate').textContent = d ? 'Zdobyta ' + fmtDate(d) : '';
+  $('#achMore').textContent = achQ.length ? `Dalej (${achQ.length})` : 'Super!'; $('#achShare').classList.toggle('hidden', !navigator.canShare);
+  const dlg = $('#achDlg'); dlg.classList.remove('go'); if (!dlg.open) dlg.showModal(); void dlg.offsetWidth; dlg.classList.add('go'); if (fresh && !calm()) achConfetti();
+}
+function achConfetti(){ const cv = $('#achFx'), ctx = cv.getContext('2d'), W = cv.width = cv.offsetWidth * 2, H = cv.height = cv.offsetHeight * 2, C = ['#9b7bff', '#22d3ee', '#c6f432', '#ff3d7f', '#ffd60a', '#fff'];
+  const P = Array.from({ length: 140 }, () => ({ x: W / 2, y: H * .42, vx: (Math.random() - .5) * 26, vy: -Math.random() * 24 - 6, r: 5 + Math.random() * 7, c: C[Math.random() * C.length | 0], a: Math.random() * 6, s: (Math.random() - .5) * .4 })); const t0 = performance.now();
+  const tick = now => { const k = (now - t0) / 1000; ctx.clearRect(0, 0, W, H); if (k > 2.6 || !$('#achDlg').open) return; for (const p of P){ p.vy += .7; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.a += p.s;
+    ctx.save(); ctx.globalAlpha = Math.max(0, 1 - k / 2.6); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore(); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+// obrazek 1080×1350 do posta
+function achBlob(b){ const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const ctx = c.getContext('2d'), [c1, c2] = ACH_TIER[b.t];
+  const g = ctx.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#120f2a'); g.addColorStop(1, '#05070f'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+  const r = ctx.createRadialGradient(540, 560, 0, 540, 560, 620); r.addColorStop(0, c1 + '66'); r.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = r; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = 'rgba(255,255,255,.035)'; for (let y = 0; y < 1350; y += 12) ctx.fillRect(0, y, 1080, 3);
+  ctx.save(); ctx.translate(540, 560); ctx.strokeStyle = c1 + '55'; ctx.lineWidth = 6; for (let i = 0; i < 24; i++){ ctx.rotate(Math.PI / 12); ctx.beginPath(); ctx.moveTo(0, 300); ctx.lineTo(0, 420); ctx.stroke(); } ctx.restore();
+  const hex = rr => { ctx.beginPath(); for (let k = 0; k < 6; k++){ const a = (k * 60 - 90) * Math.PI / 180; ctx.lineTo(540 + rr * Math.cos(a), 560 + rr * Math.sin(a)); } ctx.closePath(); };
+  const mg = ctx.createLinearGradient(340, 360, 740, 760); mg.addColorStop(0, c1); mg.addColorStop(1, c2); ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 60; hex(250); ctx.fillStyle = mg; ctx.fill(); ctx.restore();
+  ctx.save(); hex(250); ctx.clip(); ctx.fillStyle = 'rgba(0,0,0,.1)'; for (let y = 300; y < 820; y += 30) ctx.fillRect(0, y, 1080, 9); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1080, 0); ctx.lineTo(1080, 470); ctx.quadraticCurveTo(540, 420, 0, 560); ctx.fill(); ctx.restore();
+  hex(205); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 8; ctx.stroke();
+  let fs = b.s.length <= 2 ? 190 : b.s.length <= 4 ? 140 : 110; ctx.font = `900 ${fs}px "Saira","Bahnschrift",sans-serif`; while (ctx.measureText(b.s).width > 330 && fs > 60){ fs -= 8; ctx.font = `900 ${fs}px "Saira","Bahnschrift",sans-serif`; }
+  ctx.fillStyle = b.t === 4 ? '#10122a' : '#22170a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(b.s, 540, 570);
+  ctx.font = '700 40px "Segoe UI",system-ui,sans-serif'; ctx.fillStyle = c1; ctx.fillText('Nowa odznaka · ' + ACH_TIER[b.t][2], 540, 120);
+  ctx.font = '900 96px "Saira","Bahnschrift",sans-serif'; ctx.fillStyle = '#fff'; let nf = 96; while (ctx.measureText(b.name).width > 960 && nf > 50){ nf -= 6; ctx.font = `900 ${nf}px "Saira","Bahnschrift",sans-serif`; } ctx.fillText(b.name, 540, 940);
+  ctx.font = '600 40px "Segoe UI",system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.fillText(b.desc.length > 52 ? b.desc.slice(0, 50) + '…' : b.desc, 540, 1030);
+  ctx.font = '800 44px "Saira","Bahnschrift",sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText('wydrukowo.pl', 540, 1240); ctx.font = '500 28px "Segoe UI",system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('darmowy program dla pracowni druku 3D', 540, 1290);
+  return new Promise(res => c.toBlob(res, 'image/png')); }
+// karta na pulpicie
+function renderAch(){
+  const el = $('#achCard'); if (!el) return; const L = achList(), G = achGot(), S = achStats(), got = L.filter(b => G[b.id]);
+  const recent = got.sort((a, b) => (G[b.id] || '').localeCompare(G[a.id] || '') || b.t - a.t).slice(0, 5);
+  const next = L.filter(b => !G[b.id]).map(b => ({ b, p: Math.min(.999, b.v(S) / b.goal) })).sort((x, y) => y.p - x.p || x.b.t - y.b.t)[0];
+  el.classList.toggle('hidden', isHelper() && !got.length);
+  el.innerHTML = `<h3>Odznaki <span class="muted" style="font-weight:500;font-size:13px">${got.length} z ${L.length}</span><span class="spacer"></span><button class="btn sm ghost" data-act="achAll">Wszystkie</button></h3>
+    <div class="ach-row">${recent.length ? recent.map(b => `<button class="ach-mini" data-act="achShow" data-id="${b.id}" title="${esc(b.name)}">${achMedal(b, true, 58)}</button>`).join('') : '<span class="muted">Pierwszą odznakę dostaniesz za pierwszy wykonany wydruk.</span>'}</div>
+    ${next ? `<div class="ach-next">${achMedal(next.b, false, 44)}<div style="flex:1;min-width:0"><div><b>Następna: ${esc(next.b.name)}</b> <span class="muted">${esc(next.b.desc)}</span></div><div class="ach-bar"><i style="width:${Math.round(next.p * 100)}%"></i></div><div class="muted" style="font-size:12px">${achFmt(next.b, next.b.v(S))} z ${achFmt(next.b, next.b.goal)}</div></div></div>` : '<div class="muted">Masz wszystkie odznaki. Legenda! 🏆</div>'}`;
+}
+function achOpenAll(){
+  const L = achList(), G = achGot(), S = achStats(), groups = [...new Set(L.map(b => b.g))];
+  $('#achAllCount').textContent = `${L.filter(b => G[b.id]).length} z ${L.length}`;
+  $('#achAllBody').innerHTML = groups.map(g => `<h4 class="ach-g">${esc(g)}</h4><div class="ach-grid">${L.filter(b => b.g === g).map(b => { const on = !!G[b.id], p = Math.min(1, b.v(S) / b.goal);
+    return `<button class="ach-tile${on ? ' on' : ''}" ${on ? `data-act="achShow" data-id="${b.id}"` : 'disabled'}>${achMedal(b, on, 64)}<span class="n">${esc(b.name)}</span><span class="d">${esc(b.desc)}</span>${on ? `<span class="d ok">✓ ${fmtDate(G[b.id])}</span>` : `<span class="ach-bar"><i style="width:${Math.round(p * 100)}%"></i></span><span class="d">${achFmt(b, b.v(S))} z ${achFmt(b, b.goal)}</span>`}</button>`; }).join('')}</div>`).join('');
+  if (!$('#achAll').open) $('#achAll').showModal();
+}
+$('#achMore').addEventListener('click', () => { if (achQ.length) achShow(achQ.shift(), true); else $('#achDlg').close(); });
+$('#achSeeAll').addEventListener('click', () => { $('#achDlg').close(); achOpenAll(); });
+$('#achPng').addEventListener('click', async () => { if (!achCur) return; const b = await achBlob(achCur), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `odznaka-${achCur.id}.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Pobrano obrazek odznaki'); });
+$('#achShare').addEventListener('click', async () => { if (!achCur) return; try { const files = [new File([await achBlob(achCur)], `odznaka-${achCur.id}.png`, { type: 'image/png' })];
+  if (navigator.canShare?.({ files })) await navigator.share({ files, title: 'Nowa odznaka: ' + achCur.name, text: `Nowa odznaka „${achCur.name}” w wydrukowo.pl ${SITE_URL}` }); else toast('Ten system nie pozwala udostępniać obrazków – użyj „Pobierz obrazek”'); } catch (e){ if (e.name !== 'AbortError') toast('Nie udało się udostępnić'); } });
+$('#achDlg').addEventListener('close', () => setTimeout(achFlush, 400));
+window.wydrukowoAch = { ACH, achStats, achCheck, achShow, achOpenAll, achBlob, achQ };   // do testów automatycznych
+
 /* ======================= PALETA POLECEŃ ======================= */
 let cmdItems = [], cmdSel = 0;
 function openCmd(){ $('#cmdInput').value = ''; renderCmd(); $('#cmdDlg').showModal(); $('#cmdInput').focus(); }
@@ -3237,7 +3417,7 @@ function renderCmd(){
     ['users', 'Klienci', () => go('clients')], ['spool', 'Filamenty', () => go('filaments')], ['calc', 'Kalkulator wyceny', () => go('calc')], ['gear', 'Ustawienia', () => go('settings')], ['user', 'Profil i konto', () => go('profile')],
     ['plus', 'Nowy filament', () => openCat('fil')], ['plus', 'Nowy klient', () => openClient(null)], ['wallet', 'Pokaż niezapłacone', () => { go('prints'); $('#pStatus').value = 'unpaid'; renderPrints(); }],
     ['shield', 'Pobierz kopię zapasową', backup], ['moon', 'Przełącz motyw jasny / ciemny', toggleTheme],
-    ['clock', 'Historia zmian', () => histOpen()], ['chart', 'Twój rok w druku 3D (podsumowanie roku)', () => openWrapped()],
+    ['clock', 'Historia zmian', () => histOpen()], ['chart', 'Twój rok w druku 3D (podsumowanie roku)', () => openWrapped()], ['target', 'Odznaki', () => achOpenAll()],
   ].filter(a => !isHelper() || ['Zlecenia (tablica)', 'Filamenty', 'Profil i konto', 'Przełącz motyw jasny / ciemny'].includes(a[1])).filter(a => !q || a[1].toLowerCase().includes(q)).map(a => ({ g: 'Akcje', ico: a[0], t: a[1], fn: a[2] }));
   const prints = q ? db.prints.filter(p => [p.name, p.client, p.notes].join(' ').toLowerCase().includes(q)).slice(0, 8)
     .map(p => ({ g: 'Wydruki', ico: 'cube', t: p.name, sub: `${p.client || '—'} · ${fmtDate(p.date)}`, fn: () => openPrint(p.id) })) : [];
@@ -3278,7 +3458,7 @@ function renderView(){
 }
 function renderAll(){
   $('#clientList').innerHTML = clientStats().map(c => c.name).sort((a, b) => a.localeCompare(b, 'pl')).map(c => `<option value="${esc(c)}">`).join('');
-  fillFilSelects(); renderBadges(); renderView();
+  fillFilSelects(); renderBadges(); renderView(); achCheck();
 }
 
 /* =====================================================================
