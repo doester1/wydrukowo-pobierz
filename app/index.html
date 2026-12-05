@@ -797,6 +797,24 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 [data-palette=xmas] .brand .logo::after{content:"";position:absolute;width:30px;height:26px;top:-16px;left:-12px;transform:scaleX(-1) rotate(20deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'%3E%3Cpath d='M3 20C6 10 12 3 20 4c4 .5 6 4 6 9l-3 1c-1-4-3-6-6-6-5 0-8 6-9 12z' fill='%23d42f3f'/%3E%3Crect x='1' y='18' width='22' height='6' rx='3' fill='%23fff'/%3E%3Ccircle cx='25' cy='15' r='3.4' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 @media (prefers-reduced-motion:reduce){#xLights .b{animation:none}}
 @media print{#snow,#xLights{display:none!important}}
+/* 1.0.20: Twój rok w druku 3D */
+#wrDlg{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:rgba(4,5,10,.95);box-shadow:none;color:#fff}
+#wrDlg[open]{display:flex;align-items:center;justify-content:center;animation:fade .25s}
+#wrDlg::backdrop{background:rgba(4,5,10,.8)}
+.wr-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wr-stage{display:flex;align-items:center;gap:22px}
+.wr-cv{position:relative;line-height:0}
+#wrCanvas{height:min(calc(100vh - 130px),calc((100vw - 190px) * 16 / 9));aspect-ratio:9/16;width:auto;border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.6);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#wrBars{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:6px;pointer-events:none}
+#wrBars i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+#wrBars b{display:block;height:100%;width:0;background:#fff}
+.wr-nav{width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:34px;line-height:1;cursor:pointer}
+.wr-nav:hover{background:rgba(255,255,255,.22)}
+.wr-x{position:fixed;top:16px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.wr-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.wr-ctl select{width:auto;min-width:90px}
+.wr-tg{display:flex;align-items:center;gap:8px;font-size:14px;color:#dfe2ef;cursor:pointer}
+@media (max-width:820px){.wr-nav{display:none}.wr-col{padding-top:46px}#wrCanvas{height:min(calc(100dvh - 210px),calc((100vw - 16px) * 16 / 9));border-radius:14px}.wr-x{top:6px;right:8px;width:40px;height:40px;font-size:18px}.wr-ctl{padding:0 8px}}
 </style>
 </head>
 <body>
@@ -848,7 +866,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
       <div class="hero-l">
         <div class="hero-top"><div style="flex:1;min-width:180px"><div id="greet"></div><div class="muted" style="font-size:14px" id="todayStr"></div></div>
           <div class="seg" id="dashPeriod"><button data-p="month">Miesiąc</button><button data-p="30d">30 dni</button><button data-p="year">Rok</button><button data-p="all">Wszystko</button></div>
-          <button class="btn sm" type="button" data-act="report" title="Raport miesięczny do wydruku lub PDF"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Raport</button></div>
+          <button class="btn sm" type="button" data-act="report" title="Raport miesięczny do wydruku lub PDF"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Raport</button><button class="btn sm" type="button" data-act="wrapped" title="Podsumowanie roku – slajdy do udostępnienia"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Twój rok</button></div>
         <div class="kpis" id="kpis"></div>
       </div>
       <div class="hero-r"><div id="vase"></div><div id="goal"></div></div>
@@ -1264,6 +1282,10 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 </dialog>
 
 <!-- ============ DIALOG: PALETA ============ -->
+<dialog id="wrDlg" aria-label="Twój rok w druku 3D"><button type="button" id="wrClose" class="wr-x" aria-label="Zamknij">✕</button><div class="wr-col">
+  <div class="wr-stage"><button type="button" id="wrPrev" class="wr-nav" aria-label="Poprzedni slajd">‹</button><div class="wr-cv"><canvas id="wrCanvas" width="1080" height="1920" role="img" aria-label="Slajd podsumowania roku"></canvas><div id="wrBars"></div></div><button type="button" id="wrNext" class="wr-nav" aria-label="Następny slajd">›</button></div>
+  <div class="wr-ctl"><select id="wrYear" aria-label="Rok"></select><label class="wr-tg"><input type="checkbox" id="wrMoney" checked> Pokaż kwoty</label><button type="button" id="wrPause" class="btn sm" title="Pauza">❚❚</button><button type="button" id="wrPng" class="btn sm">Pobierz obrazek</button><button type="button" id="wrAll" class="btn sm">Pobierz wszystkie</button><button type="button" id="wrShare" class="btn sm primary">Udostępnij</button></div>
+</div></dialog>
 <dialog id="cmdDlg"><input id="cmdInput" placeholder="Wpisz, czego szukasz albo co chcesz zrobić…" autocomplete="off"><div id="cmdList"></div></dialog>
 
 <datalist id="clientList"></datalist>
@@ -1642,6 +1664,9 @@ function renderDashboard(){
   { const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), yr = md >= 1201 ? d.getFullYear() : d.getFullYear() - 1; let seen = ''; try { seen = localStorage.getItem('wydrukowo-xmas') || ''; } catch {}
     if ((md >= 1201 || md <= 106) && palOf() !== 'xmas' && seen !== 'ask' + yr) al.push(['xmas', 'Święta za pasem 🎄 Włączyć świąteczny wygląd programu? Wyłączysz go w Ustawieniach → Wygląd.', `<button class="btn sm primary" data-act="xmasOn" data-y="${yr}">Włącz</button><button class="btn sm ghost" data-act="xmasNo" data-y="${yr}">Nie, dziękuję</button>`]);
     else if (md > 107 && md < 1201 && palOf() === 'xmas' && seen !== 'back' + yr) al.push(['xmas', 'Święta minęły. Wrócić do zwykłego wyglądu programu?', `<button class="btn sm primary" data-act="xmasOff" data-y="${yr}">Wróć do zwykłego</button><button class="btn sm ghost" data-act="xmasKeep" data-y="${yr}">Zostaw świąteczny</button>`]); }
+  { const d = new Date(), mo = d.getMonth(), yr = mo === 0 ? d.getFullYear() - 1 : d.getFullYear(); let seen = ''; try { seen = localStorage.getItem('wydrukowo-wrapped') || ''; } catch {}
+    if ((mo === 11 || mo === 0) && !isHelper() && seen !== 'seen' + yr && seen !== 'no' + yr && db.prints.filter(p => isDone(p) && (p.date || '').startsWith(String(yr))).length >= 3)
+      al.push(['love', `<b>Twój rok ${yr} w druku 3D</b> jest gotowy 🎉 Zobacz podsumowanie i pochwal się nim w sieci.`, `<button class="btn sm primary" data-act="wrapped" data-y="${yr}">Zobacz</button><button class="btn sm ghost" data-act="wrappedNo" data-y="${yr}">Później</button>`]); }
   // jednorazowa, delikatna prośba o wsparcie – dopiero gdy program jest naprawdę używany
   let donHidden = false; try { donHidden = !!localStorage.getItem('wydrukowo-donate-hide'); } catch {}
   if (DONATE_URL && db.prints.length >= 25 && !donHidden)
@@ -2834,6 +2859,8 @@ document.addEventListener('click', e => {
     case 'fail': failPrint(id); break;
     case 'sell': sellDisplay(id); break;
     case 'report': openReport(); break;
+    case 'wrapped': openWrapped(+b.dataset.y || 0); break;
+    case 'wrappedNo': try { localStorage.setItem('wydrukowo-wrapped', 'no' + b.dataset.y); } catch {} renderDashboard(); break;
     case 'addPlat': addPlat(b.dataset.name || ''); break;
     case 'delPlat': delPlat(id); break;
     case 'addPrinter': addPrinter(); break;
@@ -2916,6 +2943,289 @@ if (UPD){
 }
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
+/* =====================================================================
+   1.0.20: TWÓJ ROK W DRUKU 3D – podsumowanie roku w stylu „wrapped”
+   Slajdy rysowane na kanwie 1080×1920 – ta sama grafika w programie i w pobranym obrazku (stories / TikTok).
+   Bez nazw klientów; kwoty można ukryć przed udostępnieniem.
+   ===================================================================== */
+const WR = { y: 0, S: null, slides: [], i: 0, t0: 0, pausedAt: 0, raf: 0, money: true, down: null };
+const WR_W = 1080, WR_H = 1920, WR_DUR = 6.5;
+const wrYears = () => [...new Set(db.prints.filter(p => p.date && isDone(p)).map(p => p.date.slice(0, 4)))].sort().reverse();
+function wrDefaultYear(){ const d = new Date(), y = d.getFullYear(), ys = wrYears(); if (d.getMonth() === 0 && ys.includes(String(y - 1))) return y - 1; return ys.includes(String(y)) ? y : +(ys[0] || y); }
+const wrPl = (n, one, few, many) => { n = Math.abs(Math.round(n)); if (n === 1) return one; const d = n % 10, dd = n % 100; return d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? few : many; };
+const wrNum = (v, d = 0) => (v || 0).toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const WR_MON = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+const WR_MONF = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+
+function wrStats(y){
+  const Y = String(y), L = db.prints.filter(p => isDone(p) && (p.date || '').startsWith(Y)), ok = L.filter(p => !p.failed), fails = L.filter(p => p.failed);
+  const a = agg(L), sold = ok.filter(p => !noSale(p));
+  const pcs = ok.reduce((s, p) => s + Math.max(1, Math.round(num(p.qty)) || 1), 0);
+  // filament: gramy, długość (średnica 1,75 mm, gęstość wg rodzaju), kolor roku
+  const DENS = [['PETG', 1.27], ['PLA', 1.24], ['ABS', 1.04], ['ASA', 1.07], ['TPU', 1.21], ['PC', 1.2], ['NYLON', 1.14], ['PA', 1.14]];
+  const byFil = {}; let m = 0;
+  for (const p of L){ const k = 1 + num(p.wastePct) / 100; for (const x of matsOf(p)){ const g = x.g * k; if (!(g > 0)) continue; const f = filById(x.filamentId);
+    if (f) byFil[f.id] = (byFil[f.id] || 0) + g; const t = String(f?.type || 'PLA').toUpperCase(), rho = (DENS.find(([n]) => t.includes(n)) || [0, 1.24])[1]; m += g / rho / 0.024053 / 100; } }
+  const favId = Object.keys(byFil).sort((p, q) => byFil[q] - byFil[p])[0], fav = favId ? filById(favId) : null;
+  // miesiące
+  const months = Array.from({ length: 12 }, (_, i) => agg(L.filter(p => +p.date.slice(5, 7) === i + 1)).profit);
+  const best = months.reduce((b, v, i) => v > months[b] ? i : b, 0);
+  // hit roku i najbardziej opłacalny
+  const groups = {}; for (const p of ok){ const k = String(p.name || '').trim().toLowerCase(); if (!k) continue; const gr = groups[k] || (groups[k] = { name: String(p.name).trim(), pcs: 0, jobs: 0 }); gr.pcs += Math.max(1, Math.round(num(p.qty)) || 1); gr.jobs++; }
+  const hit = Object.values(groups).sort((p, q) => q.pcs - p.pcs || q.jobs - p.jobs)[0] || null;
+  const top = sold.map(p => ({ p, c: calc(p) })).filter(x => x.c.price > 0).sort((p, q) => q.c.profit - p.c.profit)[0] || null;
+  const longest = ok.map(p => ({ p, mins: calc(p).minutesTotal })).sort((p, q) => q.mins - p.mins)[0] || null;
+  // klienci (bez nazw)
+  const cl = {}; for (const p of ok) if (String(p.client || '').trim()) { const k = p.client.trim().toLowerCase(); cl[k] = (cl[k] || 0) + 1; }
+  const clients = Object.keys(cl).length, loyal = Math.max(0, ...Object.values(cl));
+  // drukarki
+  const prh = {}; for (const p of L) if (p.printerId && printerById(p.printerId)) prh[p.printerId] = (prh[p.printerId] || 0) + calc(p).minutesTotal / 60;
+  const prId = Object.keys(prh).sort((p, q) => prh[q] - prh[p])[0], printer = prId ? { name: printerById(prId).name, h: prh[prId], share: prh[prId] / Math.max(1e-9, Object.values(prh).reduce((s, v) => s + v, 0)) } : null;
+  // wpadki
+  const reasons = {}; for (const p of fails) if (p.failReason) reasons[p.failReason] = (reasons[p.failReason] || 0) + 1;
+  const reason = Object.keys(reasons).sort((p, q) => reasons[q] - reasons[p])[0] || '';
+  const wasted = fails.reduce((s, p) => s + calc(p).usedG, 0);
+  const rev = sold.reduce((s, p) => s + calc(p).price, 0), margin = rev > 0 ? a.profit / rev * 100 : null;
+  const colors = new Set(Object.keys(byFil).map(id => (filById(id)?.colorHex || '').toLowerCase()).filter(Boolean)).size;
+  const S = { y: +Y, n: L.length, jobs: ok.length, pcs, g: a.g, m, km: m / 1000, mins: a.mins, h: a.mins / 60, profit: a.profit, rev, margin, months, best, hit, top, longest,
+    fav, favG: favId ? byFil[favId] : 0, colors, clients, loyal, printer, fails: fails.length, wasted, reason, gifts: ok.filter(p => p.status === 'gift').length, shop: String(db.settings.shopName || '').trim() };
+  S.persona = wrPersona(S); return S;
+}
+function wrPersona(S){
+  const avgH = S.jobs ? S.h / S.jobs : 0, share = S.hit && S.pcs ? S.hit.pcs / S.pcs : 0;
+  const P = [
+    [S.pcs >= 150, '🏭', 'Fabryka na pełnych obrotach', ['grad', '#ff3d7f', '#ff9a1a'], `${wrNum(S.pcs)} sztuk w rok. Twoje drukarki chyba nie znają słowa „przerwa”.`],
+    [S.margin !== null && S.margin >= 65 && S.profit >= 500, '🦈', 'Rekin biznesu', ['grad', '#00b36b', '#0b5cff'], `Marża ${wrNum(S.margin)}%. Liczysz każdy gram i to widać w wyniku.`],
+    [avgH >= 5, '🏃', 'Maratończyk', ['grad', '#1438ff', '#8b5cff'], `Średnio ${wrNum(avgH, 1).replace(',0', '')} h na wydruk. Długie i ambitne projekty to Twoja specjalność.`],
+    [S.colors >= 6, '🌈', 'Kolorowy ptak', ['grad', '#ff3d7f', '#22d3ee'], `${S.colors} różnych kolorów filamentu. Nudne, szare wydruki? Nie u Ciebie.`],
+    [S.fails === 0 && S.jobs >= 10, '🎯', 'Perfekcjonista', ['grad', '#0f9d58', '#c6f432'], 'Ani jednego nieudanego wydruku. Twój stół trzyma jak beton.'],
+    [share >= .3 && S.hit && S.hit.pcs >= 5, '🔁', 'Seryjny producent', ['grad', '#ff7a1a', '#ffd60a'], `Co ${Math.max(2, Math.round(1 / share))}. sztuka to „${S.hit ? S.hit.name : ''}”. Znalazłeś swój hit.`],
+    [true, '✨', 'Twórca z pasją', ['grad', '#7c5cff', '#22d3ee'], 'Każdy wydruk to kawałek Twojej pracy. Następny rok będzie jeszcze lepszy.'],
+  ];
+  const [, emoji, title, bg, text] = P.find(x => x[0]); return { emoji, title, bg, text };
+}
+
+/* ---------- rysowanie ---------- */
+const wrC = v => Math.max(0, Math.min(1, v)), wrSeg = (e, a, b) => wrC((e - a) / (b - a));
+const wrO = x => 1 - Math.pow(1 - x, 4), wrBack = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const WR_DISP = '"Saira","Bahnschrift","Segoe UI",sans-serif', WR_TEXT = '"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif';
+function wrFont(ctx, size, weight = 800, fam = WR_DISP){ ctx.font = `${weight} ${size}px ${fam}`; }
+function wrFit(ctx, s, maxW, size, weight = 800, fam = WR_DISP){ wrFont(ctx, size, weight, fam); while (size > 24 && ctx.measureText(s).width > maxW){ size -= 4; wrFont(ctx, size, weight, fam); } return size; }
+function wrLines(ctx, s, maxW){ const out = []; let line = ''; for (const w of String(s).split(/\s+/)){ const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line){ out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+// tekst wjeżdżający od dołu, z przezroczystością
+function wrText(ctx, s, x, y, o){ const { size = 60, weight = 800, fam = WR_DISP, color = '#fff', align = 'left', e = 99, at = 0, maxW = 900, lh = 1.08, fit = false, maxLines = 4 } = o;
+  const k = wrO(wrSeg(e, at, at + .7)); if (k <= 0) return y; let sz = size; if (fit) sz = wrFit(ctx, s, maxW, size, weight, fam); else wrFont(ctx, sz, weight, fam);
+  let L = wrLines(ctx, s, maxW); while (L.length > maxLines && sz > 30){ sz -= 6; wrFont(ctx, sz, weight, fam); L = wrLines(ctx, s, maxW); }
+  ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+  L.forEach((ln, i) => ctx.fillText(ln, x, y + i * sz * lh + (1 - k) * 70)); ctx.restore(); return y + (L.length - 1) * sz * lh;
+}
+function wrBg(ctx, bg, e, dark = true){
+  if (Array.isArray(bg)){ const g = ctx.createLinearGradient(0, 0, WR_W * .4, WR_H); g.addColorStop(0, bg[1]); g.addColorStop(1, bg[2]); ctx.fillStyle = g; } else ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, WR_W, WR_H);
+  // pływające plamy światła
+  for (const [x, y, r, a, s] of [[.85, .12, 620, .22, .35], [.1, .78, 700, .18, .28]]){ const cx = WR_W * x + Math.sin(e * s + x * 9) * 60, cy = WR_H * y + Math.cos(e * s * .8 + y * 7) * 50;
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, WR_W, WR_H); }
+  // faktura warstw wydruku
+  ctx.fillStyle = dark ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.06)'; for (let y = 0; y < WR_H; y += 12) ctx.fillRect(0, y, WR_W, 3);
+}
+function wrBrand(ctx, ink = '#fff'){
+  const x = 90, y = 1760; ctx.save(); const g = ctx.createLinearGradient(x, y, x + 64, y + 64); g.addColorStop(0, '#9b7bff'); g.addColorStop(1, '#22d3ee'); ctx.fillStyle = g;
+  ctx.beginPath(); ctx.roundRect(x, y, 64, 64, 16); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+  const cx = x + 32, cy = y + 32; ctx.beginPath(); ctx.moveTo(cx, cy - 18); ctx.lineTo(cx + 16, cy - 9); ctx.lineTo(cx + 16, cy + 10); ctx.lineTo(cx, cy + 19); ctx.lineTo(cx - 16, cy + 10); ctx.lineTo(cx - 16, cy - 9); ctx.closePath(); ctx.moveTo(cx - 16, cy - 9); ctx.lineTo(cx, cy); ctx.lineTo(cx + 16, cy - 9); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 19); ctx.stroke();
+  wrFont(ctx, 40, 800); ctx.fillStyle = ink; ctx.textBaseline = 'middle'; ctx.fillText('wydrukowo.pl', x + 84, y + 34); ctx.restore();
+}
+const wrLum = hex => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return 0; const n = parseInt(m[1], 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const wrMoney = v => WR.money ? zl0(v) : '••• zł';
+
+function wrSlides(S){
+  const Y = S.y, out = [];
+  // 1. wstęp – rok „drukowany” warstwa po warstwie
+  out.push({ id: 'start', draw(ctx, e, exp){ wrBg(ctx, ['grad', '#5b3cff', '#22105e'], e);
+    wrText(ctx, 'Twój rok', 90, 330, { size: 150, e, at: .1 }); wrText(ctx, 'w druku 3D', 90, 480, { size: 150, color: '#c6f432', e, at: .3 });
+    const p = exp ? 1 : wrSeg(e, .7, 3.2), ys = String(Y); wrFont(ctx, 360, 900); const tw = ctx.measureText(ys).width, x0 = (WR_W - tw) / 2, base = 1130, top = base - 270;
+    ctx.save(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.setLineDash([14, 12]); ctx.strokeText(ys, x0, base); ctx.restore();
+    const hy = base + 10 - (base + 10 - top) * p; ctx.save(); ctx.beginPath(); ctx.rect(0, hy, WR_W, base + 40 - hy); ctx.clip(); ctx.fillStyle = '#fff'; ctx.fillText(ys, x0, base);
+    ctx.fillStyle = 'rgba(91,60,255,.55)'; for (let y = top - 20; y < base + 30; y += 15) ctx.fillRect(0, y, WR_W, 4); ctx.restore();
+    if (p < 1){ const nx = x0 + tw / 2 + Math.sin(e * 7) * tw / 2; ctx.save(); ctx.fillStyle = '#e8e6ff'; ctx.beginPath(); ctx.moveTo(nx - 34, hy - 90); ctx.lineTo(nx + 34, hy - 90); ctx.lineTo(nx + 34, hy - 50); ctx.lineTo(nx + 12, hy - 50); ctx.lineTo(nx, hy - 22); ctx.lineTo(nx - 12, hy - 50); ctx.lineTo(nx - 34, hy - 50); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffb547'; ctx.shadowColor = '#ffb547'; ctx.shadowBlur = 30; ctx.beginPath(); ctx.arc(nx, hy - 16, 9, 0, 7); ctx.fill(); ctx.restore(); }
+    wrText(ctx, S.shop ? `${S.shop}, oto Twoje podsumowanie.` : 'Oto Twoje podsumowanie.', 90, 1330, { size: 46, weight: 600, fam: WR_TEXT, e, at: 1.6, maxW: 900, color: 'rgba(255,255,255,.9)' });
+    if (!exp) wrText(ctx, 'Stuknij, żeby przejść dalej  →', 90, 1560, { size: 34, weight: 600, fam: WR_TEXT, e, at: 2.6, color: 'rgba(255,255,255,.6)' });
+    wrBrand(ctx); } });
+  // 2. wydruki – kwadraciki
+  out.push({ id: 'wydruki', draw(ctx, e, exp){ const ink = '#0b0c14'; wrBg(ctx, '#c6f432', e, true);
+    wrText(ctx, 'W tym roku z Twoich drukarek zeszło', 90, 300, { size: 64, color: ink, e, at: .1, maxW: 880 });
+    const k = exp ? 1 : wrO(wrSeg(e, .5, 1.9)); wrText(ctx, wrNum(S.pcs * k), 90, 720, { size: 340, weight: 900, color: ink, e, at: .4, fit: true, maxW: 900 });
+    wrText(ctx, `${wrPl(S.pcs, 'sztuka', 'sztuki', 'sztuk')} z ${wrNum(S.jobs)} ${wrPl(S.jobs, 'zlecenia', 'zleceń', 'zleceń')}`, 90, 820, { size: 54, weight: 700, color: ink, e, at: .8 });
+    const per = Math.max(1, Math.ceil(S.pcs / 240)), N = Math.ceil(S.pcs / per), cols = 15, sz = 50, gap = 9, shown = exp ? N : Math.floor(N * wrSeg(e, 1, 3));
+    for (let i = 0; i < shown; i++){ const c = i % cols, r = Math.floor(i / cols), x = 90 + c * (sz + gap), y = 930 + r * (sz + gap); if (y > 1600) break; ctx.fillStyle = i % 7 === 3 ? '#5b3cff' : ink; ctx.globalAlpha = .92; ctx.beginPath(); ctx.roundRect(x, y, sz, sz, 10); ctx.fill(); ctx.globalAlpha = 1; }
+    const weeks = S.y === new Date().getFullYear() ? Math.max(1, (Date.now() - new Date(S.y, 0, 1)) / 6048e5) : 52;
+    wrText(ctx, per > 1 ? `Każdy kwadracik to ${per} sztuk. Średnio ${wrNum(S.pcs / weeks, 1)} tygodniowo.` : `To średnio ${wrNum(S.pcs / weeks, 1)} sztuki tygodniowo.`, 90, 1690, { size: 36, weight: 650, fam: WR_TEXT, color: ink, e, at: 2.6 });
+    wrBrand(ctx, ink); } });
+  // 3. filament – nitka rozwijana ze szpuli
+  out.push({ id: 'filament', draw(ctx, e, exp){ wrBg(ctx, ['grad', '#ff3d7f', '#b0124f'], e);
+    wrText(ctx, 'Przez dyszę przeszło', 90, 300, { size: 70, e, at: .1 });
+    const k = exp ? 1 : wrO(wrSeg(e, .5, 1.9)), big = S.g >= 1000 ? wrNum(S.g / 1000 * k, 1) + ' kg' : wrNum(S.g * k) + ' g';
+    wrText(ctx, big, 90, 610, { size: 280, weight: 900, e, at: .4, fit: true, maxW: 900 });
+    wrText(ctx, S.km >= 1 ? `czyli ${wrNum(S.km, 2)} km filamentu` : `czyli ${wrNum(S.m)} m filamentu`, 90, 720, { size: 60, weight: 700, color: '#ffe3ee', e, at: .8 });
+    const eif = S.m / 330, pitch = S.m / 105, cmp = eif >= 1 ? `To ${wrNum(eif, 1)} × wysokość wieży Eiffla.` : pitch >= 1 ? `To długość ${wrNum(pitch, 1)} ${wrPl(pitch, 'boiska', 'boisk', 'boisk')} piłkarskich.` : `To ${wrNum(S.m / 1.8, 0)} × Twój wzrost.`;
+    wrText(ctx, cmp, 90, 820, { size: 46, weight: 600, fam: WR_TEXT, color: 'rgba(255,255,255,.92)', e, at: 1.2 });
+    // szpula
+    const sx = 250, sy = 1380, rot = e * 1.6; ctx.save(); ctx.translate(sx, sy); ctx.rotate(rot); ctx.fillStyle = '#2b0a19'; ctx.beginPath(); ctx.arc(0, 0, 190, 0, 7); ctx.fill();
+    for (let r = 70; r < 175; r += 11){ ctx.strokeStyle = r % 22 ? '#ffd1e1' : '#ffffff'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); }
+    ctx.fillStyle = '#2b0a19'; ctx.beginPath(); ctx.arc(0, 0, 55, 0, 7); ctx.fill(); for (let i = 0; i < 3; i++){ ctx.rotate(2.094); ctx.fillStyle = '#ff3d7f'; ctx.beginPath(); ctx.arc(0, 34, 12, 0, 7); ctx.fill(); } ctx.restore();
+    const p = exp ? 1 : wrSeg(e, 1, 4); ctx.save(); ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.strokeStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 20; ctx.beginPath();
+    const pts = 160; for (let i = 0; i <= pts * p; i++){ const t = i / pts, x = sx + 170 + t * 640, y = sy - 170 - Math.sin(t * Math.PI * 3.2 + e * .8) * 120 * (0.4 + t) - t * 280; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.restore();
+    wrBrand(ctx); } });
+  // 4. czas druku
+  out.push({ id: 'czas', draw(ctx, e, exp){ wrBg(ctx, ['grad', '#1438ff', '#0a1a7a'], e);
+    wrText(ctx, 'Drukarki pracowały', 90, 300, { size: 70, e, at: .1 });
+    const k = exp ? 1 : wrO(wrSeg(e, .5, 1.9)); wrText(ctx, wrNum(S.h * k) + ' h', 90, 610, { size: 300, weight: 900, color: '#7df9ff', e, at: .4, fit: true, maxW: 900 });
+    wrText(ctx, `To ${wrNum(S.h / 24, 1)} ${wrPl(S.h / 24, 'doba', 'doby', 'dób')} druku bez przerwy.`, 90, 720, { size: 54, weight: 700, e, at: .8, maxW: 900 });
+    if (S.longest && S.longest.mins > 0){ wrText(ctx, 'Najdłuższy wydruk', 90, 880, { size: 38, weight: 600, fam: WR_TEXT, color: 'rgba(255,255,255,.75)', e, at: 1.2 });
+      const yy = wrText(ctx, S.longest.p.name || 'Bez nazwy', 90, 960, { size: 66, e, at: 1.35, maxW: 900, maxLines: 2 });
+      wrText(ctx, dur(S.longest.mins), 90, yy + 80, { size: 54, weight: 700, color: '#7df9ff', e, at: 1.5 }); }
+    // pierścień: ile procent roku
+    const frac = Math.min(1, S.h / (24 * 365)), p = exp ? 1 : wrO(wrSeg(e, 1.6, 3.2)), cx = 760, cy = 1430, R = 170;
+    ctx.save(); ctx.lineWidth = 40; ctx.strokeStyle = 'rgba(255,255,255,.15)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); ctx.lineCap = 'round'; ctx.strokeStyle = '#7df9ff'; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.max(.02, frac) * Math.PI * 2 * p); ctx.stroke();
+    wrFont(ctx, 70, 900); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.globalAlpha = p; ctx.fillText(wrNum(frac * 100 * p, 1) + '%', cx, cy + 10); wrFont(ctx, 28, 600, WR_TEXT); ctx.fillText('roku na stole', cx, cy + 56); ctx.restore();
+    wrBrand(ctx); } });
+  // 5. pieniądze
+  out.push({ id: 'zysk', draw(ctx, e, exp){ const ink = '#03170e'; wrBg(ctx, '#00c27a', e, true);
+    wrText(ctx, 'Zarobione na czysto', 90, 300, { size: 70, color: ink, e, at: .1 });
+    const k = exp ? 1 : wrO(wrSeg(e, .5, 2)); wrText(ctx, wrMoney(S.profit * k), 90, 590, { size: 230, weight: 900, color: ink, e, at: .4, fit: true, maxW: 900 });
+    const chip = (x, lab, val, at) => { const q = wrO(wrSeg(e, at, at + .6)); if (q <= 0) return; ctx.save(); ctx.globalAlpha = q; ctx.fillStyle = 'rgba(3,23,14,.12)'; ctx.beginPath(); ctx.roundRect(x, 680 + (1 - q) * 40, 420, 150, 26); ctx.fill();
+      wrFont(ctx, 32, 600, WR_TEXT); ctx.fillStyle = ink; ctx.fillText(lab, x + 30, 735 + (1 - q) * 40); wrFont(ctx, 58, 800); ctx.fillText(val, x + 30, 800 + (1 - q) * 40); ctx.restore(); };
+    chip(90, 'Przychód', wrMoney(S.rev), .8); chip(570, 'Marża', S.margin === null ? '–' : wrNum(S.margin) + '%', 1);
+    // słupki miesięcy
+    const mx = Math.max(1, ...S.months.map(v => Math.abs(v))), bw = 56, gap = (900 - 12 * bw) / 11, base = 1500, Hh = 440, p = exp ? 1 : wrO(wrSeg(e, 1.3, 2.8));
+    S.months.forEach((v, i) => { const x = 90 + i * (bw + gap), h = Math.max(6, Math.abs(v) / mx * Hh * p); ctx.fillStyle = i === S.best && v > 0 ? '#ffffff' : 'rgba(3,23,14,.78)'; ctx.beginPath(); ctx.roundRect(x, v >= 0 ? base - h : base, bw, h, 10); ctx.fill();
+      wrFont(ctx, 24, 700, WR_TEXT); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.fillText(WR_MON[i], x + bw / 2, base + 44); ctx.textAlign = 'left'; });
+    if (S.months[S.best] > 0) wrText(ctx, `Najlepszy miesiąc: ${WR_MONF[S.best]}`, 90, 1640, { size: 42, weight: 700, fam: WR_TEXT, color: ink, e, at: 2.6 });
+    wrBrand(ctx, ink); } });
+  // 6. hit roku
+  if (S.hit) out.push({ id: 'hit', draw(ctx, e, exp){ const ink = '#1f0d00'; wrBg(ctx, '#ff8a1f', e, true);
+    // obracająca się odznaka
+    ctx.save(); ctx.translate(850, 330); ctx.rotate(e * .5); ctx.fillStyle = '#1f0d00'; ctx.beginPath(); for (let i = 0; i < 32; i++){ const a = i / 32 * Math.PI * 2, r = i % 2 ? 120 : 140; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.rotate(-e * .5);
+    wrFont(ctx, 96, 900); ctx.fillStyle = '#ff8a1f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('#1', 0, 6); ctx.restore();
+    wrText(ctx, 'Hit roku', 90, 340, { size: 100, color: ink, e, at: .1 });
+    let y = wrText(ctx, S.hit.name, 90, 620, { size: 140, weight: 900, color: ink, e, at: .4, maxW: 900, maxLines: 3, lh: 1 });
+    y = wrText(ctx, `${wrNum(S.hit.pcs)} ${wrPl(S.hit.pcs, 'sztuka', 'sztuki', 'sztuk')} w ${wrNum(S.hit.jobs)} ${wrPl(S.hit.jobs, 'zleceniu', 'zleceniach', 'zleceniach')}`, 90, y + 110, { size: 52, weight: 700, color: ink, e, at: .9 });
+    if (S.top){ ctx.fillStyle = 'rgba(31,13,0,.25)'; ctx.globalAlpha = wrSeg(e, 1.3, 1.8); ctx.fillRect(90, y + 80, 900, 4); ctx.globalAlpha = 1;
+      wrText(ctx, 'Najbardziej opłacalny wydruk', 90, y + 170, { size: 40, weight: 600, fam: WR_TEXT, color: ink, e, at: 1.4 });
+      const y2 = wrText(ctx, S.top.p.name || 'Bez nazwy', 90, y + 250, { size: 70, color: ink, e, at: 1.55, maxW: 900, maxLines: 2 });
+      wrText(ctx, WR.money ? `+${zl0(S.top.c.profit)} zysku` : 'najwyższy zysk w roku', 90, y2 + 80, { size: 52, weight: 800, color: '#fff', e, at: 1.7 }); }
+    wrBrand(ctx, ink); } });
+  // 7. kolor roku
+  if (S.fav){ const col = /^#[0-9a-f]{6}$/i.test(S.fav.colorHex || '') ? S.fav.colorHex : '#7c5cff', light = wrLum(col) > .45, ink = light ? '#111' : '#fff';
+    out.push({ id: 'kolor', draw(ctx, e, exp){ wrBg(ctx, col, e, light);
+      wrText(ctx, 'Twój kolor roku', 90, 300, { size: 70, color: ink, e, at: .1 });
+      const name = String(S.fav.color || S.fav.name || 'Twój ulubiony'); wrText(ctx, name.charAt(0).toUpperCase() + name.slice(1), 90, 520, { size: 190, weight: 900, color: ink, e, at: .4, fit: true, maxW: 900 });
+      wrText(ctx, [S.fav.name, S.fav.type].filter(Boolean).join(', '), 90, 610, { size: 44, weight: 600, fam: WR_TEXT, color: ink, e, at: .7, maxW: 900, maxLines: 2 });
+      wrText(ctx, `${grams(S.favG)} zużyte w tym roku`, 90, 700, { size: 50, weight: 700, color: ink, e, at: .9 });
+      // duża szpula w tym kolorze
+      const k = exp ? 1 : wrBack(wrSeg(e, .8, 1.6)), cx = 540, cy = 1240, R = 330 * k; if (R > 1){ ctx.save(); ctx.translate(cx, cy); ctx.rotate(e * .6);
+        ctx.fillStyle = light ? 'rgba(0,0,0,.82)' : 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
+        for (let r = R * .38; r < R * .93; r += R * .045){ ctx.strokeStyle = col; ctx.lineWidth = R * .03; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.arc(0, 0, R * .7, -.9, -.2); ctx.stroke();
+        ctx.fillStyle = light ? 'rgba(0,0,0,.82)' : 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(0, 0, R * .3, 0, 7); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, R * .12, 0, 7); ctx.fill(); ctx.restore(); }
+      wrBrand(ctx, ink); } }); }
+  // 8. klienci (bez nazw)
+  if (S.clients) out.push({ id: 'klienci', draw(ctx, e, exp){ wrBg(ctx, ['grad', '#9b5cff', '#1aa7c9'], e);
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, n = Math.min(60, S.clients), q = exp ? 1 : wrSeg(e, .9, 2.6);
+    for (let i = 0; i < n; i++){ const x = 120 + rnd() * 840, y = 1050 + rnd() * 520, r = 22 + rnd() * 40, h = Math.round(rnd() * 360), ph = rnd() * 6; if (i / n > q) continue;
+      ctx.fillStyle = `hsl(${h} 90% 72%)`; ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(x, y + Math.sin(e * 1.4 + ph) * 14, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+    wrText(ctx, 'Twoje wydruki trafiły do', 90, 300, { size: 70, e, at: .1, maxW: 900 });
+    const k = exp ? 1 : wrO(wrSeg(e, .5, 1.6)); wrText(ctx, wrNum(S.clients * k), 90, 650, { size: 330, weight: 900, e, at: .4, fit: true, maxW: 900 });
+    wrText(ctx, wrPl(S.clients, 'klienta', 'klientów', 'klientów'), 90, 760, { size: 80, weight: 800, e, at: .7 });
+    if (S.loyal >= 2) wrText(ctx, `Najwierniejszy klient zamówił aż ${S.loyal} ${wrPl(S.loyal, 'raz', 'razy', 'razy')}.`, 90, 880, { size: 46, weight: 600, fam: WR_TEXT, e, at: 1, maxW: 900 });
+    wrBrand(ctx); } });
+  // 9. drukarka roku
+  if (S.printer) out.push({ id: 'drukarka', draw(ctx, e, exp){ wrBg(ctx, ['grad', '#11162b', '#05070f'], e, false);
+    wrText(ctx, 'Drukarka roku', 90, 300, { size: 70, color: '#7df9ff', e, at: .1 });
+    const y = wrText(ctx, S.printer.name, 90, 520, { size: 150, weight: 900, e, at: .4, maxW: 900, maxLines: 2, lh: 1 });
+    wrText(ctx, `${wrNum(S.printer.h)} h pracy, czyli ${wrNum(S.printer.share * 100)}% całego druku`, 90, y + 120, { size: 50, weight: 700, e, at: .8, maxW: 900 });
+    // drukowany klocek warstwa po warstwie
+    const p = exp ? 1 : wrSeg(e, 1, 4.5), Lr = 34, done = Math.floor(Lr * p), bx = 290, by = 1640;
+    for (let i = 0; i < done; i++){ const w = 500 - Math.sin(i / Lr * Math.PI) * -60 - i * 3; ctx.fillStyle = `hsl(${190 + i * 2} 90% ${55 + (i % 2) * 6}%)`; ctx.beginPath(); ctx.roundRect(540 - w / 2, by - i * 16, w, 13, 6); ctx.fill(); }
+    if (p < 1){ const nx = 540 + Math.sin(e * 8) * 230, ny = by - done * 16 - 30; ctx.fillStyle = '#e8ecff'; ctx.fillRect(nx - 30, ny - 50, 60, 36); ctx.beginPath(); ctx.moveTo(nx - 12, ny - 14); ctx.lineTo(nx + 12, ny - 14); ctx.lineTo(nx, ny + 6); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(bx - 60, by + 16, 620, 10); void bx;
+    wrBrand(ctx); } });
+  // 10. wpadki
+  out.push({ id: 'wpadki', draw(ctx, e, exp){ wrBg(ctx, '#151515', e, false); const Yl = '#ffd60a';
+    // „spaghetti”
+    let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, p = exp ? 1 : wrSeg(e, .6, 3.5);
+    ctx.save(); ctx.strokeStyle = Yl; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.globalAlpha = .9; ctx.beginPath(); let x = 540, y = 1280; ctx.moveTo(x, y);
+    const steps = S.fails ? 70 : 18; for (let i = 0; i < steps * p; i++){ const nx = 160 + rnd() * 760, ny = 1060 + rnd() * 420; ctx.quadraticCurveTo(x + (rnd() - .5) * 500, y + (rnd() - .5) * 400, nx, ny); x = nx; y = ny; } ctx.stroke(); ctx.restore();
+    if (S.fails){ wrText(ctx, 'Wpadki też się liczą', 90, 300, { size: 70, color: Yl, e, at: .1 });
+      const k = exp ? 1 : wrO(wrSeg(e, .5, 1.5)); wrText(ctx, wrNum(S.fails * k), 90, 640, { size: 330, weight: 900, e, at: .4, fit: true, maxW: 900 });
+      wrText(ctx, `${wrPl(S.fails, 'nieudany wydruk', 'nieudane wydruki', 'nieudanych wydruków')}`, 90, 750, { size: 64, weight: 800, e, at: .7, maxW: 900 });
+      wrText(ctx, `${grams(S.wasted)} filamentu poszło do kosza.`, 90, 850, { size: 46, weight: 600, fam: WR_TEXT, color: 'rgba(255,255,255,.85)', e, at: 1, maxW: 900 });
+      if (S.reason) wrText(ctx, `Najczęściej: „${S.reason}”`, 90, 930, { size: 46, weight: 600, fam: WR_TEXT, color: Yl, e, at: 1.2, maxW: 900, maxLines: 2 });
+      wrText(ctx, 'Spaghetti zdarza się najlepszym.', 90, 1720 - 70, { size: 40, weight: 700, color: 'rgba(255,255,255,.7)', e, at: 2.4 }); }
+    else { wrText(ctx, 'Zero', 90, 520, { size: 300, weight: 900, color: Yl, e, at: .2 }); wrText(ctx, 'nieudanych wydruków.', 90, 650, { size: 80, weight: 800, e, at: .5, maxW: 900 });
+      wrText(ctx, 'Stół trzymał jak beton. Szacunek.', 90, 790, { size: 50, weight: 600, fam: WR_TEXT, color: 'rgba(255,255,255,.85)', e, at: .9, maxW: 900 }); }
+    wrBrand(ctx); } });
+  // 11. typ drukarza
+  out.push({ id: 'typ', draw(ctx, e, exp){ const P = S.persona; wrBg(ctx, P.bg, e);
+    wrText(ctx, 'Twój typ drukarza', 90, 300, { size: 64, e, at: .1, color: 'rgba(255,255,255,.9)' });
+    const k = exp ? 1 : wrBack(wrSeg(e, .5, 1.3)); if (k > 0){ ctx.save(); ctx.translate(540, 700); ctx.scale(k, k); ctx.save(); ctx.rotate(e * .4); ctx.fillStyle = '#fff'; ctx.beginPath(); for (let i = 0; i < 40; i++){ const a = i / 40 * Math.PI * 2, r = i % 2 ? 235 : 262; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 40; ctx.fill(); ctx.restore(); ctx.rotate(Math.sin(e * 1.5) * .06); ctx.fillStyle = '#14141c'; wrFont(ctx, 230, 400, '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(P.emoji, 0, 0); ctx.restore(); }
+    const y = wrText(ctx, P.title, 540, 1060, { size: 130, weight: 900, e, at: .9, align: 'center', maxW: 920, maxLines: 3, lh: 1 });
+    wrText(ctx, P.text, 540, y + 120, { size: 46, weight: 600, fam: WR_TEXT, e, at: 1.3, align: 'center', maxW: 860, maxLines: 4, lh: 1.3, color: 'rgba(255,255,255,.95)' });
+    wrBrand(ctx); } });
+  // 12. podsumowanie – grafika do udostępnienia
+  out.push({ id: 'podsumowanie', draw(ctx, e, exp){ wrBg(ctx, '#0b0c14', e, false);
+    wrText(ctx, 'Mój rok w druku 3D', 90, 250, { size: 84, e, at: .1 }); wrText(ctx, String(Y), 90, 360, { size: 110, weight: 900, color: '#c6f432', e, at: .25 });
+    const T = [['Wydruki', wrNum(S.pcs) + ' szt.', '#c6f432', '#0b0c14'], ['Filament', grams(S.g), '#ff3d7f', '#fff'], ['Czas druku', wrNum(S.h) + ' h', '#1438ff', '#fff'], ['Zysk', WR.money ? zl0(S.profit) : (S.margin === null ? '–' : 'marża ' + wrNum(S.margin) + '%'), '#00c27a', '#03170e'],
+      ['Hit roku', S.hit ? S.hit.name : '–', '#ff8a1f', '#1f0d00'], ['Mój typ', S.persona.title, '#8b5cff', '#fff']];
+    T.forEach(([lab, val, bg, ink], i) => { const c = i % 2, r = Math.floor(i / 2), x = 90 + c * 460, y = 450 + r * 390, q = exp ? 1 : wrBack(wrSeg(e, .4 + i * .15, 1 + i * .15)); if (q <= 0) return;
+      ctx.save(); ctx.translate(x + 220, y + 180); ctx.scale(q, q); ctx.translate(-(x + 220), -(y + 180)); ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x, y, 440, 360, 34); ctx.fill();
+      wrFont(ctx, 34, 650, WR_TEXT); ctx.fillStyle = ink; ctx.globalAlpha = .85; ctx.fillText(lab, x + 34, y + 70); ctx.globalAlpha = 1;
+      let sz = 92; wrFont(ctx, sz, 900); let L = wrLines(ctx, val, 372); while ((L.length > 3 || L.some(l => ctx.measureText(l).width > 372)) && sz > 36){ sz -= 6; wrFont(ctx, sz, 900); L = wrLines(ctx, val, 372); }
+      L.forEach((l, j) => ctx.fillText(l, x + 34, y + 330 - (L.length - 1 - j) * sz * 1.02)); ctx.restore(); });
+    wrText(ctx, 'Policz swój rok w wydrukowo.pl', 90, 1680, { size: 40, weight: 700, fam: WR_TEXT, color: 'rgba(255,255,255,.75)', e, at: 1.6 });
+    wrBrand(ctx); } });
+  return out;
+}
+
+/* ---------- odtwarzacz ---------- */
+async function openWrapped(year){
+  if (isHelper()) return;
+  const ys = wrYears(); if (!ys.length){ toast('Brak wykonanych wydruków – podsumowanie pojawi się, gdy coś wydrukujesz'); return; }
+  WR.y = +(year || wrDefaultYear()); if (!ys.includes(String(WR.y))) WR.y = +ys[0];
+  try { localStorage.setItem('wydrukowo-wrapped', 'seen' + WR.y); } catch {}
+  try { await document.fonts.load('900 100px Saira'); await document.fonts.load('800 100px Saira'); } catch {}
+  $('#wrYear').innerHTML = ys.map(y => `<option ${+y === WR.y ? 'selected' : ''}>${y}</option>`).join('');
+  $('#wrMoney').checked = WR.money; $('#wrShare').classList.toggle('hidden', !navigator.canShare);
+  wrBuild(); $('#wrDlg').showModal(); try { renderDashboard(); } catch {} wrGo(0); wrLoop();
+}
+function wrBuild(){ WR.S = wrStats(WR.y); WR.slides = wrSlides(WR.S); $('#wrBars').innerHTML = WR.slides.map(() => '<i><b></b></i>').join(''); }
+function wrGo(i){ WR.i = Math.max(0, Math.min(WR.slides.length - 1, i)); WR.t0 = performance.now(); if (WR.pausedAt) WR.pausedAt = WR.t0; wrPaint(); }
+function wrElapsed(){ return calm() ? 99 : ((WR.pausedAt || performance.now()) - WR.t0) / 1000; }
+function wrPaint(){ const cv = $('#wrCanvas'), ctx = cv.getContext('2d'), e = wrElapsed(); ctx.save(); WR.slides[WR.i].draw(ctx, e, false); ctx.restore();
+  $$('#wrBars b').forEach((b, j) => b.style.width = (j < WR.i ? 100 : j > WR.i ? 0 : Math.min(100, (calm() ? 0 : e) / WR_DUR * 100)) + '%'); }
+function wrLoop(){ cancelAnimationFrame(WR.raf); const tick = () => { if (!$('#wrDlg').open) return; if (!WR.pausedAt && wrElapsed() >= WR_DUR && WR.i < WR.slides.length - 1 && !calm()) wrGo(WR.i + 1); else if (calm() && !WR.pausedAt && (performance.now() - WR.t0) / 1000 >= WR_DUR && WR.i < WR.slides.length - 1) wrGo(WR.i + 1); wrPaint(); WR.raf = requestAnimationFrame(tick); }; WR.raf = requestAnimationFrame(tick); }
+function wrPause(on){ if (on && !WR.pausedAt) WR.pausedAt = performance.now(); else if (!on && WR.pausedAt){ WR.t0 += performance.now() - WR.pausedAt; WR.pausedAt = 0; } $('#wrPause').innerHTML = WR.pausedAt ? '▶' : '❚❚'; $('#wrPause').title = WR.pausedAt ? 'Wznów' : 'Pauza'; }
+function wrBlob(i){ const c = document.createElement('canvas'); c.width = WR_W; c.height = WR_H; WR.slides[i].draw(c.getContext('2d'), 99, true); return new Promise(r => c.toBlob(r, 'image/png')); }
+const wrName = i => `moj-rok-w-druku-3d-${WR.y}-${String(i + 1).padStart(2, '0')}-${WR.slides[i].id}.png`;
+function wrSave(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+$('#wrDlg').addEventListener('close', () => cancelAnimationFrame(WR.raf));
+$('#wrClose').addEventListener('click', () => $('#wrDlg').close());
+$('#wrPrev').addEventListener('click', () => wrGo(WR.i - 1));
+$('#wrNext').addEventListener('click', () => wrGo(WR.i + 1));
+$('#wrPause').addEventListener('click', () => wrPause(!WR.pausedAt));
+$('#wrYear').addEventListener('change', e => { WR.y = +e.target.value; try { localStorage.setItem('wydrukowo-wrapped', 'seen' + WR.y); } catch {} wrBuild(); wrGo(0); });
+$('#wrMoney').addEventListener('change', e => { WR.money = e.target.checked; wrPaint(); });
+$('#wrPng').addEventListener('click', async () => { wrSave(await wrBlob(WR.i), wrName(WR.i)); toast('Pobrano obrazek'); });
+$('#wrAll').addEventListener('click', async () => { toast('Pobieram ' + WR.slides.length + ' obrazków…'); for (let i = 0; i < WR.slides.length; i++){ wrSave(await wrBlob(i), wrName(i)); await sleep(350); } toast('Pobrano wszystkie obrazki'); });
+$('#wrShare').addEventListener('click', async () => { try { const files = [new File([await wrBlob(WR.i)], wrName(WR.i), { type: 'image/png' })];
+  if (navigator.canShare?.({ files })) await navigator.share({ files, title: 'Mój rok w druku 3D', text: `Mój rok w druku 3D ${WR.y} – policzone w wydrukowo.pl ${SITE_URL}` }); else toast('Ten system nie pozwala udostępniać obrazków – użyj „Pobierz”'); } catch (e){ if (e.name !== 'AbortError') toast('Nie udało się udostępnić'); } });
+// stuknięcie: lewa część – wstecz, prawa – dalej; przytrzymanie – pauza
+$('#wrCanvas').addEventListener('pointerdown', e => { WR.down = { t: performance.now(), x: e.offsetX, w: e.currentTarget.clientWidth, was: !!WR.pausedAt }; wrPause(true); });
+$('#wrCanvas').addEventListener('pointerup', () => { const d = WR.down; WR.down = null; if (!d) return; if (!d.was) wrPause(false); if (performance.now() - d.t < 350) wrGo(WR.i + (d.x < d.w * .33 ? -1 : 1)); });
+$('#wrCanvas').addEventListener('pointerleave', () => { if (WR.down){ if (!WR.down.was) wrPause(false); WR.down = null; } });
+window.wydrukowoWrapped = { WR, wrGo, wrPause, wrBlob, wrMoney, openWrapped };   // do testów automatycznych
+$('#wrDlg').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { wrGo(WR.i + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { wrGo(WR.i - 1); e.preventDefault(); } else if (e.key === ' ' && e.target.tagName !== 'SELECT') { wrPause(!WR.pausedAt); e.preventDefault(); } });
+
 /* ======================= PALETA POLECEŃ ======================= */
 let cmdItems = [], cmdSel = 0;
 function openCmd(){ $('#cmdInput').value = ''; renderCmd(); $('#cmdDlg').showModal(); $('#cmdInput').focus(); }
@@ -2927,7 +3237,7 @@ function renderCmd(){
     ['users', 'Klienci', () => go('clients')], ['spool', 'Filamenty', () => go('filaments')], ['calc', 'Kalkulator wyceny', () => go('calc')], ['gear', 'Ustawienia', () => go('settings')], ['user', 'Profil i konto', () => go('profile')],
     ['plus', 'Nowy filament', () => openCat('fil')], ['plus', 'Nowy klient', () => openClient(null)], ['wallet', 'Pokaż niezapłacone', () => { go('prints'); $('#pStatus').value = 'unpaid'; renderPrints(); }],
     ['shield', 'Pobierz kopię zapasową', backup], ['moon', 'Przełącz motyw jasny / ciemny', toggleTheme],
-    ['clock', 'Historia zmian', () => histOpen()],
+    ['clock', 'Historia zmian', () => histOpen()], ['chart', 'Twój rok w druku 3D (podsumowanie roku)', () => openWrapped()],
   ].filter(a => !isHelper() || ['Zlecenia (tablica)', 'Filamenty', 'Profil i konto', 'Przełącz motyw jasny / ciemny'].includes(a[1])).filter(a => !q || a[1].toLowerCase().includes(q)).map(a => ({ g: 'Akcje', ico: a[0], t: a[1], fn: a[2] }));
   const prints = q ? db.prints.filter(p => [p.name, p.client, p.notes].join(' ').toLowerCase().includes(q)).slice(0, 8)
     .map(p => ({ g: 'Wydruki', ico: 'cube', t: p.name, sub: `${p.client || '—'} · ${fmtDate(p.date)}`, fn: () => openPrint(p.id) })) : [];
@@ -4271,8 +4581,9 @@ var REPORT_CSS = 'body{font:13px/1.5 system-ui,sans-serif;color:#000;max-width:8
 async function openReport(){
   const d = new Date(), def = (d.getDate() <= 7 ? isoDate(new Date(d.getFullYear(), d.getMonth() - 1, 1)) : today()).slice(0, 7), ms = [...new Set([today().slice(0, 7), def, ...months()])].sort().reverse(), pdf = !!NATIVE?.savePdf;
   const v = await ask('Raport miesięczny', `<label class="f">Miesiąc<select id="rpM">${ms.map(m => `<option value="${m}" ${m === def ? 'selected' : ''}>${esc(monthName(m))}</option>`).join('')}</select></label><p class="hint">Przychód, koszty, zysk, najlepsze produkty i klienci, sprzedaż na platformach, nieudane i wystawowe wydruki oraz lista zleceń.${pdf ? '' : ' „Pobierz plik” zapisze raport, który otworzysz w przeglądarce. PDF zrobisz przez „Drukuj” → „Zapisz jako PDF”.'} CSV otworzysz w Excelu.</p>`,
-    [{ v: '', label: 'Anuluj' }, { v: 'csv', label: 'Pobierz CSV' }, { v: 'file', label: pdf ? 'Pobierz PDF' : 'Pobierz plik' }, { v: 'print', label: 'Drukuj', cls: 'primary' }]);
+    [{ v: '', label: 'Anuluj' }, { v: 'year', label: 'Twój rok' }, { v: 'csv', label: 'Pobierz CSV' }, { v: 'file', label: pdf ? 'Pobierz PDF' : 'Pobierz plik' }, { v: 'print', label: 'Drukuj', cls: 'primary' }]);
   if (!v) return; const ym = $('#rpM').value;
+  if (v === 'year') { openWrapped(+ym.slice(0, 4)); return; }
   if (v === 'print') report(ym);
   else if (v === 'csv') reportCsv(ym);
   else if (pdf){ reportBuild(ym); toast('Zapisuję PDF…'); try { if (await NATIVE.savePdf(`raport-${ym}.pdf`)) toast('Zapisano raport PDF'); } catch (e){ console.error(e); toast('⚠ Nie udało się zapisać PDF'); } }
