@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel administratora – wydrukowo.pl</title>
+<link rel="icon" href="../img/icon.png">
+<style>
+:root{--bg:#07080f;--bg2:#0d0f1a;--card:#141623;--card2:#1b1e2e;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--ink:#f1f2fa;--muted:#a3a9c2;--dim:#6b7190;
+  --accent:#7c5cff;--accent2:#22d3ee;--a1:124,92,255;--a2:34,211,238;--good:#34d399;--warn:#fbbf24;--bad:#f87171;--grad:linear-gradient(135deg,var(--accent),var(--accent2));
+  --font:"Inter","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(var(--a1),.18),transparent 60%),var(--bg);color:var(--ink);font:14px/1.5 var(--font)}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:11px;border:1px solid var(--line2);background:var(--card2);cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:rgba(var(--a1),.6)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.btn.danger{color:var(--bad);border-color:rgba(248,113,113,.4);background:none}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted)}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:9px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+input,select,textarea{width:100%;padding:9px 12px;border-radius:11px;border:1px solid var(--line2);background:var(--bg2);outline:none}
+input:focus,select:focus,textarea:focus{border-color:rgba(var(--a1),.8)}
+textarea{resize:vertical}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;flex:none}
+.logo svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linejoin:round}
+/* logowanie */
+#login{min-height:100%;display:grid;place-items:center;padding:24px}
+#login .card{width:min(400px,100%);display:flex;flex-direction:column;gap:14px;padding:28px}
+.err{color:var(--bad);font-size:13px;margin:0}
+/* układ */
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100%}
+aside{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;background:rgba(7,8,15,.6);position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;margin:0 6px 18px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;border:0;background:none;color:var(--muted);cursor:pointer;text-align:left}
+nav button:hover{color:var(--ink);background:var(--card)}
+nav button.on{color:var(--ink);background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
+nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--grad);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);padding:0 6px}
+main{padding:26px 30px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{font-size:24px;margin-right:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line2)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+.pill.stop{color:var(--bad);border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08)}.pill.stop i{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:9px;cursor:pointer;color:var(--muted);font-size:13px}
+.seg button.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* zgłoszenia */
+.tk-wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;align-items:start}
+.tk-list{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 210px);overflow:auto;padding-right:4px}
+.tk{display:flex;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;width:100%}
+.tk:hover{border-color:rgba(var(--a1),.5)}
+.tk.on{border-color:rgba(var(--a1),.9);box-shadow:0 0 0 1px rgba(var(--a1),.5)}
+.tk .ic{font-size:18px}
+.tk b{display:block}
+.tk .sub{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk .meta{font-size:11px;color:var(--dim);margin-top:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2);flex:none;margin-top:7px}
+.st{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:var(--card2);color:var(--muted);white-space:nowrap;height:fit-content}
+.st.new{color:var(--accent2);background:rgba(var(--a2),.12)}.st.open{color:var(--warn);background:rgba(251,191,36,.12)}.st.done{color:var(--good);background:rgba(52,211,153,.12)}
+.det{position:sticky;top:20px}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin:12px 0 0}
+.det dt{color:var(--muted)}.det dd{margin:0;word-break:break-word}
+.msgs{display:flex;flex-direction:column;gap:10px;margin:18px 0;max-height:46vh;overflow:auto}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;background:var(--card2);white-space:pre-wrap;word-break:break-word}
+.msg.admin{align-self:flex-end;background:rgba(var(--a1),.18);border-bottom-right-radius:6px}
+.msg.user{align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.tpl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.empty{text-align:center;color:var(--muted);padding:50px 20px}
+/* ogłoszenia */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ann{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid rgba(var(--a2),.35);background:rgba(var(--a2),.08)}
+.ann.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.09)}
+.ann.ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.09)}
+.ann p{margin:2px 0 0;color:var(--muted);white-space:pre-wrap}
+.ann-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ann-row:first-child{border-top:0}
+/* zatrzymanie */
+.switch{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2)}
+.switch.on{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.07)}
+.tg{position:relative;width:56px;height:32px;border-radius:16px;background:var(--card2);border:1px solid var(--line2);cursor:pointer;flex:none;padding:0}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:.2s}
+.tg[aria-checked=true]{background:var(--bad);border-color:var(--bad)}.tg[aria-checked=true]::after{left:27px;background:#fff}
+/* statystyki */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:14px}
+.bars div{flex:1;background:var(--grad);border-radius:6px 6px 2px 2px;min-height:3px;position:relative}
+.bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.blbl{display:flex;gap:6px;font-size:10px;color:var(--dim);margin-top:6px}.blbl span{flex:1;text-align:center}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.kv:first-of-type{border-top:0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line2);padding:10px 16px;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:10;opacity:0;transition:.2s;pointer-events:none}
+#toast.show{opacity:1}
+@media (max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{margin:0 auto 0 0}nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}nav button{width:auto}.side-foot{display:none}main{padding:18px}.tk-wrap,.grid2{grid-template-columns:1fr}.det{position:static}.tk-list{max-height:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="login" class="hidden">
+  <form class="card" id="loginForm">
+    <div class="row"><div class="logo"><svg viewBox="0 0 24 24"><path d="M5 16.5l7 4 7-4v-9l-7-4-7 4z"/><path d="M5 7.5l7 4 7-4M12 11.5v9"/></svg></div><div><h2 style="font-size:18px">Panel administratora</h2><div class="muted" style="font-size:12px">wydrukowo.pl</div></div></div>
+    <label class="f">E-mail<input name="email" type="email" autocomplete="username" required></label>
+    <label class="f">Hasło<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err hidden" id="loginErr" role="alert"></p>
+    <button class="btn primary" type="submit" style="justify-content:center">Zaloguj się</button>
+    <p class="muted" style="font-size:12px;margin:0">Zaloguj się tym samym kontem, którego używasz w programie (Profil → Chmura). Konto musi mieć nadane uprawnienia administratora.</p>
+  </form>
+</div>
+
+<div id="noAdmin" class="hidden" style="min-height:100%;display:grid;place-items:center;padding:24px">
+  <div class="card" style="max-width:560px">
+    <h2>To konto nie jest administratorem</h2>
+    <p class="muted">Zalogowano jako <b id="naEmail"></b>. Aby nadać uprawnienia, wklej w Supabase (SQL Editor) i uruchom:</p>
+    <pre style="white-space:pre-wrap;background:var(--bg2);padding:12px;border-radius:12px;font-size:12px" id="naSql"></pre>
+    <p class="muted" style="font-size:12px">Najpierw musi być uruchomiona aktualizacja bazy nr 4 (plik supabase-aktualizacja-4.sql).</p>
+    <div class="row"><button class="btn primary" type="button" id="naRetry">Sprawdź ponownie</button><button class="btn" type="button" data-logout>Wyloguj</button></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside>
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M5 16.5l7 4 7-4v-9l-7-4-7 4z"/><path d="M5 7.5l7 4 7-4M12 11.5v9"/></svg></div><div>wydrukowo.pl<small>panel administratora</small></div></div>
+    <nav id="nav">
+      <button data-v="tickets" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>Zgłoszenia<span class="badge hidden" id="bNew"></span></button>
+      <button data-v="ann"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/></svg>Ogłoszenia</button>
+      <button data-v="pause"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>Zatrzymanie i wersja</button>
+      <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6"/></svg>Statystyki</button>
+    </nav>
+    <div class="side-foot"><span id="meEmail"></span><button class="btn sm" type="button" data-logout>Wyloguj</button><a class="btn sm ghost" href="../app/" target="_blank" rel="noopener">Otwórz aplikację ↗</a></div>
+  </aside>
+  <main>
+    <div class="top"><h1 id="title">Zgłoszenia</h1><span class="pill" id="statePill"><i></i><span>Aplikacja działa</span></span><button class="btn sm" type="button" id="refresh">Odśwież</button></div>
+
+    <section data-sec="tickets">
+      <div class="row" style="margin-bottom:14px">
+        <div class="seg" id="tkFilter"><button data-s="active" class="on">Aktywne</button><button data-s="new">Nowe</button><button data-s="open">W toku</button><button data-s="done">Załatwione</button><button data-s="rejected">Zamknięte</button><button data-s="">Wszystkie</button></div>
+        <input id="tkSearch" type="search" placeholder="Szukaj w temacie, treści, kontakcie albo nr…" style="max-width:340px">
+      </div>
+      <div class="tk-wrap"><div class="tk-list" id="tkList"></div><div class="card det" id="tkDet"><div class="empty">Wybierz zgłoszenie z listy</div></div></div>
+    </section>
+
+    <section data-sec="ann" class="hidden">
+      <div class="grid2">
+        <form class="card" id="annForm" style="display:flex;flex-direction:column;gap:12px">
+          <h3 id="annFormTitle">Nowe ogłoszenie</h3>
+          <label class="f">Tytuł<input name="title" maxlength="120" required placeholder="np. Nowa wersja 1.0.22 – odznaki"></label>
+          <label class="f">Treść (opcjonalnie)<textarea name="body" rows="3" maxlength="2000" placeholder="Krótko, 1–2 zdania"></textarea></label>
+          <div class="grid2">
+            <label class="f">Rodzaj<select name="level"><option value="info">Informacja (niebieskie)</option><option value="ok">Dobra wiadomość (zielone)</option><option value="warn">Ostrzeżenie (żółte)</option></select></label>
+            <label class="f">Widoczne<select name="active"><option value="1">Tak</option><option value="0">Nie (szkic)</option></select></label>
+            <label class="f">Od (opcjonalnie)<input name="starts" type="datetime-local"></label>
+            <label class="f">Do (opcjonalnie)<input name="ends" type="datetime-local"></label>
+          </div>
+          <div><div class="muted" style="font-size:12px;margin-bottom:6px">Podgląd w aplikacji</div><div class="ann" id="annPrev"><div><b>Tytuł ogłoszenia</b></div></div></div>
+          <p class="err hidden" id="annErr"></p>
+          <div class="row"><button class="btn primary" type="submit">Zapisz ogłoszenie</button><button class="btn ghost hidden" type="button" id="annCancel">Anuluj edycję</button></div>
+        </form>
+        <div class="card"><h3>Wszystkie ogłoszenia</h3><div id="annList" style="margin-top:8px"></div></div>
+      </div>
+    </section>
+
+    <section data-sec="pause" class="hidden">
+      <div class="grid2">
+        <form class="card" id="cfgForm" style="display:flex;flex-direction:column;gap:14px">
+          <h3>Zatrzymanie aplikacji</h3>
+          <div class="switch" id="pauseBox"><button class="tg" type="button" role="switch" aria-checked="false" id="pauseTg" aria-label="Zatrzymaj aplikację"></button>
+            <div><b id="pauseLbl">Aplikacja działa</b><div class="muted" style="font-size:12px">Po zatrzymaniu wersja w przeglądarce i program na Windows pokazują ekran przerwy z Twoim komunikatem (najpóźniej po 5 minutach). Użytkownik może pobrać kopię swoich danych. Synchronizacja z chmurą jest wstrzymana. Ty, jako administrator, widzisz aplikację normalnie.</div></div></div>
+          <label class="f">Tytuł ekranu<input name="pause_title" maxlength="120" placeholder="Przerwa techniczna"></label>
+          <label class="f">Komunikat<textarea name="pause_msg" rows="3" maxlength="2000" placeholder="np. Aktualizujemy serwer. Wracamy dziś o 18:00."></textarea></label>
+          <h3 style="margin-top:10px">Minimalna wersja programu na Windows</h3>
+          <div class="grid2"><label class="f">Wersja (puste = bez blokady)<input name="min_version" placeholder="np. 1.0.22" pattern="\d+(\.\d+){0,3}"></label><div></div></div>
+          <label class="f">Komunikat dla starszych wersji<textarea name="min_msg" rows="2" maxlength="2000" placeholder="np. Ta wersja ma błąd w liczeniu prądu. Zaktualizuj program – to zajmie minutę."></textarea></label>
+          <p class="muted" style="font-size:12px;margin:0">Starsze wersje programu pokażą ekran z przyciskiem „Zaktualizuj program”. Wersji w przeglądarce to nie dotyczy – zawsze jest najnowsza.</p>
+          <p class="err hidden" id="cfgErr"></p>
+          <div class="row"><button class="btn primary" type="submit">Zapisz ustawienia</button><span class="muted" style="font-size:12px" id="cfgAt"></span></div>
+        </form>
+        <div class="card"><h3>Podgląd ekranu przerwy</h3>
+          <div style="margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:34px 20px;text-align:center;background:var(--bg)">
+            <div style="width:64px;height:64px;border-radius:20px;background:var(--grad);display:grid;place-items:center;margin:0 auto;font-size:28px">⏸</div>
+            <h2 id="pvTitle" style="margin:16px 0 6px">Przerwa techniczna</h2><p class="muted" id="pvMsg" style="white-space:pre-wrap"></p>
+            <div class="row" style="justify-content:center"><span class="btn sm">Sprawdź ponownie</span><span class="btn sm">⬇ Pobierz kopię danych</span></div>
+          </div></div>
+      </div>
+    </section>
+
+    <section data-sec="stats" class="hidden">
+      <div class="stats" id="statCards"></div>
+      <div class="grid2">
+        <div class="card"><h3>Nowe konta – ostatnie 12 tygodni</h3><div class="bars" id="sBars"></div><div class="blbl" id="sLbl"></div></div>
+        <div class="card"><h3>Zgłoszenia</h3><div id="sTk" style="margin-top:8px"></div><h3 style="margin-top:18px">Wersje w zgłoszeniach (90 dni)</h3><div id="sVer" style="margin-top:8px"></div></div>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:14px">Liczby pochodzą tylko z bazy: konta w chmurze, pracownie i zgłoszenia. Osób używających programu bez konta nie liczymy i nie śledzimy.</p>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+const URL_ = 'https://bgljqqypotonizvljtxj.supabase.co', KEY = 'sb_publishable_tzy6EREp7KSTz6ENySU_bw_VAN2SJbI', SK = 'wydrukowo-admin';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const when = d => d ? new Date(d).toLocaleString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+const CAT = { bug: ['🐞', 'Błąd'], idea: ['💡', 'Pomysł'], question: ['❓', 'Pytanie'], other: ['✉️', 'Inne'] };
+const ST = { new: 'Nowe', open: 'W toku', done: 'Załatwione', rejected: 'Zamknięte' };
+const TPL = ['Dzięki za zgłoszenie! Sprawdzam to.', 'Poprawione – zmiana będzie w najbliższej aktualizacji.', 'Dzięki za pomysł – trafił na listę planów.', 'Czy możesz napisać, w której wersji i po jakim kliknięciu to się dzieje?'];
+let ses = null; try { ses = JSON.parse(localStorage.getItem(SK)); } catch {}
+let view = 'tickets', filter = 'active', search = '', tickets = [], cur = null, cfg = null, editAnn = null;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600); };
+const saveSes = s => { ses = s ? { access_token: s.access_token, refresh_token: s.refresh_token, expires_at: s.expires_at || Math.floor(Date.now() / 1000) + (s.expires_in || 3600), email: s.user?.email || ses?.email, id: s.user?.id || ses?.id } : null; ses ? localStorage.setItem(SK, JSON.stringify(ses)) : localStorage.removeItem(SK); };
+
+async function token(){
+  if (!ses) throw Object.assign(new Error('Nie zalogowano'), { auth: 1 });
+  if (ses.expires_at - 60 > Date.now() / 1000) return ses.access_token;
+  const r = await fetch(URL_ + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: ses.refresh_token }) });
+  if (!r.ok){ saveSes(null); throw Object.assign(new Error('Sesja wygasła – zaloguj się ponownie'), { auth: 1 }); }
+  saveSes(await r.json()); return ses.access_token;
+}
+async function rpc(fn, body = {}){
+  const t = await token();
+  const r = await fetch(URL_ + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch {}
+  if (!r.ok){ const m = j && (j.message || j.msg) || 'Błąd ' + r.status; throw Object.assign(new Error(r.status === 404 ? 'Brak funkcji w bazie – uruchom supabase-aktualizacja-4.sql' : m), { status: r.status, auth: r.status === 401 }); }
+  return j;
+}
+const fail = e => { if (e.auth){ show('login'); } toast('⚠ ' + e.message); };
+
+function show(which){
+  $('#login').classList.toggle('hidden', which !== 'login'); $('#noAdmin').classList.toggle('hidden', which !== 'noAdmin'); $('#app').classList.toggle('hidden', which !== 'app');
+  if (which === 'login') setTimeout(() => $('#loginForm').email.focus(), 30);
+}
+async function boot(){
+  if (!ses) return show('login');
+  try {
+    const ok = await rpc('admin_check');
+    if (!ok){ $('#naEmail').textContent = ses.email || ''; $('#naSql').textContent = `insert into public.admins (user_id) select id from auth.users where email = '${ses.email || 'TWOJ@ADRES.pl'}' on conflict do nothing;`; return show('noAdmin'); }
+    $('#meEmail').textContent = ses.email || ''; show('app'); go(view); loadCfg(); loadTickets();
+  } catch (e){ if (e.auth) return show('login'); show('login'); const er = $('#loginErr'); er.textContent = e.message; er.classList.remove('hidden'); }
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); const F = e.target, er = $('#loginErr'), b = F.querySelector('button'); er.classList.add('hidden'); b.disabled = true;
+  try {
+    const r = await fetch(URL_ + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: F.email.value.trim(), password: F.password.value }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(/Invalid login/.test(j.msg || j.error_description || '') ? 'Zły e-mail lub hasło' : (j.msg || j.error_description || 'Nie udało się zalogować'));
+    saveSes(j); F.password.value = ''; await boot();
+  } catch (e2){ er.textContent = e2.message === 'Failed to fetch' ? 'Brak połączenia z internetem' : e2.message; er.classList.remove('hidden'); }
+  finally { b.disabled = false; }
+});
+$$('[data-logout]').forEach(b => b.addEventListener('click', () => { saveSes(null); show('login'); }));
+$('#naRetry').addEventListener('click', boot);
+
+function go(v){
+  view = v; $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $$('main section').forEach(s => s.classList.toggle('hidden', s.dataset.sec !== v));
+  $('#title').textContent = { tickets: 'Zgłoszenia', ann: 'Ogłoszenia', pause: 'Zatrzymanie i wersja', stats: 'Statystyki' }[v];
+  if (v === 'ann') loadAnn(); if (v === 'stats') loadStats(); if (v === 'pause') fillCfg();
+}
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
+$('#refresh').addEventListener('click', () => { loadCfg(); if (view === 'tickets') loadTickets(); else go(view); });
+
+/* ---- zgłoszenia ---- */
+async function loadTickets(){
+  try { tickets = await rpc('admin_tickets', { p_status: filter || null, p_search: search || null, p_limit: 200 }) || []; drawTickets(); badge(); }
+  catch (e){ fail(e); }
+}
+async function badge(){
+  try { const L = filter === 'active' && !search ? tickets : await rpc('admin_tickets', { p_status: 'active', p_limit: 500 }) || [];
+    const n = L.reduce((a, t) => a + (t.unread ? 1 : 0), 0); const b = $('#bNew'); b.textContent = n; b.classList.toggle('hidden', !n); document.title = (n ? `(${n}) ` : '') + 'Panel administratora – wydrukowo.pl'; } catch {}
+}
+function drawTickets(){
+  $('#tkList').innerHTML = tickets.length ? tickets.map(t => `<button class="tk${cur && cur.id === t.id ? ' on' : ''}" data-id="${t.id}">${t.unread ? '<i class="dot" title="Nowa wiadomość"></i>' : ''}<span class="ic">${(CAT[t.category] || CAT.other)[0]}</span>
+    <span style="flex:1;min-width:0"><b>${esc(t.subject)}</b><span class="sub">${t.last ? (t.last.author === 'admin' ? 'Ty: ' : '') + esc(t.last.body) : ''}</span><span class="meta">nr ${t.id} · ${esc(when(t.updated_at))} · ${esc(t.app_version || '?')} · ${t.messages} wiad.</span></span>
+    <span class="st ${t.status}">${ST[t.status]}</span></button>`).join('') : '<div class="empty">Brak zgłoszeń w tym widoku</div>';
+}
+$('#tkFilter').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; filter = b.dataset.s; $$('#tkFilter button').forEach(x => x.classList.toggle('on', x === b)); loadTickets(); });
+let sT; $('#tkSearch').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { search = e.target.value.trim(); loadTickets(); }, 300); });
+$('#tkList').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openTicket(+b.dataset.id); });
+async function openTicket(id){
+  try { cur = await rpc('admin_ticket', { p_id: id }); drawDet(); const t = tickets.find(x => x.id === id); if (t) t.unread = 0; drawTickets(); badge(); }
+  catch (e){ fail(e); }
+}
+function drawDet(){
+  const t = cur, c = CAT[t.category] || CAT.other;
+  $('#tkDet').innerHTML = `<div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>${c[0]} ${esc(t.subject)}</h3><div class="muted" style="font-size:12px">nr ${t.id} · ${c[1]} · wysłane ${esc(when(t.created_at))}</div></div>
+      <select id="dStatus" style="width:auto" aria-label="Status">${Object.entries(ST).map(([k, v]) => `<option value="${k}"${k === t.status ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
+    <dl><dt>Wersja</dt><dd>${esc(t.app_version || '—')}</dd><dt>Urządzenie</dt><dd>${esc(t.platform || '—')}</dd>
+      <dt>Kontakt</dt><dd>${t.contact ? esc(t.contact) : '<span class="muted">nie podano</span>'}</dd><dt>Konto</dt><dd>${t.has_account ? esc(t.email || 'tak') : '<span class="muted">bez konta</span>'}</dd>
+      <dt>Urządzenie nr</dt><dd class="muted">${esc(t.device)}…</dd></dl>
+    <div class="msgs" id="dMsgs">${t.messages.map(m => `<div class="msg ${m.author}">${esc(m.body)}<small>${m.author === 'admin' ? 'Ty (wydrukowo.pl)' : 'Użytkownik'} · ${esc(when(m.at))}</small></div>`).join('')}</div>
+    <div class="tpl">${TPL.map((x, i) => `<button class="btn sm" type="button" data-tpl="${i}">${esc(x.length > 34 ? x.slice(0, 32) + '…' : x)}</button>`).join('')}</div>
+    <form id="dReply" style="display:flex;flex-direction:column;gap:8px"><textarea name="body" rows="3" maxlength="10000" placeholder="Odpowiedź – użytkownik zobaczy ją w programie (Moje zgłoszenia)" aria-label="Odpowiedź"></textarea>
+      <div class="row"><button class="btn primary" type="submit">Odpowiedz</button><button class="btn" type="submit" data-done>Odpowiedz i oznacz jako załatwione</button><span style="margin-left:auto"></span><button class="btn danger sm" type="button" id="dDel">Usuń (spam)</button></div></form>`;
+  const ms = $('#dMsgs'); ms.scrollTop = ms.scrollHeight;
+}
+$('#tkDet').addEventListener('click', async e => {
+  const tp = e.target.closest('[data-tpl]'); if (tp){ const ta = $('#dReply').body; ta.value = (ta.value ? ta.value + '\n' : '') + TPL[+tp.dataset.tpl]; ta.focus(); return; }
+  if (e.target.id === 'dDel'){ if (!confirm(`Usunąć zgłoszenie nr ${cur.id} razem z rozmową? Tego nie da się cofnąć.`)) return;
+    try { await rpc('admin_ticket_delete', { p_id: cur.id }); cur = null; $('#tkDet').innerHTML = '<div class="empty">Zgłoszenie usunięte</div>'; loadTickets(); } catch (e2){ fail(e2); } }
+});
+$('#tkDet').addEventListener('change', async e => { if (e.target.id !== 'dStatus') return; try { cur = await rpc('admin_ticket_status', { p_id: cur.id, p_status: e.target.value }); toast('Status: ' + ST[cur.status]); loadTickets(); } catch (e2){ fail(e2); } });
+$('#tkDet').addEventListener('submit', async e => {
+  e.preventDefault(); const F = e.target, body = F.body.value.trim(); if (!body) return F.body.focus();
+  const done = e.submitter && e.submitter.hasAttribute('data-done'); $$('#dReply button').forEach(b => b.disabled = true);
+  try { cur = await rpc('admin_ticket_reply', { p_id: cur.id, p_body: body, p_status: done ? 'done' : null }); drawDet(); toast('Odpowiedź wysłana ✓'); loadTickets(); }
+  catch (e2){ fail(e2); $$('#dReply button').forEach(b => b.disabled = false); }
+});
+$('#tkDet').addEventListener('keydown', e => { if (e.target.name === 'body' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#dReply').requestSubmit(); });
+
+/* ---- ustawienia: zatrzymanie, wersja ---- */
+async function loadCfg(){ try { cfg = await rpc('admin_config'); pill(); if (view === 'pause') fillCfg(); } catch (e){ fail(e); } }
+function pill(){ const p = $('#statePill'); p.classList.toggle('stop', !!cfg?.paused); p.querySelector('span').textContent = cfg?.paused ? 'Aplikacja ZATRZYMANA' : 'Aplikacja działa'; }
+function fillCfg(){
+  if (!cfg) return; const F = $('#cfgForm');
+  for (const k of ['pause_title', 'pause_msg', 'min_version', 'min_msg']) F[k].value = cfg[k] || '';
+  setTg(cfg.paused); $('#cfgAt').textContent = cfg.updated_at ? 'Ostatnia zmiana: ' + when(cfg.updated_at) : ''; prevCfg();
+}
+function setTg(on){ $('#pauseTg').setAttribute('aria-checked', on); $('#pauseBox').classList.toggle('on', on); $('#pauseLbl').textContent = on ? 'Aplikacja będzie zatrzymana' : 'Aplikacja działa'; }
+function prevCfg(){ const F = $('#cfgForm'); $('#pvTitle').textContent = F.pause_title.value || 'Przerwa techniczna'; $('#pvMsg').textContent = F.pause_msg.value || 'Program jest chwilowo wyłączony. Wróć za jakiś czas.'; }
+$('#cfgForm').addEventListener('input', prevCfg);
+$('#pauseTg').addEventListener('click', () => setTg($('#pauseTg').getAttribute('aria-checked') !== 'true'));
+$('#cfgForm').addEventListener('submit', async e => {
+  e.preventDefault(); const F = e.target, er = $('#cfgErr'), paused = $('#pauseTg').getAttribute('aria-checked') === 'true'; er.classList.add('hidden');
+  if (paused && !cfg.paused && !confirm('Zatrzymać aplikację dla wszystkich użytkowników?\n\nW ciągu kilku minut zobaczą ekran przerwy. Wznowisz ją tutaj w każdej chwili.')) return;
+  try { cfg = await rpc('admin_config_set', { p_paused: paused, p_pause_title: F.pause_title.value, p_pause_msg: F.pause_msg.value, p_min_version: F.min_version.value.trim(), p_min_msg: F.min_msg.value });
+    fillCfg(); pill(); toast(cfg.paused ? 'Aplikacja zatrzymana' : 'Zapisano ✓'); }
+  catch (e2){ er.textContent = e2.message; er.classList.remove('hidden'); }
+});
+
+/* ---- ogłoszenia ---- */
+const dtIn = v => { if (!v) return ''; const d = new Date(v), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+const LV = { info: 'Informacja', ok: 'Dobra wiadomość', warn: 'Ostrzeżenie' };
+let anns = [];
+async function loadAnn(){ try { anns = await rpc('admin_announcements') || []; drawAnn(); } catch (e){ fail(e); } }
+function annState(a){ const now = Date.now(); if (!a.active) return ['szkic', '']; if (a.ends_at && new Date(a.ends_at) <= now) return ['zakończone', '']; if (a.starts_at && new Date(a.starts_at) > now) return ['zaplanowane', 'open']; return ['widoczne', 'done']; }
+function drawAnn(){
+  $('#annList').innerHTML = anns.length ? anns.map(a => { const [s, c] = annState(a); return `<div class="ann-row"><div style="flex:1;min-width:0"><b>${esc(a.title)}</b><div class="muted" style="font-size:12px">${LV[a.level]}${a.starts_at ? ' · od ' + esc(when(a.starts_at)) : ''}${a.ends_at ? ' · do ' + esc(when(a.ends_at)) : ''}</div></div>
+    <span class="st ${c}">${s}</span><button class="btn sm" data-ae="${a.id}">Edytuj</button><button class="btn sm danger" data-ad="${a.id}">Usuń</button></div>`; }).join('') : '<div class="empty" style="padding:30px">Brak ogłoszeń</div>';
+}
+function prevAnn(){ const F = $('#annForm'); $('#annPrev').className = 'ann ' + F.level.value; $('#annPrev').innerHTML = `<div><b>${esc(F.title.value || 'Tytuł ogłoszenia')}</b>${F.body.value ? `<p>${esc(F.body.value)}</p>` : ''}</div>`; }
+$('#annForm').addEventListener('input', prevAnn);
+function annReset(){ editAnn = null; $('#annForm').reset(); $('#annFormTitle').textContent = 'Nowe ogłoszenie'; $('#annCancel').classList.add('hidden'); prevAnn(); }
+$('#annCancel').addEventListener('click', annReset);
+$('#annList').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-ae]'), dl = e.target.closest('[data-ad]');
+  if (ed){ const a = anns.find(x => x.id === +ed.dataset.ae), F = $('#annForm'); editAnn = a.id; F.title.value = a.title; F.body.value = a.body; F.level.value = a.level; F.active.value = a.active ? '1' : '0'; F.starts.value = dtIn(a.starts_at); F.ends.value = dtIn(a.ends_at);
+    $('#annFormTitle').textContent = 'Edycja ogłoszenia'; $('#annCancel').classList.remove('hidden'); prevAnn(); F.title.focus(); }
+  if (dl){ const a = anns.find(x => x.id === +dl.dataset.ad); if (!confirm(`Usunąć ogłoszenie „${a.title}”?`)) return; try { await rpc('admin_announcement_delete', { p_id: a.id }); if (editAnn === a.id) annReset(); loadAnn(); toast('Usunięto'); } catch (e2){ fail(e2); } }
+});
+$('#annForm').addEventListener('submit', async e => {
+  e.preventDefault(); const F = e.target, er = $('#annErr'); er.classList.add('hidden');
+  const iso = v => v ? new Date(v).toISOString() : null;
+  try { await rpc('admin_announcement_save', { p_id: editAnn, p_title: F.title.value, p_body: F.body.value, p_level: F.level.value, p_active: F.active.value === '1', p_starts: iso(F.starts.value), p_ends: iso(F.ends.value) });
+    toast(editAnn ? 'Zapisano zmiany ✓' : 'Ogłoszenie dodane ✓'); annReset(); loadAnn(); }
+  catch (e2){ er.textContent = e2.message; er.classList.remove('hidden'); }
+});
+
+/* ---- statystyki ---- */
+async function loadStats(){
+  try {
+    const s = await rpc('admin_stats'), t = s.tickets || {}, open = (t.new || 0) + (t.open || 0);
+    const card = (v, l) => `<div class="card stat"><b>${v}</b><span>${l}</span></div>`;
+    $('#statCards').innerHTML = card(s.users, 'kont w chmurze') + card('+' + s.users_30d, 'nowych kont (30 dni)') + card(s.workspaces, 'pracowni') + card(s.teams, 'zespołów (2+ osoby)')
+      + card(s.active_7d, 'aktywnych pracowni (7 dni)') + card(s.active_30d, 'aktywnych pracowni (30 dni)') + card(s.prints, 'wydruków w chmurze') + card(open, 'otwartych zgłoszeń');
+    const weeks = []; for (let i = 11; i >= 0; i--){ const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - i * 7); weeks.push(d); }
+    const p = n => String(n).padStart(2, '0'), key = d => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    const m = Object.fromEntries((s.signups || []).map(x => [x.d, x.n])), vals = weeks.map(w => m[key(w)] || 0), max = Math.max(1, ...vals);
+    $('#sBars').innerHTML = vals.map(v => `<div style="height:${Math.max(2, v / max * 100)}%" title="${v}"><span>${v || ''}</span></div>`).join('');
+    $('#sLbl').innerHTML = weeks.map(w => `<span>${w.getDate()}.${p(w.getMonth() + 1)}</span>`).join('');
+    const bc = s.by_category || {};
+    $('#sTk').innerHTML = Object.entries(ST).map(([k, v]) => `<div class="kv"><span>${v}</span><b>${t[k] || 0}</b></div>`).join('') + `<div class="kv"><span>Nowe w 30 dni</span><b>${s.tickets_30d}</b></div>`
+      + Object.entries(CAT).map(([k, v]) => `<div class="kv"><span>${v[0]} ${v[1]}</span><b>${bc[k] || 0}</b></div>`).join('');
+    $('#sVer').innerHTML = (s.versions || []).length ? s.versions.map(x => `<div class="kv"><span>${esc(x.v)}</span><b>${x.n}</b></div>`).join('') : '<div class="muted">Brak danych</div>';
+  } catch (e){ fail(e); }
+}
+
+setInterval(() => { if (!document.hidden && ses && !$('#app').classList.contains('hidden')){ if (view === 'tickets') loadTickets(); else badge(); } }, 60000);
+boot();
+})();
+</script>
+</body>
+</html>

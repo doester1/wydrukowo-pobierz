@@ -433,6 +433,52 @@ nav .badge{background:color-mix(in srgb,var(--warn) 18%,transparent);font-varian
 .side-foot{gap:10px}
 .kbd{border:0;padding:0 4px;font-size:12px;line-height:1.9}
 .donate-chip{background:none;border-color:var(--line);font-weight:500}
+/* zgłoszenia, ogłoszenia, zatrzymanie */
+.tk-chip{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.tk-chip:hover{color:var(--ink);border-color:rgba(var(--a1),.5)}
+.tk-chip .badge{margin-left:auto}
+.tk-tabs{margin-bottom:16px}
+.tk-tabs .badge{margin-left:6px}
+.tk-pane{display:flex;flex-direction:column;gap:12px}
+.tk-cats{display:flex;flex-wrap:wrap;gap:8px}
+.tk-cats label{cursor:pointer}
+.tk-cats input{position:absolute;opacity:0;pointer-events:none}
+.tk-cats span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--muted);transition:.15s}
+.tk-cats input:checked+span{color:var(--ink);border-color:rgba(var(--a1),.7);background:rgba(var(--a1),.12)}
+.tk-cats input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.tk-err{color:var(--bad);font-size:13px;margin:0}
+#tkBack{align-self:flex-start}
+.tk-item{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;margin-bottom:8px}
+.tk-item:hover{border-color:rgba(var(--a1),.5)}
+.tk-item b{display:block;font-size:14px}
+.tk-item small{color:var(--muted);font-size:12px}
+.tk-item .tk-ic{font-size:18px;line-height:1.2}
+.tk-item .tk-st{margin-left:auto;flex:none}
+.tk-st{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:var(--card2);color:var(--muted);white-space:nowrap}
+.tk-st.new{color:var(--accent2);background:rgba(var(--a2),.12)}.tk-st.open{color:var(--warn);background:rgba(251,191,36,.12)}.tk-st.done{color:var(--good);background:rgba(52,211,153,.12)}
+.tk-unread{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2);flex:none;margin-top:6px}
+.tk-msgs{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.tk-msg{max-width:85%;padding:10px 14px;border-radius:16px;background:var(--card2);white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.45}
+.tk-msg.user{align-self:flex-end;background:rgba(var(--a1),.16);border-bottom-right-radius:6px}
+.tk-msg.admin{align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:6px}
+.tk-msg small{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+.tk-reply{display:flex;gap:8px;align-items:flex-end}
+.tk-reply textarea{flex:1;resize:vertical}
+#annBar{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+#annBar.hidden{display:none}
+.ann{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(var(--a2),.35);background:rgba(var(--a2),.08);font-size:14px}
+.ann.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.09)}
+.ann.ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.09)}
+.ann.admin{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1)}
+.ann div{flex:1;min-width:0}.ann p{margin:2px 0 0;color:var(--muted);white-space:pre-wrap}
+.ann button{flex:none}
+.lock-dlg{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border-radius:0!important;border:0;background:var(--bg)}
+.lock-dlg::backdrop{background:var(--bg)}
+.lock-box{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+.lock-ic{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:36px;background:var(--grad);color:#fff;box-shadow:0 18px 50px rgba(var(--a1),.35)}
+.lock-box h2{font-size:28px;margin:24px 0 8px}
+.lock-box p{color:var(--muted);white-space:pre-wrap;line-height:1.5}
+.lock-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px}
 .donate-chip svg.i{color:#f472b6}
 .donate-chip:hover svg.i{animation:beat .7s var(--ease) infinite}
 @keyframes beat{30%{transform:scale(1.25)}}
@@ -863,6 +909,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
     <button data-view="settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ustawienia</button>
   </nav>
   <div class="side-foot">
+    <button class="tk-chip" id="tkBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg> Zgłoś problem lub pomysł<span class="badge hidden" id="tkBadge"></span></button>
     <a class="donate-chip hidden" id="donateBtn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Wesprzyj projekt</a>
     <button class="cloud-chip hidden" id="cloudChip" type="button"><span id="cloudChipAv"></span><span class="ct"><b id="cloudChipName">Profil</b><span><i class="cdot"></i><span id="cloudChipTxt">Chmura</span></span></span></button>
     <div class="kbd"><kbd>Ctrl</kbd>+<kbd>K</kbd> szukaj i akcje<br><kbd>N</kbd> nowy wydruk</div>
@@ -879,6 +926,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 </div>
 <div id="tip"></div>
 <main>
+  <div id="annBar" class="hidden" role="status"></div>
   <div class="topbar">
     <h1 id="pageTitle">Pulpit</h1>
     <div class="search" id="openCmd"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Szukaj wydruków, klientów, akcji…</span><kbd>Ctrl K</kbd></div>
@@ -1257,6 +1305,46 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
   <div class="dlg-foot"><div class="spacer"></div><button class="btn" type="button" id="updLater">Później</button><button class="btn primary" type="button" id="updGo">Pobierz i zainstaluj</button></div>
 </dialog>
 
+<!-- ============ DIALOG: ZGŁOSZENIA (błąd / pomysł / pytanie) ============ -->
+<dialog id="tkDlg" style="width:min(620px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2 id="tkTitle">Zgłoś problem lub pomysł</h2><button class="btn ghost icon" type="button" data-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body">
+    <div class="seg tk-tabs" id="tkTabs"><button type="button" data-tk="new" class="on">Nowe zgłoszenie</button><button type="button" data-tk="list">Moje zgłoszenia<span class="badge hidden" id="tkTabBadge"></span></button></div>
+    <form id="tkForm" class="tk-pane" data-pane="new" novalidate>
+      <div class="tk-cats" role="radiogroup" aria-label="Rodzaj zgłoszenia">
+        <label><input type="radio" name="category" value="bug" checked><span>🐞 Błąd</span></label>
+        <label><input type="radio" name="category" value="idea"><span>💡 Pomysł</span></label>
+        <label><input type="radio" name="category" value="question"><span>❓ Pytanie</span></label>
+        <label><input type="radio" name="category" value="other"><span>✉️ Inne</span></label>
+      </div>
+      <label class="f">Temat<input name="subject" maxlength="120" placeholder="np. Nie wczytuje pliku .3mf z Orca Slicer" required></label>
+      <label class="f">Opis<textarea name="body" rows="6" maxlength="5000" placeholder="Co się stało, co klikasz i czego się spodziewasz? Przy błędzie: kiedy się pojawia." required></textarea></label>
+      <label class="f">Kontakt (opcjonalnie)<input name="contact" maxlength="200" placeholder="e-mail albo telefon, jeśli wolisz odpowiedź poza programem"></label>
+      <p class="hint" id="tkInfo"></p>
+      <p class="tk-err hidden" id="tkErr" role="alert"></p>
+    </form>
+    <div class="tk-pane hidden" data-pane="list"><div id="tkList"></div></div>
+    <div class="tk-pane hidden" data-pane="thread"><button class="btn ghost sm" type="button" id="tkBack">← Wszystkie zgłoszenia</button><div id="tkThread"></div>
+      <form id="tkReply" class="tk-reply"><textarea name="body" rows="2" maxlength="5000" placeholder="Dopisz wiadomość…" aria-label="Twoja wiadomość"></textarea><button class="btn primary" type="submit">Wyślij</button></form></div>
+  </div>
+  <div class="dlg-foot" id="tkFoot"><div class="spacer"></div><button class="btn" type="button" data-close>Anuluj</button><button class="btn primary" type="submit" form="tkForm" id="tkSend">Wyślij zgłoszenie</button></div>
+</dialog>
+
+<!-- ============ EKRAN: ZATRZYMANIE / WYMAGANA AKTUALIZACJA ============ -->
+<dialog id="lockDlg" class="lock-dlg" aria-labelledby="lockTitle">
+  <div class="lock-box">
+    <div class="lock-ic" id="lockIc">⏸</div>
+    <h2 id="lockTitle"></h2>
+    <p id="lockMsg"></p>
+    <div class="lock-act">
+      <button class="btn primary hidden" type="button" id="lockUpd">Zaktualizuj program</button>
+      <button class="btn" type="button" id="lockRetry">Sprawdź ponownie</button>
+      <button class="btn" type="button" id="lockBackup">⬇ Pobierz kopię danych</button>
+    </div>
+    <p class="hint" id="lockHint">Twoje dane są bezpieczne – zostają na tym urządzeniu.</p>
+  </div>
+</dialog>
+
 <!-- ============ DIALOG: LINK DLA KLIENTA ============ -->
 <dialog id="trkDlg" style="width:min(560px,calc(100vw - 24px))">
   <div class="dlg-head"><h2>Link dla klienta</h2><button class="btn ghost icon" type="button" data-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1278,7 +1366,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
   <div class="dlg-body"><div class="more-grid">
     <button type="button" data-goto="clients"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Klienci<span class="badge hidden" id="mbClients"></span></button><button type="button" data-goto="filaments"><svg class="i" aria-hidden="true"><use href="#i-spool"/></svg>Filamenty<span class="badge hidden" id="mbFil"></span></button><button type="button" data-goto="calc"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg>Wyceny<span class="badge hidden" id="mbQuotes"></span></button>
     <button type="button" data-act="slicer" data-target="new"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Ze slicera</button><button type="button" data-goto="profile"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Profil</button><button type="button" data-goto="settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg>Ustawienia</button>
-    <button type="button" data-more="theme"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>Motyw</button><a id="moreDonate" class="hidden" target="_blank" rel="noopener"></a>
+    <button type="button" data-more="theme"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>Motyw</button><button type="button" data-more="tk"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Zgłoś problem<span class="badge hidden" id="mbTk"></span></button><a id="moreDonate" class="hidden" target="_blank" rel="noopener"></a>
   </div></div></dialog>
 
 <!-- ============ DIALOG: KATALOG ============ -->
@@ -3417,8 +3505,9 @@ function renderCmd(){
     ['users', 'Klienci', () => go('clients')], ['spool', 'Filamenty', () => go('filaments')], ['calc', 'Kalkulator wyceny', () => go('calc')], ['gear', 'Ustawienia', () => go('settings')], ['user', 'Profil i konto', () => go('profile')],
     ['plus', 'Nowy filament', () => openCat('fil')], ['plus', 'Nowy klient', () => openClient(null)], ['wallet', 'Pokaż niezapłacone', () => { go('prints'); $('#pStatus').value = 'unpaid'; renderPrints(); }],
     ['shield', 'Pobierz kopię zapasową', backup], ['moon', 'Przełącz motyw jasny / ciemny', toggleTheme],
+    ['mail', 'Zgłoś problem lub pomysł', () => tkOpen()], ['mail', 'Moje zgłoszenia', () => tkOpen('list')],
     ['clock', 'Historia zmian', () => histOpen()], ['chart', 'Twój rok w druku 3D (podsumowanie roku)', () => openWrapped()], ['target', 'Odznaki', () => achOpenAll()],
-  ].filter(a => !isHelper() || ['Zlecenia (tablica)', 'Filamenty', 'Profil i konto', 'Przełącz motyw jasny / ciemny'].includes(a[1])).filter(a => !q || a[1].toLowerCase().includes(q)).map(a => ({ g: 'Akcje', ico: a[0], t: a[1], fn: a[2] }));
+  ].filter(a => !isHelper() || ['Zlecenia (tablica)', 'Filamenty', 'Profil i konto', 'Przełącz motyw jasny / ciemny', 'Zgłoś problem lub pomysł', 'Moje zgłoszenia'].includes(a[1])).filter(a => !q || a[1].toLowerCase().includes(q)).map(a => ({ g: 'Akcje', ico: a[0], t: a[1], fn: a[2] }));
   const prints = q ? db.prints.filter(p => [p.name, p.client, p.notes].join(' ').toLowerCase().includes(q)).slice(0, 8)
     .map(p => ({ g: 'Wydruki', ico: 'cube', t: p.name, sub: `${p.client || '—'} · ${fmtDate(p.date)}`, fn: () => openPrint(p.id) })) : [];
   const clients = q && !isHelper() ? clientStats().filter(c => c.name.toLowerCase().includes(q)).slice(0, 5).map(c => ({ g: 'Klienci', ico: 'user', t: c.name, sub: `${c.n} zam.`, fn: () => openClient(c.name) })) : [];
@@ -3846,7 +3935,7 @@ async function cPull(initial){
   return changed;
 }
 async function cloudSync(){
-  if (!cloudOn()) return;
+  if (!cloudOn() || appPaused()) return;   // aplikacja zatrzymana przez administratora – nie synchronizujemy
   if (cloudBusy){ cloudAgain = true; return; }
   cloudBusy = true; cStatus('sync');
   try {
@@ -4248,7 +4337,7 @@ function setNav(){
 $('#setNav').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) $('#' + b.dataset.to).scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); });
 if ('IntersectionObserver' in window){ const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting){ $$('#setNav button').forEach(b => b.classList.toggle('on', b.dataset.to === e.target.id)); } }, { rootMargin: '-90px 0px -65% 0px' }); setTimeout(() => $$('.set-body .card').forEach(c => io.observe(c)), 400); }
 $('#tabbar').addEventListener('click', e => { if (e.target.closest('#tabMore')) $('#moreDlg').showModal(); });
-$('#moreDlg').addEventListener('click', e => { if (e.target === $('#moreDlg') || e.target.closest('[data-goto],[data-act],[data-more]')) $('#moreDlg').close(); if (e.target.closest('[data-more=theme]')) toggleTheme(); });
+$('#moreDlg').addEventListener('click', e => { if (e.target === $('#moreDlg') || e.target.closest('[data-goto],[data-act],[data-more]')) $('#moreDlg').close(); if (e.target.closest('[data-more=theme]')) toggleTheme(); if (e.target.closest('[data-more=tk]')) tkOpen(); });
 // zamknięcie okna kliknięciem obok (tylko okna bez formularza)
 let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { navPill(); if (view === 'dashboard') renderDashboard(); if (view === 'board') stageSync(); }, 180); });
 
@@ -4880,6 +4969,132 @@ if (DONATE_URL){   // przyciski „Wesprzyj”
   for (const id of ['#donateBtn', '#donateLink']) $(id).href = DONATE_URL;
   $('#donateBtn').classList.remove('hidden'); $('#donateCard').classList.remove('hidden');
 }
+
+/* ======================= ZGŁOSZENIA, OGŁOSZENIA, ZATRZYMANIE (panel administratora) ======================= */
+// Działa bez konta: zgłoszenie dostaje tajny klucz zapisany tylko na tym urządzeniu.
+const TK_KEY = 'druk3d-tickets', AS_KEY = 'druk3d-appstate';
+const TK_CAT = { bug: ['🐞', 'Błąd'], idea: ['💡', 'Pomysł'], question: ['❓', 'Pytanie'], other: ['✉️', 'Inne'] };
+const TK_ST = { new: 'Wysłane', open: 'W toku', done: 'Załatwione', rejected: 'Zamknięte' };
+let tk = (() => { try { return JSON.parse(localStorage.getItem(TK_KEY)) || {}; } catch { return {}; } })();
+tk.tokens = Array.isArray(tk.tokens) ? tk.tokens : []; tk.seen = tk.seen || {}; tk.list = Array.isArray(tk.list) ? tk.list : [];
+if (!tk.device) tk.device = 'd-' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+const tkSave = () => { try { localStorage.setItem(TK_KEY, JSON.stringify(tk)); } catch {} };
+tkSave();
+const tkCan = () => cloudConfigured();
+const tkAuth = () => !!(cs && cs.session);
+const appVer = () => NATIVE ? String(NATIVE.info().version || '') : 'web';
+const appPlat = () => NATIVE ? 'Windows (program)' : 'Przeglądarka' + (matchMedia('(pointer:coarse)').matches ? ' – telefon' : ' – komputer');
+const tkWhen = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+const tkLastAdmin = t => Math.max(0, ...t.messages.filter(m => m.author === 'admin').map(m => m.id));
+const tkUnread = t => tkLastAdmin(t) > (tk.seen[t.id] || 0);
+let tkThreadId = null;
+function tkBadges(){
+  const n = tk.list.filter(tkUnread).length;
+  for (const id of ['#tkBadge', '#tkTabBadge', '#mbTk']){ const b = $(id); if (!b) continue; b.textContent = n; b.classList.toggle('hidden', !n); }
+}
+async function tkRefresh(){
+  if (!tkCan() || !tk.tokens.length || !navigator.onLine) return;
+  try { const L = await cFetch('/rest/v1/rpc/ticket_list', { method: 'POST', auth: tkAuth(), body: { p_tokens: tk.tokens } }); if (Array.isArray(L)){ tk.list = L; tkSave(); tkBadges(); if ($('#tkDlg').open) tkRender(); } }
+  catch (e){ if (e.status === 404) return; }
+}
+function tkTab(p){
+  $$('#tkTabs button').forEach(b => b.classList.toggle('on', b.dataset.tk === (p === 'thread' ? 'list' : p)));
+  $$('#tkDlg .tk-pane').forEach(x => x.classList.toggle('hidden', x.dataset.pane !== p));
+  $('#tkFoot').classList.toggle('hidden', p !== 'new');
+  $('#tkTitle').textContent = p === 'new' ? 'Zgłoś problem lub pomysł' : 'Moje zgłoszenia';
+}
+function tkOpen(p = 'new'){
+  if (!tkCan()){ toast('Zgłoszenia wymagają połączenia z serwerem wydrukowo.pl'); return; }
+  $('#tkErr').classList.add('hidden');
+  $('#tkInfo').innerHTML = `Razem ze zgłoszeniem wyślemy tylko: wersję programu (<b>${esc(appVer())}</b>) i rodzaj urządzenia (<b>${esc(appPlat())}</b>). Twoich danych o wydrukach i klientach nie wysyłamy.` + (tkAuth() ? ' Zgłoszenie będzie powiązane z Twoim kontem.' : ' Nie musisz mieć konta – odpowiedź zobaczysz tutaj, w „Moich zgłoszeniach”.');
+  tkTab(p); tkRender();
+  if (!$('#tkDlg').open) $('#tkDlg').showModal();
+  if (p === 'new') setTimeout(() => $('#tkForm').subject.focus(), 50);
+  tkRefresh();
+}
+function tkRender(){
+  const box = $('#tkList');
+  box.innerHTML = tk.list.length ? tk.list.map(t => `<button type="button" class="tk-item" data-tid="${t.id}">${tkUnread(t) ? '<i class="tk-unread" title="Nowa odpowiedź"></i>' : ''}<span class="tk-ic" aria-hidden="true">${(TK_CAT[t.category] || TK_CAT.other)[0]}</span>
+      <span><b>${esc(t.subject)}</b><small>${esc((TK_CAT[t.category] || TK_CAT.other)[1])} · nr ${t.id} · ${esc(tkWhen(t.updated_at))} · ${t.messages.length} ${t.messages.length === 1 ? 'wiadomość' : t.messages.length < 5 ? 'wiadomości' : 'wiadomości'}</small></span>
+      <span class="tk-st ${esc(t.status)}">${esc(TK_ST[t.status] || t.status)}</span></button>`).join('')
+    : `<div class="empty" style="padding:30px 10px">Nie masz jeszcze zgłoszeń.<br><button class="btn primary sm" type="button" data-tk="new" style="margin-top:12px">Napisz pierwsze</button></div>`;
+  if (tkThreadId != null && !$('#tkDlg [data-pane=thread]').classList.contains('hidden')) tkShow(tkThreadId);
+  tkBadges();
+}
+function tkShow(id){
+  const t = tk.list.find(x => x.id === id); if (!t) return tkTab('list');
+  tkThreadId = id; tkTab('thread');
+  $('#tkThread').innerHTML = `<h3 style="margin:12px 0 2px">${esc(t.subject)}</h3><div class="muted" style="font-size:12px">${esc((TK_CAT[t.category] || TK_CAT.other)[1])} · nr ${t.id} · <span class="tk-st ${esc(t.status)}">${esc(TK_ST[t.status] || t.status)}</span></div>
+    <div class="tk-msgs">${t.messages.map(m => `<div class="tk-msg ${m.author === 'admin' ? 'admin' : 'user'}">${esc(m.body)}<small>${m.author === 'admin' ? 'wydrukowo.pl' : 'Ty'} · ${esc(tkWhen(m.at))}</small></div>`).join('')}</div>`;
+  const last = tkLastAdmin(t); if (last > (tk.seen[t.id] || 0)){ tk.seen[t.id] = last; tkSave(); tkBadges(); }
+}
+$('#tkBtn').addEventListener('click', () => tkOpen(tk.list.some(tkUnread) ? 'list' : 'new'));
+$('#tkDlg').addEventListener('click', e => {
+  const tab = e.target.closest('[data-tk]'); if (tab){ tkTab(tab.dataset.tk); if (tab.dataset.tk === 'new') $('#tkForm').subject.focus(); return; }
+  const it = e.target.closest('[data-tid]'); if (it) tkShow(+it.dataset.tid);
+});
+$('#tkBack').addEventListener('click', () => { tkThreadId = null; tkTab('list'); tkRender(); });
+$('#tkForm').addEventListener('submit', async e => {
+  e.preventDefault(); const F = $('#tkForm'), err = $('#tkErr'), btn = $('#tkSend');
+  const v = { cat: F.category.value, subject: F.subject.value.trim(), body: F.body.value.trim(), contact: F.contact.value.trim() };
+  const bad = v.subject.length < 3 ? 'Wpisz temat (min. 3 znaki)' : v.body.length < 5 ? 'Opisz sprawę (min. 5 znaków)' : '';
+  if (bad){ err.textContent = bad; err.classList.remove('hidden'); (v.subject.length < 3 ? F.subject : F.body).focus(); return; }
+  err.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Wysyłanie…';
+  try {
+    const t = await cFetch('/rest/v1/rpc/ticket_submit', { method: 'POST', auth: tkAuth(), body: { p_device: tk.device, p_category: v.cat, p_subject: v.subject, p_body: v.body, p_contact: v.contact, p_version: appVer(), p_platform: appPlat() } });
+    tk.tokens = [t.token, ...tk.tokens.filter(x => x !== t.token)].slice(0, 50); tk.list = [t, ...tk.list.filter(x => x.id !== t.id)]; tkSave();
+    F.reset(); toast('Zgłoszenie wysłane ✓ Odpowiedź zobaczysz w „Moich zgłoszeniach”');
+    tkRender(); tkShow(t.id);
+  } catch (e2){ err.textContent = e2.status === 404 ? 'Zgłoszenia będą dostępne po aktualizacji serwera – spróbuj później' : e2.message; err.classList.remove('hidden'); }
+  finally { btn.disabled = false; btn.textContent = 'Wyślij zgłoszenie'; }
+});
+$('#tkReply').addEventListener('submit', async e => {
+  e.preventDefault(); const ta = e.target.body, body = ta.value.trim(), t = tk.list.find(x => x.id === tkThreadId); if (!body || !t) return;
+  const btn = e.target.querySelector('button'); btn.disabled = true;
+  try { const n = await cFetch('/rest/v1/rpc/ticket_reply', { method: 'POST', auth: tkAuth(), body: { p_token: t.token, p_body: body } }); tk.list = tk.list.map(x => x.id === n.id ? n : x); tkSave(); ta.value = ''; tkShow(n.id); }
+  catch (e2){ toast('⚠ ' + e2.message); } finally { btn.disabled = false; }
+});
+$('#tkReply').body.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#tkReply').requestSubmit(); });
+
+/* ---- stan aplikacji: zatrzymanie, minimalna wersja, ogłoszenia ---- */
+let appSt = (() => { try { return JSON.parse(localStorage.getItem(AS_KEY)) || null; } catch { return null; } })();
+const vcmp = (a, b) => { const A = String(a).split('.').map(Number), B = String(b).split('.').map(Number); for (let i = 0; i < Math.max(A.length, B.length); i++){ const d = (A[i] || 0) - (B[i] || 0); if (d) return d; } return 0; };
+const annHidden = () => { try { return JSON.parse(localStorage.getItem('druk3d-ann-hidden')) || []; } catch { return []; } };
+function appPaused(){ return !!(appSt && appSt.paused && !appSt.admin && Date.now() - (appSt.fetched || 0) < 12 * 3600e3); }
+function appOutdated(){ return !!(NATIVE && appSt && appSt.min_version && vcmp(appVer(), appSt.min_version) < 0); }
+function appApply(){
+  const s = appSt || {}, lock = $('#lockDlg');
+  const outdated = appOutdated(), paused = appPaused();
+  if (paused || outdated){
+    $('#lockIc').textContent = paused ? '⏸' : '⬆';
+    $('#lockTitle').textContent = paused ? (s.pause_title || 'Przerwa techniczna') : 'Wymagana aktualizacja';
+    $('#lockMsg').textContent = paused ? (s.pause_msg || 'Program jest chwilowo wyłączony. Wróć za jakiś czas.') : (s.min_msg || `Ta wersja programu (${appVer()}) nie jest już obsługiwana. Zainstaluj wersję ${s.min_version} lub nowszą.`);
+    $('#lockUpd').classList.toggle('hidden', paused || !UPD);
+    if (!lock.open && !(outdated && !paused && $('#updDlg').open)){ $$('dialog[open]').forEach(d => d !== lock && d.close()); lock.showModal(); }
+  } else if (lock.open) lock.close();
+  // ogłoszenia + informacja dla administratora
+  const hid = annHidden(), bar = $('#annBar');
+  const L = (s.announcements || []).filter(a => !hid.includes(a.id));
+  const adminNote = s.admin && s.paused ? `<div class="ann admin"><div><b>Aplikacja jest zatrzymana dla użytkowników</b><p>Widzisz ją normalnie, bo jesteś administratorem. Wznów ją w panelu administratora.</p></div></div>` : '';
+  bar.innerHTML = adminNote + L.map(a => `<div class="ann ${esc(a.level)}"><div><b>${esc(a.title)}</b>${a.body ? `<p>${esc(a.body)}</p>` : ''}</div><button class="btn ghost icon sm" type="button" data-ann="${a.id}" aria-label="Ukryj ogłoszenie"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('');
+  bar.classList.toggle('hidden', !bar.innerHTML);
+}
+async function appCheck(){
+  if (!cloudConfigured() || !navigator.onLine) return appApply();
+  try {
+    const s = await cFetch('/rest/v1/rpc/app_state', { method: 'POST', auth: tkAuth(), body: {} });
+    if (s && typeof s === 'object'){ appSt = { ...s, fetched: Date.now() }; try { localStorage.setItem(AS_KEY, JSON.stringify(appSt)); } catch {} }
+  } catch (e){ if (e.status === 404){ appSt = null; localStorage.removeItem(AS_KEY); } }
+  appApply();
+}
+$('#annBar').addEventListener('click', e => { const b = e.target.closest('[data-ann]'); if (!b) return; const h = annHidden(); h.push(+b.dataset.ann); localStorage.setItem('druk3d-ann-hidden', JSON.stringify(h.slice(-100))); appApply(); });
+$('#lockDlg').addEventListener('cancel', e => { if (appPaused() || appOutdated()) e.preventDefault(); });
+$('#lockRetry').addEventListener('click', async () => { const b = $('#lockRetry'); b.disabled = true; b.textContent = 'Sprawdzam…'; await appCheck(); b.disabled = false; b.textContent = 'Sprawdź ponownie'; if (appPaused() || appOutdated()) toast('Nadal niedostępne – spróbuj później'); });
+$('#lockBackup').addEventListener('click', () => backup());
+$('#lockUpd').addEventListener('click', () => { $('#lockDlg').close(); updManual = true; try { UPD.check(); } catch {} toast('Sprawdzam aktualizacje…'); setTimeout(appApply, 4000); });
+appApply(); setTimeout(() => { appCheck(); tkBadges(); tkRefresh(); }, 1200);
+setInterval(() => { if (!document.hidden){ appCheck(); tkRefresh(); } }, 5 * 60e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ((appSt && appSt.fetched) || 0) > 60e3) appCheck(); });
 
 csLoad();
 cloudKick = () => { if (cloudOn()) cloudSchedule(); };
