@@ -101,6 +101,12 @@ main{padding:26px 30px;min-width:0}
 .bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:14px}
 .bars div{flex:1;background:var(--grad);border-radius:6px 6px 2px 2px;min-height:3px;position:relative}
 .bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.flags .switch{padding:14px;gap:12px}.flags .switch b{font-size:14px}
+.bars.stack div{height:100%;min-height:0;background:none;display:flex;flex-direction:column-reverse;border-radius:0}
+.bars.stack i{display:block;background:var(--grad);border-radius:2px}.bars.stack i.web{background:rgba(125,211,252,.55)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--grad)}.legend i.web{background:rgba(125,211,252,.55)}
+.share{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:4px}.share b{display:block;height:100%;background:var(--good)}
 .blbl{display:flex;gap:6px;font-size:10px;color:var(--dim);margin-top:6px}.blbl span{flex:1;text-align:center}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.kv:first-of-type{border-top:0}
 /* nowe: priorytety, notatki, zrzuty, użytkownicy, ankieta, dziennik */
@@ -132,7 +138,7 @@ table.list tr.on td{background:rgba(var(--a1),.1)}
 .log-row{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.log-row:first-child{border-top:0}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line2);padding:10px 16px;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:10;opacity:0;transition:.2s;pointer-events:none}
 #toast.show{opacity:1}
-@media (max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{margin:0 auto 0 0}nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}nav button{width:auto}.side-foot{display:none}main{padding:18px}.tk-wrap,.grid2,.u-wrap,.meta-row{grid-template-columns:1fr}.det{position:static}.tk-list{max-height:none}}
+@media (max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{margin:0 auto 0 0}nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}nav button{width:auto}.side-foot{display:none}main{padding:18px}.tk-wrap,.grid2,.u-wrap,.meta-row,.flags{grid-template-columns:1fr}.det{position:static}.tk-list{max-height:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -167,7 +173,7 @@ table.list tr.on td{background:rgba(var(--a1),.1)}
       <button data-v="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/></svg>Użytkownicy</button>
       <button data-v="ann"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/></svg>Ogłoszenia</button>
       <button data-v="survey"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Ankieta</button>
-      <button data-v="pause"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>Zatrzymanie i wersja</button>
+      <button data-v="pause"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>Sterowanie aplikacją</button>
       <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6"/></svg>Statystyki</button>
       <button data-v="admins"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Administratorzy</button>
     </nav>
@@ -272,15 +278,29 @@ table.list tr.on td{background:rgba(var(--a1),.1)}
             <div class="row" style="justify-content:center"><span class="btn sm">Sprawdź ponownie</span><span class="btn sm">⬇ Pobierz kopię danych</span></div>
           </div></div>
       </div>
+      <form class="card" id="flForm" style="margin-top:12px;display:flex;flex-direction:column;gap:12px">
+        <div><h3>Przełączniki funkcji</h3><p class="muted" style="font-size:13px;margin:4px 0 0">Wyłączasz wybraną część programu dla wszystkich, bez wydawania nowej wersji – np. gdy coś się zepsuło. Program dowiaduje się o zmianie najpóźniej po 5 minutach. Blokada działa też w bazie, więc stare wersje programu jej nie ominą. Ty, jako administrator, możesz dalej korzystać z programu normalnie.</p></div>
+        <div class="flags" id="flList"></div>
+        <label class="f">Dodatkowa informacja dla użytkowników (opcjonalnie)<input name="msg" maxlength="300" placeholder="np. Naprawiamy synchronizację, wracamy do 18:00."></label>
+        <p class="err hidden" id="flErr"></p>
+        <div class="row"><button class="btn primary" type="submit">Zapisz przełączniki</button><span class="muted" style="font-size:12px" id="flInfo"></span></div>
+      </form>
     </section>
 
     <section data-sec="stats" class="hidden">
+      <div class="card" style="margin-bottom:12px"><div class="row" style="align-items:center"><h3 style="flex:1">Aktywność programu</h3>
+          <select id="acDays" style="width:auto" aria-label="Okres"><option value="30">30 dni</option><option value="90">90 dni</option><option value="365">rok</option></select></div>
+        <div class="stats" id="acCards" style="margin-top:12px"></div>
+        <div class="bars stack" id="acBars"></div><div class="blbl" id="acLbl"></div>
+        <div class="legend"><span><i></i>Windows</span><span><i class="web"></i>przeglądarka</span></div>
+        <div class="grid2" style="margin-top:16px"><div><h3 style="font-size:15px">Wersje na Windows (7 dni)</h3><div id="acVer" style="margin-top:8px"></div></div><div><h3 style="font-size:15px">Urządzenia (7 dni)</h3><div id="acPlat" style="margin-top:8px"></div></div></div>
+      </div>
       <div class="stats" id="statCards"></div>
       <div class="grid2">
         <div class="card"><h3>Nowe konta – ostatnie 12 tygodni</h3><div class="bars" id="sBars"></div><div class="blbl" id="sLbl"></div></div>
         <div class="card"><h3>Zgłoszenia</h3><div id="sTk" style="margin-top:8px"></div><h3 style="margin-top:18px">Wersje w zgłoszeniach (90 dni)</h3><div id="sVer" style="margin-top:8px"></div></div>
       </div>
-      <p class="muted" style="font-size:12px;margin-top:14px">Liczby pochodzą tylko z bazy: konta w chmurze, pracownie i zgłoszenia. Osób używających programu bez konta nie liczymy i nie śledzimy.</p>
+      <p class="muted" style="font-size:12px;margin-top:14px">Aktywność liczymy anonimowo: program raz dziennie wysyła losowy numer urządzenia, wersję i rodzaj urządzenia – bez danych o wydrukach, klientach i bez adresu e-mail. Historia jest przechowywana ok. 13 miesięcy.</p>
     </section>
   </main>
 </div>
@@ -341,7 +361,7 @@ $('#loginForm').addEventListener('submit', async e => {
 $$('[data-logout]').forEach(b => b.addEventListener('click', () => { saveSes(null); show('login'); }));
 $('#naRetry').addEventListener('click', boot);
 
-const TITLES = { tickets: 'Zgłoszenia', users: 'Użytkownicy', ann: 'Ogłoszenia', survey: 'Ankieta', pause: 'Zatrzymanie i wersja', stats: 'Statystyki', admins: 'Administratorzy i dziennik' };
+const TITLES = { tickets: 'Zgłoszenia', users: 'Użytkownicy', ann: 'Ogłoszenia', survey: 'Ankieta', pause: 'Sterowanie aplikacją', stats: 'Statystyki', admins: 'Administratorzy i dziennik' };
 function go(v){
   view = v; $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $$('main section').forEach(s => s.classList.toggle('hidden', s.dataset.sec !== v));
   $('#title').textContent = TITLES[v];
@@ -517,7 +537,7 @@ $('#svForm').addEventListener('submit', async e => {
 /* ---- administratorzy i dziennik ---- */
 const ACT = { pause: '⏸ Zatrzymanie aplikacji', resume: '▶ Wznowienie aplikacji', min_version: '⬆ Minimalna wersja', ann_add: '📣 Nowe ogłoszenie', ann_edit: '📣 Zmiana ogłoszenia', ann_delete: '📣 Usunięcie ogłoszenia',
   ticket_reply: '✉️ Odpowiedź na zgłoszenie', ticket_status: '✉️ Status zgłoszenia', ticket_delete: '🗑 Usunięcie zgłoszenia', ban: '🚫 Blokada konta', unban: '✅ Odblokowanie konta',
-  admin_add: '🛡 Nowy administrator', admin_remove: '🛡 Odebranie uprawnień', survey: '⭐ Ankieta' };
+  admin_add: '🛡 Nowy administrator', admin_remove: '🛡 Odebranie uprawnień', survey: '⭐ Ankieta', flags: '🎛 Przełączniki funkcji' };
 function logDetail(l){
   const d = l.detail || {};
   switch (l.action){
@@ -528,6 +548,7 @@ function logDetail(l){
     case 'ticket_delete': return 'nr ' + d.id + ' · ' + (d.subject || '');
     case 'ban': return (d.email || '') + (d.reason ? ' · powód: ' + d.reason : '');
     case 'unban': case 'admin_add': case 'admin_remove': return d.email || '';
+    case 'flags': { const N = Object.fromEntries(FLAGS.map(x => [x[0], x[1]])), o = d.off || []; return o.length ? 'wyłączone: ' + o.map(k => N[k] || k).join(', ') : 'wszystko włączone'; }
     case 'survey': return (d.on ? 'włączona' : 'wyłączona') + (d.new_round ? ' · nowa runda' : '');
     default: return JSON.stringify(d);
   }
@@ -548,7 +569,7 @@ function pill(){ const p = $('#statePill'); p.classList.toggle('stop', !!cfg?.pa
 function fillCfg(){
   if (!cfg) return; const F = $('#cfgForm');
   for (const k of ['pause_title', 'pause_msg', 'min_version', 'min_msg']) F[k].value = cfg[k] || '';
-  setTg(cfg.paused); $('#cfgAt').textContent = cfg.updated_at ? 'Ostatnia zmiana: ' + when(cfg.updated_at) : ''; prevCfg();
+  fillFlags(); setTg(cfg.paused); $('#cfgAt').textContent = cfg.updated_at ? 'Ostatnia zmiana: ' + when(cfg.updated_at) : ''; prevCfg();
 }
 function setTg(on){ $('#pauseTg').setAttribute('aria-checked', on); $('#pauseBox').classList.toggle('on', on); $('#pauseLbl').textContent = on ? 'Aplikacja będzie zatrzymana' : 'Aplikacja działa'; }
 function prevCfg(){ const F = $('#cfgForm'); $('#pvTitle').textContent = F.pause_title.value || 'Przerwa techniczna'; $('#pvMsg').textContent = F.pause_msg.value || 'Program jest chwilowo wyłączony. Wróć za jakiś czas.'; }
@@ -560,6 +581,30 @@ $('#cfgForm').addEventListener('submit', async e => {
   try { cfg = await rpc('admin_config_set', { p_paused: paused, p_pause_title: F.pause_title.value, p_pause_msg: F.pause_msg.value, p_min_version: F.min_version.value.trim(), p_min_msg: F.min_msg.value });
     fillCfg(); pill(); toast(cfg.paused ? 'Aplikacja zatrzymana' : 'Zapisano ✓'); }
   catch (e2){ er.textContent = e2.message; er.classList.remove('hidden'); }
+});
+
+/* ---- przełączniki funkcji ---- */
+const FLAGS = [['sync', 'Synchronizacja z chmurą', 'Dane dalej zapisują się na urządzeniach i wyślą się po włączeniu.'], ['signup', 'Zakładanie nowych kont', 'Zalogować się można dalej.'],
+  ['join', 'Dołączanie do zespołów', 'Działa też dla kodów pomocnika. Istniejące zespoły działają.'], ['tickets', 'Nowe zgłoszenia', 'Odpowiedzi w już otwartych zgłoszeniach dalej przychodzą.']];
+let flOff = {};
+function fillFlags(){
+  if (!cfg) return; const fl = cfg.flags || {}; flOff = {}; FLAGS.forEach(([k]) => flOff[k] = fl[k] === false);
+  $('#flForm').msg.value = cfg.flags_msg || ''; drawFlags();
+  const n = FLAGS.filter(([k]) => flOff[k]).length; $('#flInfo').textContent = n ? 'Wyłączone funkcje: ' + n : 'Wszystko działa';
+}
+function drawFlags(){
+  $('#flList').innerHTML = FLAGS.map(([k, l, d]) => `<div class="switch${flOff[k] ? ' on' : ''}"><button class="tg" type="button" role="switch" aria-checked="${flOff[k]}" data-fl="${k}" aria-label="Wyłącz: ${esc(l)}"></button>
+    <div><b>${esc(l)}</b> <span class="muted" style="font-size:12px">– ${flOff[k] ? 'wyłączone' : 'działa'}</span><div class="muted" style="font-size:12px">${esc(d)}</div></div></div>`).join('');
+}
+$('#flList').addEventListener('click', e => { const b = e.target.closest('[data-fl]'); if (!b) return; flOff[b.dataset.fl] = !flOff[b.dataset.fl]; drawFlags(); });
+$('#flForm').addEventListener('submit', async e => {
+  e.preventDefault(); const er = $('#flErr'); er.classList.add('hidden');
+  const off = FLAGS.filter(([k]) => flOff[k]), was = FLAGS.filter(([k]) => (cfg.flags || {})[k] === false).map(([k]) => k);
+  const newly = off.filter(([k]) => !was.includes(k));
+  if (newly.length && !confirm('Wyłączyć dla wszystkich użytkowników:\n\n' + newly.map(x => '• ' + x[1]).join('\n') + '\n\nWłączysz z powrotem tutaj w każdej chwili.')) return;
+  const p = {}; FLAGS.forEach(([k]) => p[k] = !flOff[k]);
+  try { cfg = await rpc('admin_flags_set', { p_flags: p, p_msg: $('#flForm').msg.value }); fillFlags(); toast(off.length ? 'Zapisano – wyłączone: ' + off.length : 'Zapisano – wszystko działa ✓'); }
+  catch (e2){ er.textContent = /admin_flags_set/.test(e2.message) ? 'Najpierw uruchom w Supabase plik supabase-aktualizacja-6.sql' : e2.message; er.classList.remove('hidden'); }
 });
 
 /* ---- ogłoszenia ---- */
@@ -591,7 +636,25 @@ $('#annForm').addEventListener('submit', async e => {
 });
 
 /* ---- statystyki ---- */
+async function loadActivity(){
+  try {
+    const a = await rpc('admin_activity', { p_days: +$('#acDays').value });
+    const card = (v, l) => `<div class="card stat"><b>${v}</b><span>${l}</span></div>`;
+    $('#acCards').innerHTML = card(a.today, 'urządzeń dziś') + card(a.wau, 'urządzeń w 7 dni') + card(a.mau, 'urządzeń w 30 dni') + card(a.wau ? Math.round(a.with_account / a.wau * 100) + '%' : '–', 'z kontem w chmurze (7 dni)');
+    const max = Math.max(1, ...a.daily.map(x => x.n)), many = a.daily.length > 40;
+    $('#acBars').style.gap = many ? '1px' : '4px';
+    $('#acBars').innerHTML = a.daily.map(x => `<div title="${x.d}: ${x.n} (Windows ${x.win}, przeglądarka ${x.web})"><i style="height:${x.win / max * 100}%"></i><i class="web" style="height:${x.web / max * 100}%"></i></div>`).join('');
+    const step = Math.ceil(a.daily.length / 10);
+    $('#acLbl').innerHTML = a.daily.map((x, i) => `<span>${i % step === 0 ? x.d.slice(8, 10) + '.' + x.d.slice(5, 7) : ''}</span>`).join('');
+    const vs = [...a.versions].sort((p, q) => vcmp(q.v, p.v)), tot = vs.reduce((s, x) => s + x.n, 0);
+    $('#acVer').innerHTML = vs.length ? vs.map((x, i) => `<div class="kv" style="display:block"><div style="display:flex;justify-content:space-between"><span>${esc(x.v)}${i === 0 ? ' <span class="chip">najnowsza</span>' : ''}</span><b>${x.n} · ${Math.round(x.n / tot * 100)}%</b></div>${i === 0 ? `<div class="share"><b style="width:${x.n / tot * 100}%"></b></div>` : ''}</div>`).join('') : '<div class="muted">Brak danych – pojawią się, gdy programy zaczną wysyłać sygnał (od wersji 1.0.24).</div>';
+    $('#acPlat').innerHTML = a.platforms.length ? a.platforms.map(x => `<div class="kv"><span>${esc(x.p || 'nieznane')}</span><b>${x.n}</b></div>`).join('') : '<div class="muted">Brak danych</div>';
+  } catch (e){ $('#acCards').innerHTML = `<div class="muted">${/admin_activity/.test(e.message) ? 'Najpierw uruchom w Supabase plik supabase-aktualizacja-6.sql' : esc(e.message)}</div>`; }
+}
+const vcmp = (a, b) => { const p = String(a).split('.').map(Number), q = String(b).split('.').map(Number); for (let i = 0; i < Math.max(p.length, q.length); i++){ const d = (p[i] || 0) - (q[i] || 0); if (d) return d; } return 0; };
+$('#acDays').addEventListener('change', loadActivity);
 async function loadStats(){
+  loadActivity();
   try {
     const s = await rpc('admin_stats'), t = s.tickets || {}, open = (t.new || 0) + (t.open || 0);
     const card = (v, l) => `<div class="card stat"><b>${v}</b><span>${l}</span></div>`;

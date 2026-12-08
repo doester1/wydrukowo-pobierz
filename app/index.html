@@ -441,8 +441,10 @@ nav .badge{background:color-mix(in srgb,var(--warn) 18%,transparent);font-varian
 .tk-tabs .badge{margin-left:6px}
 .tk-pane{display:flex;flex-direction:column;gap:12px}
 .tk-cats{display:flex;flex-wrap:wrap;gap:8px}
-.tk-cats label{cursor:pointer}
-.tk-cats input{position:absolute;opacity:0;pointer-events:none}
+.tk-cats label{cursor:pointer;position:relative}
+.tk-cats input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+#tkDlg .dlg-body{overflow-x:hidden}
+.tk-att .hint{flex:1 1 220px;min-width:0}
 .tk-cats span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--muted);transition:.15s}
 .tk-cats input:checked+span{color:var(--ink);border-color:rgba(var(--a1),.7);background:rgba(var(--a1),.12)}
 .tk-cats input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
@@ -3717,6 +3719,7 @@ var authFlow = null, docsOn = false;                   // authFlow: { type: 'sig
 async function cAuth(kind){
   const email = $('#ceEmail').value.trim(), password = $('#cePass').value;
   if (!email || !password) return toast('Wpisz e-mail i hasło');
+  if (kind === 'signup' && !appFlag('signup')) return toast(flagMsg('Zakładanie nowych kont jest chwilowo wyłączone – spróbuj później.'));
   if (kind === 'signup' && docsOn && !$('#ceOk')?.checked) return toast('Zaznacz zgodę na regulamin i politykę prywatności');
   await cBusy(async () => {
     let j;
@@ -3841,6 +3844,7 @@ async function cSwitchWs(id, askCopy){
 }
 async function cJoin(){
   const code = $('#cJoinCode').value.trim(); if (!code) return toast('Wpisz kod zaproszenia');
+  if (!appFlag('join')) return toast(flagMsg('Dołączanie do zespołów jest chwilowo wyłączone – spróbuj później.'));
   try {
     const w = await cFetch('/rest/v1/rpc/join_workspace', { method: 'POST', body: { p_code: code } });
     await cLoadWs(); toast('Dołączono do „' + w.name + '” ✓');
@@ -3950,7 +3954,7 @@ async function cPull(initial){
   return changed;
 }
 async function cloudSync(){
-  if (!cloudOn() || appPaused() || (appSt && appSt.banned)) return;   // aplikacja zatrzymana przez administratora – nie synchronizujemy
+  if (!cloudOn() || appPaused() || (appSt && appSt.banned) || !appFlag('sync')) return;   // aplikacja zatrzymana przez administratora – nie synchronizujemy
   if (cloudBusy){ cloudAgain = true; return; }
   cloudBusy = true; cStatus('sync');
   try {
@@ -5054,6 +5058,7 @@ $('#tkForm').addEventListener('submit', async e => {
   const v = { cat: F.category.value, subject: F.subject.value.trim(), body: F.body.value.trim(), contact: F.contact.value.trim() };
   const bad = v.subject.length < 3 ? 'Wpisz temat (min. 3 znaki)' : v.body.length < 5 ? 'Opisz sprawę (min. 5 znaków)' : '';
   if (bad){ err.textContent = bad; err.classList.remove('hidden'); (v.subject.length < 3 ? F.subject : F.body).focus(); return; }
+  if (!appFlag('tickets')){ err.textContent = flagMsg('Wysyłanie nowych zgłoszeń jest chwilowo wyłączone – spróbuj później. Treść zostaje w formularzu.'); err.classList.remove('hidden'); return; }
   err.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Wysyłanie…';
   try {
     const t = await cFetch('/rest/v1/rpc/ticket_submit', { method: 'POST', auth: tkAuth(), body: { p_device: tk.device, p_category: v.cat, p_subject: v.subject, p_body: v.body, p_contact: v.contact, p_version: appVer(), p_platform: appPlat(), ...(tkImg.new ? { p_image: tkImg.new } : {}) } });
@@ -5138,6 +5143,8 @@ $('#annBar').addEventListener('click', async e => {
 let appSt = (() => { try { return JSON.parse(localStorage.getItem(AS_KEY)) || null; } catch { return null; } })();
 const vcmp = (a, b) => { const A = String(a).split('.').map(Number), B = String(b).split('.').map(Number); for (let i = 0; i < Math.max(A.length, B.length); i++){ const d = (A[i] || 0) - (B[i] || 0); if (d) return d; } return 0; };
 const annHidden = () => { try { return JSON.parse(localStorage.getItem('druk3d-ann-hidden')) || []; } catch { return []; } };
+function appFlag(k){ return !(appSt && appSt.flags && appSt.flags[k] === false && !appSt.admin && Date.now() - (appSt.fetched || 0) < 12 * 3600e3); }   // przełączniki funkcji z panelu
+const flagMsg = def => (appSt && appSt.flags_msg) ? def + ' ' + appSt.flags_msg : def;
 function appPaused(){ return !!(appSt && appSt.paused && !appSt.admin && Date.now() - (appSt.fetched || 0) < 12 * 3600e3); }
 function appOutdated(){ return !!(NATIVE && appSt && appSt.min_version && vcmp(appVer(), appSt.min_version) < 0); }
 function appApply(){
@@ -5155,14 +5162,24 @@ function appApply(){
   const L = (s.announcements || []).filter(a => !hid.includes(a.id));
   const adminNote = s.admin && s.paused ? `<div class="ann admin"><div><b>Aplikacja jest zatrzymana dla użytkowników</b><p>Widzisz ją normalnie, bo jesteś administratorem. Wznów ją w panelu administratora.</p></div></div>` : '';
   const banNote = s.banned ? `<div class="ann bad"><div><b>Twoje konto w chmurze zostało zablokowane</b><p>Dane na tym urządzeniu działają normalnie, ale synchronizacja jest wyłączona. Jeśli to pomyłka, napisz do nas przez „Zgłoś problem lub pomysł”.</p></div></div>` : '';
-  bar.innerHTML = banNote + adminNote + (svDue(s) ? svHtml(s.survey) : '') + L.map(a => `<div class="ann ${esc(a.level)}"><div><b>${esc(a.title)}</b>${a.body ? `<p>${esc(a.body)}</p>` : ''}</div><button class="btn ghost icon sm" type="button" data-ann="${a.id}" aria-label="Ukryj ogłoszenie"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('');
+  const syncNote = !appFlag('sync') && cs && cs.session ? `<div class="ann warn"><div><b>Synchronizacja z chmurą jest chwilowo wyłączona</b><p>${esc(flagMsg('Wszystko zapisuje się na tym urządzeniu i wyśle się samo, gdy ją włączymy.'))}</p></div></div>` : '';
+  bar.innerHTML = banNote + adminNote + syncNote + (svDue(s) ? svHtml(s.survey) : '') + L.map(a => `<div class="ann ${esc(a.level)}"><div><b>${esc(a.title)}</b>${a.body ? `<p>${esc(a.body)}</p>` : ''}</div><button class="btn ghost icon sm" type="button" data-ann="${a.id}" aria-label="Ukryj ogłoszenie"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('');
   bar.classList.toggle('hidden', !bar.innerHTML);
+}
+// anonimowy sygnał aktywności: raz dziennie losowy numer urządzenia, wersja i rodzaj urządzenia (bez danych o wydrukach)
+function appPing(){
+  const day = new Date().toISOString().slice(0, 10); if (localStorage.getItem('druk3d-ping') === day) return;
+  cFetch('/rest/v1/rpc/app_ping', { method: 'POST', auth: tkAuth(), body: { p_device: tk.device, p_version: appVer(), p_platform: appPlat() } })
+    .then(() => localStorage.setItem('druk3d-ping', day)).catch(e => { if (e.status === 404) localStorage.setItem('druk3d-ping', day); });
 }
 async function appCheck(){
   if (!cloudConfigured() || !navigator.onLine) return appApply();
   try {
     const s = await cFetch('/rest/v1/rpc/app_state', { method: 'POST', auth: tkAuth(), body: {} });
+    const syncWas = appFlag('sync');
     if (s && typeof s === 'object'){ appSt = { ...s, fetched: Date.now() }; try { localStorage.setItem(AS_KEY, JSON.stringify(appSt)); } catch {} }
+    if (!syncWas && appFlag('sync')) setTimeout(() => cloudSync(), 500);   // synchronizację włączono z powrotem
+    appPing();
   } catch (e){ if (e.status === 404){ appSt = null; localStorage.removeItem(AS_KEY); } }
   appApply();
 }
