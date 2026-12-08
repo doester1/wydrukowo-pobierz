@@ -448,6 +448,18 @@ nav .badge{background:color-mix(in srgb,var(--warn) 18%,transparent);font-varian
 .tk-cats input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .tk-err{color:var(--bad);font-size:13px;margin:0}
 #tkBack{align-self:flex-start}
+.tk-att{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tk-thumb{position:relative;display:inline-flex}
+.tk-thumb img{max-height:110px;max-width:220px;border-radius:10px;border:1px solid var(--line)}
+.tk-thumb button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.tk-msg img{display:block;max-width:100%;max-height:220px;margin-top:8px;border-radius:10px;cursor:zoom-in}
+.tk-msg img.big{max-height:none;cursor:zoom-out}
+.ann.survey .sv-scale{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ann.survey .sv-scale button{min-width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-weight:600}
+.ann.survey .sv-scale button:hover,.ann.survey .sv-scale button.on{background:var(--grad);color:#fff;border-color:transparent}
+.ann.survey .sv-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);max-width:420px;margin-top:4px}
+.ann.survey textarea{margin-top:8px;width:100%}
+.ann.bad{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1)}
 .tk-item{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;margin-bottom:8px}
 .tk-item:hover{border-color:rgba(var(--a1),.5)}
 .tk-item b{display:block;font-size:14px}
@@ -1320,12 +1332,15 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
       <label class="f">Temat<input name="subject" maxlength="120" placeholder="np. Nie wczytuje pliku .3mf z Orca Slicer" required></label>
       <label class="f">Opis<textarea name="body" rows="6" maxlength="5000" placeholder="Co się stało, co klikasz i czego się spodziewasz? Przy błędzie: kiedy się pojawia." required></textarea></label>
       <label class="f">Kontakt (opcjonalnie)<input name="contact" maxlength="200" placeholder="e-mail albo telefon, jeśli wolisz odpowiedź poza programem"></label>
+      <div class="tk-att"><button class="btn sm" type="button" data-att="new">📎 Dołącz zrzut ekranu</button><span class="hint" style="margin:0">albo wklej obrazek: Ctrl+V (zrzut zrobisz klawiszami Win+Shift+S)</span><div class="tk-thumb hidden" data-thumb="new"></div></div>
       <p class="hint" id="tkInfo"></p>
       <p class="tk-err hidden" id="tkErr" role="alert"></p>
     </form>
     <div class="tk-pane hidden" data-pane="list"><div id="tkList"></div></div>
     <div class="tk-pane hidden" data-pane="thread"><button class="btn ghost sm" type="button" id="tkBack">← Wszystkie zgłoszenia</button><div id="tkThread"></div>
-      <form id="tkReply" class="tk-reply"><textarea name="body" rows="2" maxlength="5000" placeholder="Dopisz wiadomość…" aria-label="Twoja wiadomość"></textarea><button class="btn primary" type="submit">Wyślij</button></form></div>
+      <div class="tk-thumb hidden" data-thumb="reply"></div>
+      <form id="tkReply" class="tk-reply"><button class="btn icon" type="button" data-att="reply" title="Dołącz zrzut ekranu" aria-label="Dołącz zrzut ekranu">📎</button><textarea name="body" rows="2" maxlength="5000" placeholder="Dopisz wiadomość…" aria-label="Twoja wiadomość"></textarea><button class="btn primary" type="submit">Wyślij</button></form></div>
+    <input type="file" id="tkFile" accept="image/*" hidden>
   </div>
   <div class="dlg-foot" id="tkFoot"><div class="spacer"></div><button class="btn" type="button" data-close>Anuluj</button><button class="btn primary" type="submit" form="tkForm" id="tkSend">Wyślij zgłoszenie</button></div>
 </dialog>
@@ -3638,7 +3653,7 @@ function cErr(j, status){
   const m = (j && (j.msg || j.message || j.error_description || j.error)) || ('Błąd ' + status);
   const pl = { 'Invalid login credentials': 'Zły e-mail lub hasło', 'User already registered': 'To konto już istnieje – zaloguj się',
     'Email not confirmed': 'Najpierw potwierdź e-mail (link w skrzynce)', 'Password should be at least 6 characters': 'Hasło musi mieć min. 6 znaków',
-    'Signup requires a valid password': 'Podaj hasło', 'Token has expired or is invalid': 'Kod jest niepoprawny albo wygasł', 'Email address not authorized': 'Wysyłanie e-maili nie jest jeszcze włączone – skontaktuj się z twórcą programu', 'Error sending': 'Nie udało się wysłać e-maila – spróbuj później', 'should be different from the old': 'Nowe hasło musi być inne niż poprzednie', 'Unable to validate email address: invalid format': 'Niepoprawny adres e-mail' };
+    'Signup requires a valid password': 'Podaj hasło', 'Token has expired or is invalid': 'Kod jest niepoprawny albo wygasł', 'Email address not authorized': 'Wysyłanie e-maili nie jest jeszcze włączone – skontaktuj się z twórcą programu', 'Error sending': 'Nie udało się wysłać e-maila – spróbuj później', 'should be different from the old': 'Nowe hasło musi być inne niż poprzednie', 'Unable to validate email address: invalid format': 'Niepoprawny adres e-mail', 'User is banned': 'To konto zostało zablokowane. Napisz do nas przez „Zgłoś problem lub pomysł”.' };
   for (const k in pl) if (String(m).includes(k)) return pl[k];
   if (/rate limit|only request this after/i.test(m)) return 'Za dużo prób – odczekaj chwilę';
   return String(m);
@@ -3935,7 +3950,7 @@ async function cPull(initial){
   return changed;
 }
 async function cloudSync(){
-  if (!cloudOn() || appPaused()) return;   // aplikacja zatrzymana przez administratora – nie synchronizujemy
+  if (!cloudOn() || appPaused() || (appSt && appSt.banned)) return;   // aplikacja zatrzymana przez administratora – nie synchronizujemy
   if (cloudBusy){ cloudAgain = true; return; }
   cloudBusy = true; cStatus('sync');
   try {
@@ -5025,7 +5040,7 @@ function tkShow(id){
   const t = tk.list.find(x => x.id === id); if (!t) return tkTab('list');
   tkThreadId = id; tkTab('thread');
   $('#tkThread').innerHTML = `<h3 style="margin:12px 0 2px">${esc(t.subject)}</h3><div class="muted" style="font-size:12px">${esc((TK_CAT[t.category] || TK_CAT.other)[1])} · nr ${t.id} · <span class="tk-st ${esc(t.status)}">${esc(TK_ST[t.status] || t.status)}</span></div>
-    <div class="tk-msgs">${t.messages.map(m => `<div class="tk-msg ${m.author === 'admin' ? 'admin' : 'user'}">${esc(m.body)}<small>${m.author === 'admin' ? 'wydrukowo.pl' : 'Ty'} · ${esc(tkWhen(m.at))}</small></div>`).join('')}</div>`;
+    <div class="tk-msgs">${t.messages.map(m => `<div class="tk-msg ${m.author === 'admin' ? 'admin' : 'user'}">${esc(m.body)}${m.image && /^data:image\//.test(m.image) ? `<img src="${esc(m.image)}" alt="Zrzut ekranu" data-zoom>` : ''}<small>${m.author === 'admin' ? 'wydrukowo.pl' : 'Ty'} · ${esc(tkWhen(m.at))}</small></div>`).join('')}</div>`;
   const last = tkLastAdmin(t); if (last > (tk.seen[t.id] || 0)){ tk.seen[t.id] = last; tkSave(); tkBadges(); }
 }
 $('#tkBtn').addEventListener('click', () => tkOpen(tk.list.some(tkUnread) ? 'list' : 'new'));
@@ -5041,9 +5056,9 @@ $('#tkForm').addEventListener('submit', async e => {
   if (bad){ err.textContent = bad; err.classList.remove('hidden'); (v.subject.length < 3 ? F.subject : F.body).focus(); return; }
   err.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Wysyłanie…';
   try {
-    const t = await cFetch('/rest/v1/rpc/ticket_submit', { method: 'POST', auth: tkAuth(), body: { p_device: tk.device, p_category: v.cat, p_subject: v.subject, p_body: v.body, p_contact: v.contact, p_version: appVer(), p_platform: appPlat() } });
+    const t = await cFetch('/rest/v1/rpc/ticket_submit', { method: 'POST', auth: tkAuth(), body: { p_device: tk.device, p_category: v.cat, p_subject: v.subject, p_body: v.body, p_contact: v.contact, p_version: appVer(), p_platform: appPlat(), ...(tkImg.new ? { p_image: tkImg.new } : {}) } });
     tk.tokens = [t.token, ...tk.tokens.filter(x => x !== t.token)].slice(0, 50); tk.list = [t, ...tk.list.filter(x => x.id !== t.id)]; tkSave();
-    F.reset(); toast('Zgłoszenie wysłane ✓ Odpowiedź zobaczysz w „Moich zgłoszeniach”');
+    F.reset(); tkAttSet('new', null); toast('Zgłoszenie wysłane ✓ Odpowiedź zobaczysz w „Moich zgłoszeniach”');
     tkRender(); tkShow(t.id);
   } catch (e2){ err.textContent = e2.status === 404 ? 'Zgłoszenia będą dostępne po aktualizacji serwera – spróbuj później' : e2.message; err.classList.remove('hidden'); }
   finally { btn.disabled = false; btn.textContent = 'Wyślij zgłoszenie'; }
@@ -5051,10 +5066,73 @@ $('#tkForm').addEventListener('submit', async e => {
 $('#tkReply').addEventListener('submit', async e => {
   e.preventDefault(); const ta = e.target.body, body = ta.value.trim(), t = tk.list.find(x => x.id === tkThreadId); if (!body || !t) return;
   const btn = e.target.querySelector('button'); btn.disabled = true;
-  try { const n = await cFetch('/rest/v1/rpc/ticket_reply', { method: 'POST', auth: tkAuth(), body: { p_token: t.token, p_body: body } }); tk.list = tk.list.map(x => x.id === n.id ? n : x); tkSave(); ta.value = ''; tkShow(n.id); }
+  try { const n = await cFetch('/rest/v1/rpc/ticket_reply', { method: 'POST', auth: tkAuth(), body: { p_token: t.token, p_body: body, ...(tkImg.reply ? { p_image: tkImg.reply } : {}) } }); tk.list = tk.list.map(x => x.id === n.id ? n : x); tkSave(); ta.value = ''; tkAttSet('reply', null); tkShow(n.id); }
   catch (e2){ toast('⚠ ' + e2.message); } finally { btn.disabled = false; }
 });
 $('#tkReply').body.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#tkReply').requestSubmit(); });
+// zrzut ekranu: z pliku albo wklejony (Ctrl+V); zmniejszamy do JPG do ok. 500 KB
+const tkImg = { new: null, reply: null }; let tkAttFor = 'new';
+function tkAttSet(k, url){
+  tkImg[k] = url; const box = $(`#tkDlg [data-thumb=${k}]`);
+  box.innerHTML = url ? `<img src="${esc(url)}" alt="Dołączony zrzut ekranu"><button type="button" data-attx="${k}" aria-label="Usuń zrzut ekranu">✕</button>` : ''; box.classList.toggle('hidden', !url);
+}
+async function tkAttFile(file, k){
+  if (!file || !/^image\//.test(file.type)) return toast('To nie jest obrazek');
+  try {
+    const bmp = await createImageBitmap(file); let w = bmp.width, h = bmp.height, sc = Math.min(1, 1600 / Math.max(w, h));
+    let url = '', q = 0.85;
+    for (let i = 0; i < 6; i++){
+      const c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      url = c.toDataURL('image/jpeg', q); if (url.length <= 650000) break; q -= 0.12; sc *= 0.8;
+    }
+    if (url.length > 650000) return toast('Obrazek jest za duży – zrób mniejszy zrzut');
+    tkAttSet(k, url);
+  } catch { toast('Nie udało się wczytać obrazka'); }
+}
+$('#tkDlg').addEventListener('click', e => {
+  const a = e.target.closest('[data-att]'); if (a){ tkAttFor = a.dataset.att; $('#tkFile').value = ''; $('#tkFile').click(); return; }
+  const x = e.target.closest('[data-attx]'); if (x) return tkAttSet(x.dataset.attx, null);
+  const z = e.target.closest('img[data-zoom]'); if (z) z.classList.toggle('big');
+});
+$('#tkFile').addEventListener('change', e => tkAttFile(e.target.files[0], tkAttFor));
+$('#tkDlg').addEventListener('paste', e => {
+  const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/')); if (!it) return;
+  e.preventDefault(); tkAttFile(it.getAsFile(), $('#tkDlg [data-pane=thread]').classList.contains('hidden') ? 'new' : 'reply');
+});
+
+/* ---- ankieta zadowolenia (włącza ją administrator; pytamy najwcześniej po 3 dniach używania) ---- */
+const SV_KEY = 'druk3d-survey';
+let sv = (() => { try { return JSON.parse(localStorage.getItem(SV_KEY)) || {}; } catch { return {}; } })();
+if (!sv.first) { sv.first = Date.now(); try { localStorage.setItem(SV_KEY, JSON.stringify(sv)); } catch {} }
+const svSave = () => { try { localStorage.setItem(SV_KEY, JSON.stringify(sv)); } catch {} };
+let svPick = null;
+function svDue(s){
+  const q = s && s.survey; if (!q || !tkCan()) return false;
+  if ((sv.done || []).includes(q.round)) return false;
+  if (sv.snooze && sv.snooze > Date.now()) return false;
+  return Date.now() - sv.first >= 3 * 864e5 || localStorage.getItem('druk3d-survey-now') === '1';
+}
+function svHtml(q){
+  return `<div class="ann survey" data-svr="${q.round}"><div><b>${esc(q.q)}</b>
+    <div class="sv-scale" role="group" aria-label="Ocena od 0 do 10">${Array.from({ length: 11 }, (_, i) => `<button type="button" data-sv="${i}" class="${svPick === i ? 'on' : ''}">${i}</button>`).join('')}</div>
+    <div class="sv-ends"><span>0 – na pewno nie</span><span>10 – na pewno tak</span></div>
+    ${svPick != null ? `<textarea rows="2" maxlength="1000" id="svCom" placeholder="Co możemy poprawić? (opcjonalnie)"></textarea><div class="row" style="margin-top:8px;gap:8px"><button class="btn primary sm" type="button" data-svsend>Wyślij ocenę</button></div>` : ''}
+    <p style="margin-top:6px">Anonimowo – wysyłamy tylko ocenę, komentarz i wersję programu.</p></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><button class="btn ghost sm" type="button" data-svlater>Nie teraz</button><button class="btn ghost sm" type="button" data-svno>Nie pytaj</button></div></div>`;
+}
+$('#annBar').addEventListener('click', async e => {
+  const card = e.target.closest('[data-svr]'); if (!card) return; const round = +card.dataset.svr;
+  const b = e.target.closest('[data-sv]'); if (b){ svPick = +b.dataset.sv; const com = $('#svCom')?.value || ''; appApply(); if ($('#svCom')){ $('#svCom').value = com; $('#svCom').focus(); } return; }
+  if (e.target.closest('[data-svlater]')){ sv.snooze = Date.now() + 7 * 864e5; svSave(); svPick = null; return appApply(); }
+  if (e.target.closest('[data-svno]')){ sv.done = [...(sv.done || []), round]; svSave(); svPick = null; return appApply(); }
+  if (e.target.closest('[data-svsend]')){
+    const btn = e.target.closest('[data-svsend]'); btn.disabled = true;
+    try { await cFetch('/rest/v1/rpc/feedback_submit', { method: 'POST', auth: tkAuth(), body: { p_device: tk.device, p_round: round, p_score: svPick, p_comment: ($('#svCom')?.value || '').trim(), p_version: appVer(), p_platform: appPlat() } });
+      sv.done = [...(sv.done || []), round]; svSave(); svPick = null; appApply(); toast('Dziękujemy za ocenę ❤'); }
+    catch (e2){ btn.disabled = false; toast('⚠ ' + e2.message); }
+  }
+});
 
 /* ---- stan aplikacji: zatrzymanie, minimalna wersja, ogłoszenia ---- */
 let appSt = (() => { try { return JSON.parse(localStorage.getItem(AS_KEY)) || null; } catch { return null; } })();
@@ -5076,7 +5154,8 @@ function appApply(){
   const hid = annHidden(), bar = $('#annBar');
   const L = (s.announcements || []).filter(a => !hid.includes(a.id));
   const adminNote = s.admin && s.paused ? `<div class="ann admin"><div><b>Aplikacja jest zatrzymana dla użytkowników</b><p>Widzisz ją normalnie, bo jesteś administratorem. Wznów ją w panelu administratora.</p></div></div>` : '';
-  bar.innerHTML = adminNote + L.map(a => `<div class="ann ${esc(a.level)}"><div><b>${esc(a.title)}</b>${a.body ? `<p>${esc(a.body)}</p>` : ''}</div><button class="btn ghost icon sm" type="button" data-ann="${a.id}" aria-label="Ukryj ogłoszenie"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('');
+  const banNote = s.banned ? `<div class="ann bad"><div><b>Twoje konto w chmurze zostało zablokowane</b><p>Dane na tym urządzeniu działają normalnie, ale synchronizacja jest wyłączona. Jeśli to pomyłka, napisz do nas przez „Zgłoś problem lub pomysł”.</p></div></div>` : '';
+  bar.innerHTML = banNote + adminNote + (svDue(s) ? svHtml(s.survey) : '') + L.map(a => `<div class="ann ${esc(a.level)}"><div><b>${esc(a.title)}</b>${a.body ? `<p>${esc(a.body)}</p>` : ''}</div><button class="btn ghost icon sm" type="button" data-ann="${a.id}" aria-label="Ukryj ogłoszenie"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('');
   bar.classList.toggle('hidden', !bar.innerHTML);
 }
 async function appCheck(){

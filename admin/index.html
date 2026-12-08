@@ -103,9 +103,36 @@ main{padding:26px 30px;min-width:0}
 .bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
 .blbl{display:flex;gap:6px;font-size:10px;color:var(--dim);margin-top:6px}.blbl span{flex:1;text-align:center}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.kv:first-of-type{border-top:0}
+/* nowe: priorytety, notatki, zrzuty, użytkownicy, ankieta, dziennik */
+.pr{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap;height:fit-content}
+.pr.urgent{color:#fff;background:var(--bad)}.pr.high{color:var(--bad);background:rgba(248,113,113,.14)}.pr.low{color:var(--dim);background:var(--card2)}
+.tag{display:inline-flex;padding:1px 8px;border-radius:999px;font-size:11px;background:rgba(var(--a1),.16);color:#cfc4ff;margin:2px 4px 0 0}
+.msg.note{align-self:stretch;max-width:100%;background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.45);border-radius:12px}
+.msg.note::before{content:"Notatka wewnętrzna – użytkownik jej nie widzi";display:block;font-size:11px;font-weight:600;color:var(--warn);margin-bottom:4px}
+.msg img{display:block;max-width:100%;max-height:260px;margin-top:8px;border-radius:10px;cursor:zoom-in}
+.msg img.big{max-height:none;cursor:zoom-out}
+.meta-row{display:grid;grid-template-columns:150px 1fr;gap:10px;margin-top:12px}
+table.list{width:100%;border-collapse:collapse;font-size:13px}
+table.list th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+table.list td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.list tr[data-uid]{cursor:pointer}
+table.list tr[data-uid]:hover td{background:rgba(255,255,255,.025)}
+table.list tr.on td{background:rgba(var(--a1),.1)}
+.u-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px;align-items:start}
+.chip{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.chip.bad{color:var(--bad);background:rgba(248,113,113,.14)}.chip.adm{color:var(--accent2);background:rgba(var(--a2),.12)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:12px;color:var(--muted)}
+.nps{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.dist{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:20px}
+.dist div{flex:1;border-radius:6px 6px 2px 2px;min-height:3px;position:relative}
+.dist div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.dist-l{display:flex;gap:5px;font-size:11px;color:var(--dim);margin-top:5px}.dist-l span{flex:1;text-align:center}
+.cmt{padding:10px 0;border-top:1px solid var(--line)}.cmt:first-child{border-top:0}
+.cmt b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;margin-right:8px;font-size:12px;color:#fff}
+.log-row{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.log-row:first-child{border-top:0}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line2);padding:10px 16px;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:10;opacity:0;transition:.2s;pointer-events:none}
 #toast.show{opacity:1}
-@media (max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{margin:0 auto 0 0}nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}nav button{width:auto}.side-foot{display:none}main{padding:18px}.tk-wrap,.grid2{grid-template-columns:1fr}.det{position:static}.tk-list{max-height:none}}
+@media (max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{margin:0 auto 0 0}nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}nav button{width:auto}.side-foot{display:none}main{padding:18px}.tk-wrap,.grid2,.u-wrap,.meta-row{grid-template-columns:1fr}.det{position:static}.tk-list{max-height:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -137,21 +164,70 @@ main{padding:26px 30px;min-width:0}
     <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M5 16.5l7 4 7-4v-9l-7-4-7 4z"/><path d="M5 7.5l7 4 7-4M12 11.5v9"/></svg></div><div>wydrukowo.pl<small>panel administratora</small></div></div>
     <nav id="nav">
       <button data-v="tickets" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>Zgłoszenia<span class="badge hidden" id="bNew"></span></button>
+      <button data-v="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/></svg>Użytkownicy</button>
       <button data-v="ann"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/></svg>Ogłoszenia</button>
+      <button data-v="survey"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Ankieta</button>
       <button data-v="pause"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>Zatrzymanie i wersja</button>
       <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6"/></svg>Statystyki</button>
+      <button data-v="admins"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Administratorzy</button>
     </nav>
-    <div class="side-foot"><span id="meEmail"></span><button class="btn sm" type="button" data-logout>Wyloguj</button><a class="btn sm ghost" href="../app/" target="_blank" rel="noopener">Otwórz aplikację ↗</a></div>
+    <div class="side-foot"><button class="btn sm" type="button" id="notifBtn">🔔 Powiadomienia: wył.</button><span id="meEmail"></span><button class="btn sm" type="button" data-logout>Wyloguj</button><a class="btn sm ghost" href="../app/" target="_blank" rel="noopener">Otwórz aplikację ↗</a></div>
   </aside>
   <main>
     <div class="top"><h1 id="title">Zgłoszenia</h1><span class="pill" id="statePill"><i></i><span>Aplikacja działa</span></span><button class="btn sm" type="button" id="refresh">Odśwież</button></div>
 
     <section data-sec="tickets">
       <div class="row" style="margin-bottom:14px">
-        <div class="seg" id="tkFilter"><button data-s="active" class="on">Aktywne</button><button data-s="new">Nowe</button><button data-s="open">W toku</button><button data-s="done">Załatwione</button><button data-s="rejected">Zamknięte</button><button data-s="">Wszystkie</button></div>
-        <input id="tkSearch" type="search" placeholder="Szukaj w temacie, treści, kontakcie albo nr…" style="max-width:340px">
+        <div class="seg" id="tkFilter"><button data-s="active" class="on">Aktywne</button><button data-s="urgent">Pilne</button><button data-s="new">Nowe</button><button data-s="open">W toku</button><button data-s="done">Załatwione</button><button data-s="rejected">Zamknięte</button><button data-s="">Wszystkie</button></div>
+        <input id="tkSearch" type="search" placeholder="Szukaj: temat, treść, etykieta, e-mail, nr…" style="max-width:340px">
+        <button class="btn sm" type="button" id="tkExport" title="Pobierz zgłoszenia z tego widoku do Excela">⬇ Eksport CSV</button>
       </div>
       <div class="tk-wrap"><div class="tk-list" id="tkList"></div><div class="card det" id="tkDet"><div class="empty">Wybierz zgłoszenie z listy</div></div></div>
+    </section>
+
+    <section data-sec="users" class="hidden">
+      <div class="row" style="margin-bottom:14px">
+        <div class="seg" id="uFilter"><button data-f="all" class="on">Wszyscy</button><button data-f="new">Nowi (30 dni)</button><button data-f="banned">Zablokowani</button><button data-f="admins">Administratorzy</button></div>
+        <input id="uSearch" type="search" placeholder="Szukaj po e-mailu…" style="max-width:300px">
+      </div>
+      <div class="u-wrap">
+        <div class="card" style="padding:8px 8px 14px;overflow:auto"><table class="list"><thead><tr><th>E-mail</th><th>Założone</th><th>Ostatnio aktywne</th><th>Pracownie</th><th>Wydruki</th></tr></thead><tbody id="uRows"></tbody></table><div class="pager" id="uPager"></div></div>
+        <div class="card det" id="uDet"><div class="empty">Wybierz konto z listy</div></div>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:12px">Lista obejmuje tylko konta w chmurze. Zablokowane konto nie zaloguje się i nie ma dostępu do danych w chmurze. Jego dane zostają w bazie, a odblokowanie przywraca dostęp. Program działa u tej osoby dalej, tylko bez synchronizacji.</p>
+    </section>
+
+    <section data-sec="survey" class="hidden">
+      <div class="grid2">
+        <form class="card" id="svForm" style="display:flex;flex-direction:column;gap:14px">
+          <h3>Ankieta w programie</h3>
+          <div class="switch" id="svBox" style="border-color:var(--line2)"><button class="tg sv-tg" type="button" role="switch" aria-checked="false" id="svTg" aria-label="Włącz ankietę"></button>
+            <div><b id="svLbl">Ankieta wyłączona</b><div class="muted" style="font-size:12px">Gdy jest włączona, program pokazuje nad pulpitem pytanie z oceną 0–10 i miejscem na komentarz. Pyta najwcześniej po 3 dniach używania i tylko raz w każdej rundzie. Odpowiedzi są anonimowe.</div></div></div>
+          <label class="f">Pytanie<input name="q" maxlength="200"></label>
+          <label class="row" style="gap:8px;font-size:13px"><input type="checkbox" name="newround" style="width:auto"> Zacznij nową rundę – zapytaj wszystkich jeszcze raz (np. po dużej aktualizacji)</label>
+          <p class="err hidden" id="svErr"></p>
+          <div class="row"><button class="btn primary" type="submit">Zapisz ankietę</button><span class="muted" style="font-size:12px" id="svRoundInfo"></span></div>
+        </form>
+        <div class="card"><div class="row"><h3 style="margin-right:auto">Wyniki</h3><select id="svRound" style="width:auto" aria-label="Runda"></select></div>
+          <div class="row" style="margin-top:14px;gap:28px;align-items:flex-end">
+            <div><div class="nps" id="svNps">–</div><div class="muted" style="font-size:12px">wskaźnik NPS (od −100 do 100)</div></div>
+            <div><div class="nps" id="svAvg" style="font-size:32px">–</div><div class="muted" style="font-size:12px">średnia ocena</div></div>
+            <div><div class="nps" id="svN" style="font-size:32px">0</div><div class="muted" style="font-size:12px">odpowiedzi</div></div>
+          </div>
+          <div class="dist" id="svDist"></div><div class="dist-l" id="svDistL"></div>
+          <p class="muted" style="font-size:12px">NPS = odsetek ocen 9–10 minus odsetek ocen 0–6. Powyżej 0 jest dobrze, powyżej 50 – świetnie.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Komentarze</h3><div id="svCom" style="margin-top:8px"></div></div>
+    </section>
+
+    <section data-sec="admins" class="hidden">
+      <div class="grid2">
+        <div class="card"><h3>Administratorzy</h3><div id="adList" style="margin-top:8px"></div>
+          <form id="adForm" class="row" style="margin-top:14px;flex-wrap:nowrap"><input name="email" type="email" placeholder="e-mail konta z programu" required><button class="btn primary" type="submit">Dodaj</button></form>
+          <p class="muted" style="font-size:12px">Nowy administrator musi mieć konto w chmurze (Profil → Chmura w programie). Zobaczy zgłoszenia i konta, a także dostanie możliwość zatrzymania aplikacji i blokowania kont.</p></div>
+        <div class="card"><h3>Dziennik działań</h3><div id="logList" style="margin-top:8px;max-height:70vh;overflow:auto"></div></div>
+      </div>
     </section>
 
     <section data-sec="ann" class="hidden">
@@ -265,27 +341,33 @@ $('#loginForm').addEventListener('submit', async e => {
 $$('[data-logout]').forEach(b => b.addEventListener('click', () => { saveSes(null); show('login'); }));
 $('#naRetry').addEventListener('click', boot);
 
+const TITLES = { tickets: 'Zgłoszenia', users: 'Użytkownicy', ann: 'Ogłoszenia', survey: 'Ankieta', pause: 'Zatrzymanie i wersja', stats: 'Statystyki', admins: 'Administratorzy i dziennik' };
 function go(v){
   view = v; $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $$('main section').forEach(s => s.classList.toggle('hidden', s.dataset.sec !== v));
-  $('#title').textContent = { tickets: 'Zgłoszenia', ann: 'Ogłoszenia', pause: 'Zatrzymanie i wersja', stats: 'Statystyki' }[v];
+  $('#title').textContent = TITLES[v];
   if (v === 'ann') loadAnn(); if (v === 'stats') loadStats(); if (v === 'pause') fillCfg();
+  if (v === 'users') loadUsers(); if (v === 'survey') loadSurvey(); if (v === 'admins') loadAdmins();
 }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
 $('#refresh').addEventListener('click', () => { loadCfg(); if (view === 'tickets') loadTickets(); else go(view); });
 
 /* ---- zgłoszenia ---- */
+const PR = { urgent: 'Pilne', high: 'Wysoki', normal: 'Normalny', low: 'Niski' };
+let lastUnread = null;
 async function loadTickets(){
   try { tickets = await rpc('admin_tickets', { p_status: filter || null, p_search: search || null, p_limit: 200 }) || []; drawTickets(); badge(); }
   catch (e){ fail(e); }
 }
 async function badge(){
   try { const L = filter === 'active' && !search ? tickets : await rpc('admin_tickets', { p_status: 'active', p_limit: 500 }) || [];
-    const n = L.reduce((a, t) => a + (t.unread ? 1 : 0), 0); const b = $('#bNew'); b.textContent = n; b.classList.toggle('hidden', !n); document.title = (n ? `(${n}) ` : '') + 'Panel administratora – wydrukowo.pl'; } catch {}
+    const n = L.reduce((a, t) => a + (t.unread ? 1 : 0), 0); const b = $('#bNew'); b.textContent = n; b.classList.toggle('hidden', !n); document.title = (n ? `(${n}) ` : '') + 'Panel administratora – wydrukowo.pl';
+    if (lastUnread !== null && n > lastUnread) notify(n - lastUnread, L.find(t => t.unread)); lastUnread = n; } catch {}
 }
 function drawTickets(){
   $('#tkList').innerHTML = tickets.length ? tickets.map(t => `<button class="tk${cur && cur.id === t.id ? ' on' : ''}" data-id="${t.id}">${t.unread ? '<i class="dot" title="Nowa wiadomość"></i>' : ''}<span class="ic">${(CAT[t.category] || CAT.other)[0]}</span>
-    <span style="flex:1;min-width:0"><b>${esc(t.subject)}</b><span class="sub">${t.last ? (t.last.author === 'admin' ? 'Ty: ' : '') + esc(t.last.body) : ''}</span><span class="meta">nr ${t.id} · ${esc(when(t.updated_at))} · ${esc(t.app_version || '?')} · ${t.messages} wiad.</span></span>
-    <span class="st ${t.status}">${ST[t.status]}</span></button>`).join('') : '<div class="empty">Brak zgłoszeń w tym widoku</div>';
+    <span style="flex:1;min-width:0"><b>${esc(t.subject)}</b><span class="sub">${t.last ? (t.last.author === 'admin' ? 'Ty: ' : '') + esc(t.last.body) : ''}</span><span class="meta">nr ${t.id} · ${esc(when(t.updated_at))} · ${esc(t.app_version || '?')} · ${t.messages} wiad.${t.images ? ' · 📎' + t.images : ''}</span>
+    ${(t.tags || []).length ? `<span>${t.tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</span>` : ''}</span>
+    <span style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="st ${t.status}">${ST[t.status]}</span>${(t.priority === 'urgent' || t.priority === 'high') ? `<span class="pr ${t.priority}">${PR[t.priority]}</span>` : ''}</span></button>`).join('') : '<div class="empty">Brak zgłoszeń w tym widoku</div>';
 }
 $('#tkFilter').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; filter = b.dataset.s; $$('#tkFilter button').forEach(x => x.classList.toggle('on', x === b)); loadTickets(); });
 let sT; $('#tkSearch').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { search = e.target.value.trim(); loadTickets(); }, 300); });
@@ -296,30 +378,169 @@ async function openTicket(id){
 }
 function drawDet(){
   const t = cur, c = CAT[t.category] || CAT.other;
+  const who = m => m.author === 'admin' ? 'Odpowiedź' + (m.by ? ' – ' + m.by : '') : m.author === 'note' ? (m.by || 'administrator') : 'Użytkownik';
   $('#tkDet').innerHTML = `<div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>${c[0]} ${esc(t.subject)}</h3><div class="muted" style="font-size:12px">nr ${t.id} · ${c[1]} · wysłane ${esc(when(t.created_at))}</div></div>
       <select id="dStatus" style="width:auto" aria-label="Status">${Object.entries(ST).map(([k, v]) => `<option value="${k}"${k === t.status ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
+    <div class="meta-row"><label class="f">Priorytet<select id="dPrio">${Object.entries(PR).map(([k, v]) => `<option value="${k}"${k === t.priority ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="f">Etykiety (po przecinku, Enter zapisuje)<input id="dTags" value="${esc((t.tags || []).join(', '))}" placeholder="np. import, orca, paragon"></label></div>
     <dl><dt>Wersja</dt><dd>${esc(t.app_version || '—')}</dd><dt>Urządzenie</dt><dd>${esc(t.platform || '—')}</dd>
-      <dt>Kontakt</dt><dd>${t.contact ? esc(t.contact) : '<span class="muted">nie podano</span>'}</dd><dt>Konto</dt><dd>${t.has_account ? esc(t.email || 'tak') : '<span class="muted">bez konta</span>'}</dd>
-      <dt>Urządzenie nr</dt><dd class="muted">${esc(t.device)}…</dd></dl>
-    <div class="msgs" id="dMsgs">${t.messages.map(m => `<div class="msg ${m.author}">${esc(m.body)}<small>${m.author === 'admin' ? 'Ty (wydrukowo.pl)' : 'Użytkownik'} · ${esc(when(m.at))}</small></div>`).join('')}</div>
+      <dt>Kontakt</dt><dd>${t.contact ? esc(t.contact) : '<span class="muted">nie podano</span>'}</dd>
+      <dt>Konto</dt><dd>${t.has_account ? `${esc(t.email || 'tak')} ${t.banned ? '<span class="chip bad">zablokowane</span>' : ''} <button class="btn sm ghost" type="button" data-user="${esc(t.user_id)}">Pokaż konto →</button>` : '<span class="muted">bez konta</span>'}</dd>
+      <dt>Urządzenie nr</dt><dd class="muted">${esc(t.device)}… ${t.others ? `· <button class="btn sm ghost" type="button" data-others="${esc(t.email || '')}">inne zgłoszenia tej osoby: ${t.others}</button>` : ''}</dd></dl>
+    <div class="msgs" id="dMsgs">${t.messages.map(m => `<div class="msg ${m.author}">${esc(m.body)}${m.image && /^data:image\//.test(m.image) ? `<img src="${esc(m.image)}" alt="Zrzut ekranu od użytkownika" data-zoom>` : ''}<small>${esc(who(m))} · ${esc(when(m.at))}</small></div>`).join('')}</div>
     <div class="tpl">${TPL.map((x, i) => `<button class="btn sm" type="button" data-tpl="${i}">${esc(x.length > 34 ? x.slice(0, 32) + '…' : x)}</button>`).join('')}</div>
-    <form id="dReply" style="display:flex;flex-direction:column;gap:8px"><textarea name="body" rows="3" maxlength="10000" placeholder="Odpowiedź – użytkownik zobaczy ją w programie (Moje zgłoszenia)" aria-label="Odpowiedź"></textarea>
-      <div class="row"><button class="btn primary" type="submit">Odpowiedz</button><button class="btn" type="submit" data-done>Odpowiedz i oznacz jako załatwione</button><span style="margin-left:auto"></span><button class="btn danger sm" type="button" id="dDel">Usuń (spam)</button></div></form>`;
+    <form id="dReply" style="display:flex;flex-direction:column;gap:8px"><textarea name="body" rows="3" maxlength="10000" placeholder="Odpowiedź – użytkownik zobaczy ją w programie (Moje zgłoszenia). Notatka wewnętrzna jest widoczna tylko dla administratorów." aria-label="Odpowiedź"></textarea>
+      <div class="row"><button class="btn primary" type="submit">Odpowiedz</button><button class="btn" type="submit" data-done>Odpowiedz i oznacz jako załatwione</button><button class="btn" type="submit" data-note title="Widoczna tylko dla administratorów">📝 Dodaj notatkę</button><span style="margin-left:auto"></span><button class="btn danger sm" type="button" id="dDel">Usuń (spam)</button></div></form>`;
   const ms = $('#dMsgs'); ms.scrollTop = ms.scrollHeight;
+}
+async function saveMeta(){
+  const tags = $('#dTags').value.split(',').map(x => x.trim()).filter(Boolean);
+  try { cur = await rpc('admin_ticket_meta', { p_id: cur.id, p_priority: $('#dPrio').value, p_tags: tags }); drawDet(); toast('Zapisano ✓'); loadTickets(); } catch (e2){ fail(e2); }
 }
 $('#tkDet').addEventListener('click', async e => {
   const tp = e.target.closest('[data-tpl]'); if (tp){ const ta = $('#dReply').body; ta.value = (ta.value ? ta.value + '\n' : '') + TPL[+tp.dataset.tpl]; ta.focus(); return; }
+  const z = e.target.closest('img[data-zoom]'); if (z) return z.classList.toggle('big');
+  const u = e.target.closest('[data-user]'); if (u){ go('users'); return openUser(u.dataset.user); }
+  const o = e.target.closest('[data-others]'); if (o){ const q = o.dataset.others; filter = ''; $$('#tkFilter button').forEach(x => x.classList.toggle('on', x.dataset.s === '')); search = q; $('#tkSearch').value = q; if (!q) toast('Zgłoszenia bez konta rozpoznajemy po urządzeniu – szukaj po temacie'); return loadTickets(); }
   if (e.target.id === 'dDel'){ if (!confirm(`Usunąć zgłoszenie nr ${cur.id} razem z rozmową? Tego nie da się cofnąć.`)) return;
     try { await rpc('admin_ticket_delete', { p_id: cur.id }); cur = null; $('#tkDet').innerHTML = '<div class="empty">Zgłoszenie usunięte</div>'; loadTickets(); } catch (e2){ fail(e2); } }
 });
-$('#tkDet').addEventListener('change', async e => { if (e.target.id !== 'dStatus') return; try { cur = await rpc('admin_ticket_status', { p_id: cur.id, p_status: e.target.value }); toast('Status: ' + ST[cur.status]); loadTickets(); } catch (e2){ fail(e2); } });
+$('#tkDet').addEventListener('change', async e => {
+  if (e.target.id === 'dPrio') return saveMeta();
+  if (e.target.id !== 'dStatus') return; try { cur = await rpc('admin_ticket_status', { p_id: cur.id, p_status: e.target.value }); toast('Status: ' + ST[cur.status]); loadTickets(); } catch (e2){ fail(e2); } });
 $('#tkDet').addEventListener('submit', async e => {
   e.preventDefault(); const F = e.target, body = F.body.value.trim(); if (!body) return F.body.focus();
-  const done = e.submitter && e.submitter.hasAttribute('data-done'); $$('#dReply button').forEach(b => b.disabled = true);
-  try { cur = await rpc('admin_ticket_reply', { p_id: cur.id, p_body: body, p_status: done ? 'done' : null }); drawDet(); toast('Odpowiedź wysłana ✓'); loadTickets(); }
+  const done = e.submitter && e.submitter.hasAttribute('data-done'), note = e.submitter && e.submitter.hasAttribute('data-note'); $$('#dReply button').forEach(b => b.disabled = true);
+  try { cur = note ? await rpc('admin_ticket_note', { p_id: cur.id, p_body: body }) : await rpc('admin_ticket_reply', { p_id: cur.id, p_body: body, p_status: done ? 'done' : null });
+    drawDet(); toast(note ? 'Notatka dodana ✓' : 'Odpowiedź wysłana ✓'); loadTickets(); }
   catch (e2){ fail(e2); $$('#dReply button').forEach(b => b.disabled = false); }
 });
-$('#tkDet').addEventListener('keydown', e => { if (e.target.name === 'body' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#dReply').requestSubmit(); });
+$('#tkDet').addEventListener('keydown', e => {
+  if (e.target.id === 'dTags' && e.key === 'Enter'){ e.preventDefault(); return saveMeta(); }
+  if (e.target.name === 'body' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#dReply').requestSubmit();
+});
+// eksport CSV (Excel: średnik, polskie znaki – BOM)
+$('#tkExport').addEventListener('click', async () => {
+  try {
+    const L = await rpc('admin_tickets_export', { p_status: ['urgent'].includes(filter) ? 'active' : (filter || null) }) || [];
+    const cols = [['id', 'Nr'], ['created_at', 'Wysłane'], ['updated_at', 'Zmienione'], ['status', 'Status'], ['priority', 'Priorytet'], ['category', 'Rodzaj'], ['tags', 'Etykiety'], ['subject', 'Temat'], ['contact', 'Kontakt'], ['email', 'Konto'], ['app_version', 'Wersja'], ['platform', 'Urządzenie'], ['conversation', 'Rozmowa']];
+    const cell = v => { v = v == null ? '' : String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const fmt = (k, v) => k === 'status' ? ST[v] || v : k === 'priority' ? PR[v] || v : k === 'category' ? (CAT[v] || CAT.other)[1] : /_at$/.test(k) && v ? when(v) : v;
+    const csv = '﻿' + [cols.map(c => cell(c[1])).join(';'), ...L.map(r => cols.map(([k]) => cell(fmt(k, r[k]))).join(';'))].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `zgloszenia-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(`Pobrano ${L.length} zgłoszeń`);
+  } catch (e){ fail(e); }
+});
+// powiadomienia o nowych wiadomościach (gdy panel jest otwarty, także w tle)
+let notifOn = localStorage.getItem('wydrukowo-admin-notif') === '1';
+function notifLabel(){ $('#notifBtn').textContent = '🔔 Powiadomienia: ' + (notifOn ? 'wł.' : 'wył.'); }
+notifLabel();
+$('#notifBtn').addEventListener('click', async () => {
+  if (!notifOn && 'Notification' in window && Notification.permission === 'default') await Notification.requestPermission();
+  notifOn = !notifOn; localStorage.setItem('wydrukowo-admin-notif', notifOn ? '1' : '0'); notifLabel();
+  if (notifOn){ beep(); toast(('Notification' in window && Notification.permission === 'granted') ? 'Powiadomienia włączone – dźwięk i okienko systemowe' : 'Powiadomienia włączone – tylko dźwięk (przeglądarka nie pozwoliła na okienka)'); }
+});
+function beep(){ try { const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(880, A.currentTime); o.frequency.setValueAtTime(1320, A.currentTime + 0.12);
+  g.gain.setValueAtTime(0.0001, A.currentTime); g.gain.exponentialRampToValueAtTime(0.25, A.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, A.currentTime + 0.35); o.connect(g).connect(A.destination); o.start(); o.stop(A.currentTime + 0.4); } catch {} }
+function notify(n, t){
+  if (!notifOn) return; beep();
+  if ('Notification' in window && Notification.permission === 'granted'){ const x = new Notification('wydrukowo.pl – ' + (n === 1 ? 'nowa wiadomość' : n + ' nowe wiadomości'), { body: t ? t.subject : '', icon: '../img/icon.png', tag: 'wydrukowo-admin' }); x.onclick = () => { window.focus(); go('tickets'); if (t) openTicket(t.id); x.close(); }; }
+}
+
+/* ---- użytkownicy ---- */
+let uFilter = 'all', uSearch = '', uPage = 0, uCur = null; const UPAGE = 50;
+const ago = d => { if (!d) return '—'; const s = (Date.now() - new Date(d)) / 1000; return s < 3600 ? Math.max(1, Math.round(s / 60)) + ' min temu' : s < 86400 ? Math.round(s / 3600) + ' godz. temu' : s < 86400 * 60 ? Math.round(s / 86400) + ' dni temu' : new Date(d).toLocaleDateString('pl-PL'); };
+async function loadUsers(){
+  try {
+    const r = await rpc('admin_users', { p_search: uSearch || null, p_filter: uFilter, p_limit: UPAGE, p_offset: uPage * UPAGE });
+    $('#uRows').innerHTML = r.rows.length ? r.rows.map(u => `<tr data-uid="${esc(u.id)}" class="${uCur === u.id ? 'on' : ''}"><td><b>${esc(u.email)}</b> ${u.admin ? '<span class="chip adm">admin</span>' : ''} ${u.banned ? '<span class="chip bad">zablokowane</span>' : ''}${u.tickets ? `<div class="muted" style="font-size:11px">zgłoszeń: ${u.tickets}</div>` : ''}</td>
+      <td>${esc(new Date(u.created_at).toLocaleDateString('pl-PL'))}</td><td>${esc(ago(u.last_activity || u.last_sign_in_at))}</td><td>${u.workspaces}</td><td>${u.prints}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">Brak kont</td></tr>';
+    const pages = Math.max(1, Math.ceil(r.total / UPAGE));
+    $('#uPager').innerHTML = `<span>${r.total} kont · strona ${uPage + 1} z ${pages}</span><button class="btn sm" data-pg="-1" ${uPage ? '' : 'disabled'}>←</button><button class="btn sm" data-pg="1" ${uPage + 1 < pages ? '' : 'disabled'}>→</button>`;
+  } catch (e){ fail(e); }
+}
+$('#uFilter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; uFilter = b.dataset.f; uPage = 0; $$('#uFilter button').forEach(x => x.classList.toggle('on', x === b)); loadUsers(); });
+let uT; $('#uSearch').addEventListener('input', e => { clearTimeout(uT); uT = setTimeout(() => { uSearch = e.target.value.trim(); uPage = 0; loadUsers(); }, 300); });
+$('#uPager').addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b){ uPage += +b.dataset.pg; loadUsers(); } });
+$('#uRows').addEventListener('click', e => { const r = e.target.closest('[data-uid]'); if (r) openUser(r.dataset.uid); });
+async function openUser(id){
+  try { const u = await rpc('admin_user', { p_id: id }); uCur = id; drawUser(u); $$('#uRows tr').forEach(r => r.classList.toggle('on', r.dataset.uid === id)); } catch (e){ fail(e); }
+}
+function drawUser(u){
+  $('#uDet').innerHTML = `<h3 style="word-break:break-all">${esc(u.email)}</h3><div class="row" style="gap:6px;margin-top:6px">${u.admin ? '<span class="chip adm">administrator</span>' : ''}${u.ban ? '<span class="chip bad">zablokowane</span>' : ''}</div>
+    <dl><dt>Założone</dt><dd>${esc(when(u.created_at))}</dd><dt>Ostatnie logowanie</dt><dd>${esc(u.last_sign_in_at ? when(u.last_sign_in_at) : '—')}</dd>
+      ${u.ban ? `<dt>Zablokowane</dt><dd>${esc(when(u.ban.at))}${u.ban.by ? ' przez ' + esc(u.ban.by) : ''}${u.ban.reason ? `<br><span class="muted">Powód: ${esc(u.ban.reason)}</span>` : ''}</dd>` : ''}</dl>
+    <h3 style="margin-top:18px;font-size:15px">Pracownie</h3>
+    ${u.workspaces.length ? u.workspaces.map(w => `<div class="kv"><span>${esc(w.name)} <span class="muted">· ${w.role === 'owner' ? 'właściciel' : w.role === 'helper' ? 'pomocnik' : 'członek'} · ${w.members} os.</span></span><b>${w.prints} wydr.</b></div>`).join('') : '<p class="muted">Brak pracowni</p>'}
+    <h3 style="margin-top:18px;font-size:15px">Zgłoszenia</h3>
+    ${u.tickets.length ? u.tickets.map(t => `<div class="kv"><button class="btn sm ghost" type="button" data-tk="${t.id}" style="padding-left:0">nr ${t.id} · ${esc(t.subject)}</button><span class="st ${t.status}">${ST[t.status]}</span></div>`).join('') : '<p class="muted">Brak zgłoszeń</p>'}
+    <div class="row" style="margin-top:18px">${u.ban ? `<button class="btn primary" type="button" data-unban="${esc(u.id)}">Odblokuj konto</button>` : u.admin ? '<span class="muted" style="font-size:12px">Administratora nie można zablokować – najpierw odbierz uprawnienia w zakładce Administratorzy.</span>' : `<button class="btn danger" type="button" data-ban="${esc(u.id)}">Zablokuj konto</button><button class="btn" type="button" data-mkadmin="${esc(u.email)}">Nadaj uprawnienia administratora</button>`}</div>`;
+}
+$('#uDet').addEventListener('click', async e => {
+  const t = e.target.closest('[data-tk]'); if (t){ go('tickets'); return openTicket(+t.dataset.tk); }
+  const b = e.target.closest('[data-ban]'); if (b){
+    const reason = prompt('Zablokować to konto? Nie zaloguje się, a jego dane w chmurze przestaną być dostępne (zostają w bazie).\n\nPowód (widzisz go tylko Ty i inni administratorzy):', ''); if (reason === null) return;
+    try { drawUser(await rpc('admin_user_ban', { p_id: b.dataset.ban, p_reason: reason })); toast('Konto zablokowane'); loadUsers(); } catch (e2){ fail(e2); } }
+  const ub = e.target.closest('[data-unban]'); if (ub){ try { drawUser(await rpc('admin_user_unban', { p_id: ub.dataset.unban })); toast('Konto odblokowane ✓'); loadUsers(); } catch (e2){ fail(e2); } }
+  const ma = e.target.closest('[data-mkadmin]'); if (ma){ if (!confirm(`Nadać uprawnienia administratora kontu ${ma.dataset.mkadmin}?`)) return; try { await rpc('admin_admin_add', { p_email: ma.dataset.mkadmin }); toast('Dodano administratora ✓'); openUser(uCur); loadUsers(); } catch (e2){ fail(e2); } }
+});
+
+/* ---- ankieta ---- */
+let svRound = null;
+async function loadSurvey(){
+  if (!cfg) await loadCfg();
+  const F = $('#svForm'); F.q.value = cfg.survey_q || ''; F.newround.checked = false; svTg(!!cfg.survey_on);
+  $('#svRoundInfo').textContent = 'Obecna runda: ' + (cfg.survey_round || 1);
+  try {
+    const r = await rpc('admin_feedback', { p_round: svRound });
+    const rounds = r.rounds.length ? r.rounds : [{ round: r.round, n: 0 }];
+    if (!rounds.some(x => x.round === r.round)) rounds.unshift({ round: r.round, n: 0 });
+    $('#svRound').innerHTML = rounds.map(x => `<option value="${x.round}"${x.round === r.round ? ' selected' : ''}>Runda ${x.round} (${x.n})</option>`).join('');
+    $('#svN').textContent = r.n; $('#svAvg').textContent = r.avg ?? '–';
+    $('#svNps').textContent = r.n ? Math.round((r.promoters - r.detractors) / r.n * 100) : '–';
+    const max = Math.max(1, ...r.dist), col = i => i >= 9 ? 'var(--good)' : i >= 7 ? 'var(--warn)' : 'var(--bad)';
+    $('#svDist').innerHTML = r.dist.map((v, i) => `<div style="height:${Math.max(2, v / max * 100)}%;background:${col(i)}" title="${i}: ${v}"><span>${v || ''}</span></div>`).join('');
+    $('#svDistL').innerHTML = r.dist.map((_, i) => `<span>${i}</span>`).join('');
+    $('#svCom').innerHTML = r.comments.length ? r.comments.map(c => `<div class="cmt"><b style="background:${col(c.score)}">${c.score}</b>${esc(c.comment)}<div class="muted" style="font-size:11px;margin:4px 0 0 34px">${esc(when(c.at))} · ${esc(c.v || '?')} · ${esc(c.p || '')}</div></div>`).join('') : '<p class="muted">Brak komentarzy w tej rundzie</p>';
+  } catch (e){ fail(e); }
+}
+function svTg(on){ $('#svTg').setAttribute('aria-checked', on); $('#svLbl').textContent = on ? 'Ankieta włączona' : 'Ankieta wyłączona'; $('#svTg').style.background = on ? 'var(--good)' : ''; $('#svTg').style.borderColor = on ? 'var(--good)' : ''; }
+$('#svTg').addEventListener('click', () => svTg($('#svTg').getAttribute('aria-checked') !== 'true'));
+$('#svRound').addEventListener('change', e => { svRound = +e.target.value; loadSurvey(); });
+$('#svForm').addEventListener('submit', async e => {
+  e.preventDefault(); const F = e.target, er = $('#svErr'); er.classList.add('hidden');
+  if (F.newround.checked && !confirm('Zacząć nową rundę? Wszyscy zobaczą ankietę jeszcze raz, a wyniki zaczną się liczyć od zera (poprzednie zostają w historii).')) return;
+  try { cfg = await rpc('admin_survey_set', { p_on: $('#svTg').getAttribute('aria-checked') === 'true', p_q: F.q.value, p_new_round: F.newround.checked }); svRound = null; toast('Zapisano ankietę ✓'); loadSurvey(); }
+  catch (e2){ er.textContent = e2.message; er.classList.remove('hidden'); }
+});
+
+/* ---- administratorzy i dziennik ---- */
+const ACT = { pause: '⏸ Zatrzymanie aplikacji', resume: '▶ Wznowienie aplikacji', min_version: '⬆ Minimalna wersja', ann_add: '📣 Nowe ogłoszenie', ann_edit: '📣 Zmiana ogłoszenia', ann_delete: '📣 Usunięcie ogłoszenia',
+  ticket_reply: '✉️ Odpowiedź na zgłoszenie', ticket_status: '✉️ Status zgłoszenia', ticket_delete: '🗑 Usunięcie zgłoszenia', ban: '🚫 Blokada konta', unban: '✅ Odblokowanie konta',
+  admin_add: '🛡 Nowy administrator', admin_remove: '🛡 Odebranie uprawnień', survey: '⭐ Ankieta' };
+function logDetail(l){
+  const d = l.detail || {};
+  switch (l.action){
+    case 'pause': return d.msg ? '„' + d.msg + '”' : '';
+    case 'min_version': return (d.from || 'brak') + ' → ' + (d.to || 'brak');
+    case 'ann_add': case 'ann_edit': case 'ann_delete': return d.title || '';
+    case 'ticket_reply': case 'ticket_status': return 'nr ' + d.id + (d.status ? ' · ' + (ST[d.status] || d.status) : '');
+    case 'ticket_delete': return 'nr ' + d.id + ' · ' + (d.subject || '');
+    case 'ban': return (d.email || '') + (d.reason ? ' · powód: ' + d.reason : '');
+    case 'unban': case 'admin_add': case 'admin_remove': return d.email || '';
+    case 'survey': return (d.on ? 'włączona' : 'wyłączona') + (d.new_round ? ' · nowa runda' : '');
+    default: return JSON.stringify(d);
+  }
+}
+async function loadAdmins(){
+  try {
+    const [A, L] = await Promise.all([rpc('admin_admins'), rpc('admin_log_list', { p_limit: 200 })]);
+    $('#adList').innerHTML = A.map(a => `<div class="kv"><span>${esc(a.email)} ${a.me ? '<span class="chip adm">Ty</span>' : ''}<div class="muted" style="font-size:11px">od ${esc(when(a.added_at))}</div></span>${a.me ? '' : `<button class="btn sm danger" type="button" data-rmadm="${esc(a.id)}" data-em="${esc(a.email)}">Odbierz</button>`}</div>`).join('');
+    $('#logList').innerHTML = L.length ? L.map(l => `<div class="log-row"><span class="muted">${esc(when(l.at))}</span><span><b>${esc(ACT[l.action] || l.action)}</b> <span class="muted">· ${esc(l.by || '?')}</span><br>${esc(logDetail(l))}</span></div>`).join('') : '<p class="muted">Dziennik jest pusty</p>';
+  } catch (e){ fail(e); }
+}
+$('#adList').addEventListener('click', async e => { const b = e.target.closest('[data-rmadm]'); if (!b) return; if (!confirm(`Odebrać uprawnienia administratora: ${b.dataset.em}?`)) return; try { await rpc('admin_admin_remove', { p_id: b.dataset.rmadm }); toast('Odebrano uprawnienia'); loadAdmins(); } catch (e2){ fail(e2); } });
+$('#adForm').addEventListener('submit', async e => { e.preventDefault(); const F = e.target; try { await rpc('admin_admin_add', { p_email: F.email.value.trim() }); F.reset(); toast('Dodano administratora ✓'); loadAdmins(); } catch (e2){ fail(e2); } });
 
 /* ---- ustawienia: zatrzymanie, wersja ---- */
 async function loadCfg(){ try { cfg = await rpc('admin_config'); pill(); if (view === 'pause') fillCfg(); } catch (e){ fail(e); } }
@@ -375,7 +596,8 @@ async function loadStats(){
     const s = await rpc('admin_stats'), t = s.tickets || {}, open = (t.new || 0) + (t.open || 0);
     const card = (v, l) => `<div class="card stat"><b>${v}</b><span>${l}</span></div>`;
     $('#statCards').innerHTML = card(s.users, 'kont w chmurze') + card('+' + s.users_30d, 'nowych kont (30 dni)') + card(s.workspaces, 'pracowni') + card(s.teams, 'zespołów (2+ osoby)')
-      + card(s.active_7d, 'aktywnych pracowni (7 dni)') + card(s.active_30d, 'aktywnych pracowni (30 dni)') + card(s.prints, 'wydruków w chmurze') + card(open, 'otwartych zgłoszeń');
+      + card(s.active_7d, 'aktywnych pracowni (7 dni)') + card(s.active_30d, 'aktywnych pracowni (30 dni)') + card(s.prints, 'wydruków w chmurze') + card(open, 'otwartych zgłoszeń')
+      + card(s.reply_hours != null ? s.reply_hours + ' h' : '–', 'średni czas pierwszej odpowiedzi (90 dni)') + card(s.survey_n ? s.survey_avg + ' / 10' : '–', 'ocena w ankiecie (' + (s.survey_n || 0) + ' odp.)') + card(s.banned || 0, 'zablokowanych kont');
     const weeks = []; for (let i = 11; i >= 0; i--){ const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - i * 7); weeks.push(d); }
     const p = n => String(n).padStart(2, '0'), key = d => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
     const m = Object.fromEntries((s.signups || []).map(x => [x.d, x.n])), vals = weeks.map(w => m[key(w)] || 0), max = Math.max(1, ...vals);
