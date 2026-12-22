@@ -952,6 +952,90 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 .sh-row .q{font-weight:700;white-space:nowrap}
 .arch-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13.5px}
 @media (max-width:820px){.filters.f-find{flex-wrap:wrap;overflow:visible}.filters.f-find input{flex:1 1 100%;min-width:0}.filters.f-find select{flex:1 1 130px;min-width:0;max-width:none}.g-spools summary{min-height:44px}}
+/* ---- pulpit do ułożenia ---- */
+#dash{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.dw{flex:1 1 calc(33.333% - 11px);min-width:min(100%,290px);display:flex}
+.dw.m{flex:2 1 calc(50% - 8px)}.dw.l{flex:3 1 calc(66.666% - 6px)}.dw.x{flex:1 1 100%}
+.dw>.card{flex:1;margin:0!important}
+.dw.off,.dw:not(:has(>.card:not(.hidden))){display:none}
+.hero.nogoal{grid-template-columns:1fr}.hero.nogoal .hero-r{display:none}
+@media (max-width:980px){.dw,.dw.m,.dw.l{flex:1 1 100%}}
+.dl-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg2);margin-bottom:6px}
+.dl-row.over{box-shadow:0 0 0 2px var(--accent)}.dl-row.drag{opacity:.4}
+.dl-row .nm{flex:1;min-width:0;font-size:14px}.dl-row.off .nm{color:var(--muted)}
+.dl-row .grip{cursor:grab;color:var(--muted);padding:4px 2px;touch-action:none}
+.dl-row select{width:auto;padding:6px 30px 6px 10px;font-size:13px}
+/* ---- opłacalność ---- */
+.earn-h{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.earn-h .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.earn{display:grid;gap:2px}
+.earn-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 8px;border-radius:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;width:100%}
+button.earn-r{cursor:pointer}button.earn-r:hover,button.earn-r:focus-visible{background:var(--card2);outline:none}
+.earn-r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.earn-r b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.earn-r small{color:var(--muted);font-size:12.5px;grid-column:1/-1}
+.earn-r .mini-bar{grid-column:1/-1}.earn-r .mini-bar.neg i{background:var(--bad)}
+.earn-tip{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--bg2);font-size:13.5px}
+/* ---- galeria i portfolio ---- */
+.pcard .img{position:relative;aspect-ratio:1}
+.pcard .star{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:rgba(10,12,20,.55);color:#fff;font-size:18px;line-height:1}
+.pcard .star:hover,.pcard .star:focus-visible{background:rgba(10,12,20,.8);outline:2px solid #fff}
+.pcard .star.on{background:#fbbf24;color:#231a00}
+.gal-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.gal-bar .tg{border-radius:99px}.gal-bar .tg.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#folioDlg{width:100vw!important;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:#0c0e13;color:#f3f4f7}
+.fo{padding:clamp(18px,4vw,54px);max-width:1500px;margin:0 auto}
+.fo-h{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,40px)}
+.fo-h img{max-height:64px;max-width:200px;object-fit:contain}
+.fo-h h2{margin:0;font-size:clamp(24px,3vw,40px);line-height:1.1}.fo-h p{margin:4px 0 0;color:#a6adbb}
+.fo-h .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
+.fo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.fo-g button{display:block;width:100%;padding:0;margin:0;border:0;background:#171a22;color:inherit;font:inherit;text-align:left;border-radius:16px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
+.fo-g button:focus-visible{outline:3px solid #fff}
+.fo-g img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.fo-g span{display:block;padding:11px 14px 13px;font-size:14.5px}.fo-g small{display:block;color:#a6adbb;font-size:13px}
+.fo-l{position:fixed;inset:0;background:rgba(6,7,10,.96);display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:24px;z-index:3}
+.fo-l img{max-width:100%;max-height:100%;width:min(86vw,78vh);object-fit:contain;border-radius:14px}
+.fo-l .cap{display:flex;align-items:center;gap:16px;padding-top:16px}.fo-l .cap div{text-align:center;min-width:min(46vw,220px)}.fo-l small{display:block;color:#a6adbb}
+.fo-l .btn{background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
+/* ---- dokument dla klienta (podgląd i druk) ---- */
+.qd,.qd *{box-sizing:border-box}
+.qd{--b:#5b43d6;--bt:#fff;background:#fff;color:#16181d;font:13.5px/1.55 "Segoe UI",system-ui,sans-serif;padding:12mm 13mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qd-h{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:7mm;border-bottom:1.2mm solid var(--b)}
+.qd-h img{max-height:20mm;max-width:58mm;object-fit:contain;display:block}
+.qd-h .shop{font-size:21px;font-weight:700;line-height:1.2}.qd-h .ct{color:#5a606c;overflow-wrap:anywhere}
+.qd-h .no{text-align:right}.qd-h .no b{display:block;font-size:19px;line-height:1.25}.qd-h .no span{color:#5a606c;display:block;white-space:nowrap}
+.qd-to{margin:7mm 0 0;color:#5a606c}.qd-to b{color:#16181d;font-size:15px}
+.qd-p{display:flex;gap:9mm;margin-top:7mm;align-items:flex-start}
+.qd-p>img{width:66mm;max-height:66mm;object-fit:cover;border-radius:3mm;border:1px solid #e3e5ea}
+.qd-p>div{flex:1;min-width:0}.qd-p h2{margin:0 0 4mm!important;font-size:23px!important;line-height:1.2;overflow-wrap:anywhere}
+.qd dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0}.qd dt{padding-right:8mm!important}.qd dt,.qd dd{margin:0;padding:2mm 0;border-top:1px solid #e3e5ea}.qd dt{color:#5a606c}.qd dd{text-align:right;font-weight:600}
+.qd-n{margin-top:7mm;white-space:pre-wrap}.qd-n b{display:block}
+.qd-t{margin-top:8mm;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--b);color:var(--bt);border-radius:3mm;padding:5mm 7mm;break-inside:avoid}
+.qd-t span{font-size:15px}.qd-t b{font-size:29px;line-height:1.1;white-space:nowrap}
+.qd-a{margin-top:7mm;display:flex;gap:6mm;align-items:center;break-inside:avoid}.qd-a svg{width:28mm!important;height:28mm!important;flex:none}.qd-a b{font-size:15px}
+.qd-f{margin-top:8mm;padding-top:4mm;border-top:1px solid #e3e5ea;color:#5a606c;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.qd-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:8mm}.qd-g div{break-inside:avoid}.qd-g img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3mm;display:block;margin-bottom:2mm}.qd-g small{display:block;color:#5a606c}
+@media print{#printArea:has(.qd){padding:0}}
+#docDlg{width:min(900px,calc(100vw - 24px))}
+#docDlg .dlg-body{background:color-mix(in srgb,var(--ink) 8%,var(--card));padding:20px;overflow:hidden}
+.doc-prev{width:210mm;min-height:270mm;background:#fff;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.25);transform-origin:0 0}
+.logo-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.logo-box .pv{width:132px;height:68px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#6b7280;font-size:12px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.logo-box .pv img{max-width:116px;max-height:54px;object-fit:contain}
+#setForm input[type=color]{height:44px;padding:5px;cursor:pointer}
+/* ---- wyrównanie wyglądu ---- */
+.empty .em{color:var(--accent)}
+.empty b.t{display:block;color:var(--ink);font-family:var(--disp);font-size:18px;font-weight:600;margin-bottom:4px}
+.empty p{margin:0 auto 18px;max-width:46ch}
+.q-ans{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;white-space:normal;max-width:26ch}
+.filters{gap:10px}
+.fcard .row>.menu-w{display:inline-flex}
+.hero-top{gap:12px 8px;align-items:center}.hero-top .seg{order:5;margin-right:auto}.hero-top::after{content:"";order:4;flex-basis:100%;height:0}
+.alerts{display:flex;flex-flow:row wrap}.alerts .alert{flex:1 1 380px;min-width:min(100%,300px)}
+@media (max-width:820px){.hero-top{flex-direction:row}.hero-top>div:first-child{flex:1 1 100%!important}.hero-top .btn{flex:1 1 auto;justify-content:center}.hero-top .seg{flex:1 1 100%}.hero-top .seg button{flex:1}}
+.alert .btn.primary{color:#fff}
+.set-body{display:flex;flex-direction:column;gap:16px}.set-body>*,.set-body form>.card{margin-top:0!important;margin-bottom:0!important}.set-body form{display:flex;flex-direction:column;gap:16px}
+@media (max-width:980px){.dl-row select{display:none}}
 </style>
 </head>
 <body>
@@ -1005,26 +1089,23 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
       <div class="hero-l">
         <div class="hero-top"><div style="flex:1;min-width:180px"><div id="greet"></div><div class="muted" style="font-size:14px" id="todayStr"></div></div>
           <div class="seg" id="dashPeriod"><button data-p="month">Miesiąc</button><button data-p="30d">30 dni</button><button data-p="year">Rok</button><button data-p="all">Wszystko</button></div>
-          <button class="btn sm" type="button" data-act="report" title="Raport miesięczny do wydruku lub PDF"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Raport</button><button class="btn sm" type="button" data-act="wrapped" title="Podsumowanie roku – slajdy do udostępnienia"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Twój rok</button></div>
+          <button class="btn sm" type="button" data-act="report" title="Raport miesięczny do wydruku lub PDF"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Raport</button><button class="btn sm" type="button" data-act="wrapped" title="Podsumowanie roku – slajdy do udostępnienia"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Twój rok</button><button class="btn sm" type="button" data-act="dash" title="Wybierz kafelki i ich kolejność"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Ułóż</button></div>
         <div class="kpis" id="kpis"></div>
       </div>
       <div class="hero-r"><div id="vase"></div><div id="goal"></div></div>
     </div>
     <div class="alerts" id="alerts"></div>
     <div class="alert info hidden" id="wip" style="margin-bottom:16px"></div>
-    <div class="g2">
-      <div class="card chart"><h3><span id="chartTitle">Ostatnie 12 miesięcy</span> <span class="spacer"></span><span class="legend"><span><i style="background:color-mix(in srgb,var(--accent2) 55%,transparent)"></i>Przychód</span><span><i style="background:var(--accent)"></i>Zysk</span></span></h3><div id="chartMonths"></div></div>
-      <div class="card"><h3>Ostatnie wydruki <span class="spacer"></span><button class="btn sm ghost" data-goto="prints">Wszystkie</button></h3><div class="list" id="recent"></div></div>
-    </div>
-    <div class="g3">
-      <div class="card chart"><h3>Filament wg typu</h3><div id="donut"></div></div>
-      <div class="card"><h3>Najlepsi klienci <span class="spacer"></span><button class="btn sm ghost" data-goto="clients">Wszyscy</button></h3><div class="list" id="topClients"></div></div>
-      <div class="card hidden" id="limitCard"></div>
-    </div>
-    <div class="card" id="achCard" style="margin-bottom:16px"></div>
-    <div class="g2 dash-extra">
-      <div class="card hidden" id="failCard"></div>
-      <div class="card hidden" id="prCard"><h3>Drukarki <span class="spacer"></span><span class="muted" style="font-size:12px;font-weight:400">w wybranym okresie</span></h3><div class="tw"><table id="prStats"></table></div></div>
+    <div id="dash">
+      <div class="dw l" data-w="chart"><div class="card chart"><h3><span id="chartTitle">Ostatnie 12 miesięcy</span> <span class="spacer"></span><span class="legend"><span><i style="background:color-mix(in srgb,var(--accent2) 55%,transparent)"></i>Przychód</span><span><i style="background:var(--accent)"></i>Zysk</span></span></h3><div id="chartMonths"></div></div></div>
+      <div class="dw s" data-w="recent"><div class="card"><h3>Ostatnie wydruki <span class="spacer"></span><button class="btn sm ghost" data-goto="prints">Wszystkie</button></h3><div class="list" id="recent"></div></div></div>
+      <div class="dw m" data-w="earn"><div class="card" id="earnCard"></div></div>
+      <div class="dw s" data-w="donut"><div class="card chart"><h3>Filament wg typu</h3><div id="donut"></div></div></div>
+      <div class="dw s" data-w="clients"><div class="card"><h3>Najlepsi klienci <span class="spacer"></span><button class="btn sm ghost" data-goto="clients">Wszyscy</button></h3><div class="list" id="topClients"></div></div></div>
+      <div class="dw s" data-w="limit"><div class="card hidden" id="limitCard"></div></div>
+      <div class="dw m" data-w="fail"><div class="card hidden" id="failCard"></div></div>
+      <div class="dw m" data-w="printers"><div class="card hidden" id="prCard"><h3>Drukarki <span class="spacer"></span><span class="muted" style="font-size:12px;font-weight:400">w wybranym okresie</span></h3><div class="tw"><table id="prStats"></table></div></div></div>
+      <div class="dw x" data-w="ach"><div class="card" id="achCard"></div></div>
     </div>
   </section>
 
@@ -1050,8 +1131,9 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
         <tbody id="pRows"></tbody><tfoot id="pFoot"></tfoot>
       </table></div>
     </div>
+    <div class="gal-bar hidden" id="galBar"></div>
     <div class="gallery hidden" id="pGallery"></div>
-    <div class="empty hidden" id="pEmpty"><div class="em"><svg class="i" aria-hidden="true"><use href="#i-cube"/></svg></div>Brak wydruków dla tych filtrów.<br><br><button class="btn primary" data-act="new">Dodaj wydruk</button></div>
+    <div class="empty hidden" id="pEmpty"><div class="em"><svg class="i" aria-hidden="true"><use href="#i-cube"/></svg></div><b class="t"></b><p></p><button class="btn primary" data-act="new">Dodaj wydruk</button></div>
   </section>
 
   <!-- ============ ZLECENIA ============ -->
@@ -1101,7 +1183,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
           <label class="f">Praca ręczna<div class="input-suffix"><input type="number" name="laborMin" min="0" step="5" placeholder="0" title="usuwanie podpór, szlifowanie, malowanie, pakowanie"><b>min</b></div></label>
           <label class="f">Własna cena (opcjonalnie)<div class="input-suffix"><input type="number" name="price" min="0" step="0.01" placeholder="z marży"><b>zł</b></div></label>
           <label class="f" style="grid-column:1/-1">Uwagi dla klienta<input name="notes" placeholder="np. kolor do wyboru, czas realizacji 3 dni"></label>
-          <div id="qPhoto" class="hidden" style="grid-column:1/-1"></div>
+          <div id="qPhoto" style="grid-column:1/-1"></div>
         </form>
       </div>
       <div class="card">
@@ -1171,12 +1253,16 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
         <p class="hint">Sugerowana cena = (koszt całkowity + stawka × czas druku) × (1 + marża). Zmiany zapisują się od razu.</p>
       </div>
       <div class="card">
-        <h3><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg> Dane na potwierdzeniu dla klienta</h3>
+        <h3><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg> Twoja marka na dokumentach</h3>
         <div class="fg">
           <label class="f">Nazwa (Twoja / firmy)<input name="shopName" placeholder="np. wydrukowo.pl"></label>
           <label class="f" style="grid-column:span 2">Kontakt<input name="shopContact" placeholder="telefon, e-mail, Instagram…"></label>
           <label class="f">Wyceny ważne przez<div class="input-suffix"><input type="number" name="quoteValidDays" min="1" step="1"><b>dni</b></div></label>
+          <label class="f">Kolor firmy<input type="color" name="brandColor"></label>
+          <label class="f" style="grid-column:1/-1">Warunki na wycenie<textarea name="quoteTerms" rows="2" maxlength="600" placeholder="np. Realizacja do 5 dni od zaliczki. Kolor może się nieznacznie różnić od zdjęcia."></textarea></label>
         </div>
+        <div class="logo-box" id="logoBox"></div>
+        <p class="hint">Logo, kolor i warunki zobaczysz na wycenie PDF, na stronie wyceny dla klienta i w portfolio.</p>
       </div>
       <div class="card">
         <h3><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Działalność i rachunki</h3>
@@ -1426,6 +1512,32 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
   <div class="dlg-foot"><button class="btn danger" type="button" data-t="off">Wyłącz link</button><div class="spacer"></div><a class="btn" id="trkOpen" target="_blank" rel="noopener">Podgląd</a><button class="btn" type="button" data-t="msg">Kopiuj wiadomość</button><button class="btn primary" type="button" data-t="copy">Kopiuj link</button></div>
 </dialog>
 
+<!-- ============ PULPIT, OPŁACALNOŚĆ, DOKUMENT, PORTFOLIO, LINK DO WYCENY ============ -->
+<dialog id="dashDlg" style="width:min(620px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2>Ułóż pulpit</h2><button class="btn ghost icon" type="button" data-close aria-label="Zamknij"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body"><p class="muted" style="margin-top:0">Zaznacz, co chcesz widzieć. Przeciągnij wiersz albo użyj strzałek, żeby zmienić kolejność. Układ zapisuje się na tym urządzeniu.</p><div id="dlList"></div></div>
+  <div class="dlg-foot"><button class="btn" type="button" id="dlReset">Przywróć domyślny</button><div class="spacer"></div><button class="btn primary" type="button" data-close>Gotowe</button></div>
+</dialog>
+<dialog id="earnDlg" style="width:min(680px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2>Co się opłaca</h2><button class="btn ghost icon" type="button" data-close aria-label="Zamknij"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body"><div id="earnBody"></div><p class="hint">Liczone z okresu wybranego na pulpicie. Bez gratisów, wydruków wystawowych i zleceń bez ceny. Nieudane próby obniżają zysk swojego modelu.</p></div>
+</dialog>
+<dialog id="docDlg">
+  <div class="dlg-head"><h2 id="docTitle"></h2><button class="btn ghost icon" type="button" data-close aria-label="Zamknij"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body"><div class="doc-prev" id="docPrev"></div></div>
+  <div class="dlg-foot"><span class="muted" id="docHint" style="font-size:13px"></span><div class="spacer"></div><button class="btn" type="button" id="docLink" data-doc="link"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Link dla klienta</button><button class="btn" type="button" data-doc="print"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg>Drukuj</button><button class="btn primary" type="button" id="docPdf" data-doc="pdf">Zapisz PDF</button></div>
+</dialog>
+<dialog id="folioDlg" aria-label="Portfolio"><div id="folioBox"></div><div class="fo-l hidden" id="folioBig"></div></dialog>
+<dialog id="qlDlg" style="width:min(580px,calc(100vw - 24px))">
+  <div class="dlg-head"><h2>Link do wyceny</h2><button class="btn ghost icon" type="button" data-close aria-label="Zamknij"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body"><p style="margin-top:0">Klient otworzy wycenę <b id="qlName"></b> bez logowania i potwierdzi ją jednym przyciskiem. Zlecenie samo pojawi się w kolejce.</p>
+    <input id="qlUrl" readonly onclick="this.select()" aria-label="Link do wyceny">
+    <p class="hint">Widać: nazwę, zdjęcie, materiał, ilość, cenę, uwagi, termin ważności oraz Twoje logo i kontakt. <b>Nie widać</b> kosztów, zysku, wagi ani nazwy klienta. Zobaczy to każdy, kto ma link.</p></div>
+  <div class="dlg-foot"><button class="btn danger" type="button" data-q="off">Wyłącz link</button><div class="spacer"></div><a class="btn" id="qlOpen" target="_blank" rel="noopener">Podgląd</a><button class="btn" type="button" data-q="copy">Kopiuj link</button><button class="btn primary" type="button" data-q="msg">Kopiuj wiadomość</button></div>
+</dialog>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" class="hidden">
+<input type="file" id="qPhotoFile" accept="image/*" class="hidden">
+
 <!-- ============ DIALOG: KUP SZPULĘ ============ -->
 <dialog id="buyDlg" style="width:min(440px,calc(100vw - 24px))">
   <div class="dlg-head"><h2>Kup szpulę</h2><button class="btn ghost icon" type="button" data-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1500,7 +1612,7 @@ let updManual = false, updLast = { type: 'idle' }, updDismissed = null;
 let cloudKick = () => {};             // chmura: wywoływane po każdym zapisie (ustawiane niżej)
 if (NATIVE) document.documentElement.classList.add('native');
 const DEF = { defaultPricePerKg: 80, kwhPrice: 1.0, printerWatts: 150, wearPerHour: 0.5, targetMargin: 50, laborPerHour: 0, handRate: 0,
-  wastePct: 0, monthlyGoal: 1000, lowStockG: 200, shopName: '', shopContact: '', theme: 'dark', palette: 'default', snow: true, lights: true,
+  wastePct: 0, monthlyGoal: 1000, lowStockG: 200, shopName: '', shopContact: '', logo: '', brandColor: '#5b43d6', quoteTerms: '', theme: 'dark', palette: 'default', snow: true, lights: true,
   printerEnergy: 'normal', receiptFooter: 'Dziękuję za zamówienie!',
   // działalność i rachunki
   bizMode: '', bizLimit: 10813.5, sellerName: '', sellerAddress: '', sellerExtra: '',
@@ -1917,6 +2029,7 @@ function delta(cur, prev, lbl, invert){
 }
 
 function renderDashboard(){
+  dashApply();
   $$('#dashPeriod button').forEach(b => b.classList.toggle('on', b.dataset.p === period));
   const h = new Date().getHours();
   const md = (new Date().getMonth() + 1) * 100 + new Date().getDate(), xm = palOf() === 'xmas', hello = xm && md >= 1224 && md <= 1226 ? 'Wesołych Świąt' : xm && (md === 1231 || md === 101) ? 'Szczęśliwego Nowego Roku' : (h < 5 ? 'Dobranoc' : h < 12 ? 'Dzień dobry' : h < 18 ? 'Cześć' : 'Dobry wieczór');
@@ -2014,7 +2127,7 @@ function renderDashboard(){
 
   // ostatnie
   const rec = [...db.prints].sort((a,b) => (b.date + (b.created||'')).localeCompare(a.date + (a.created||''))).slice(0, 6);
-  renderPrinterStats(r); renderFails(r); renderLimitCard();
+  renderPrinterStats(r); renderFails(r); renderLimitCard(); renderEarn(r);
   $('#recent').innerHTML = rec.map(p => { const c = calc(p); return `<div class="li" data-act="edit" data-id="${p.id}">${thumbHTML(p)}<div class="grow"><b>${esc(p.name)}${p.failed ? ' <span class="chip c-failed" style="font-size:11px;padding:1px 7px">Nieudany</span>' : ''}</b><span>${esc(p.client || '—')} · ${fmtDate(p.date)}</span></div><b class="${cls(c.profit)}">${zl(c.profit)}</b></div>`; }).join('') ||
     '<div class="muted" style="font-size:13px">Dodaj pierwszy wydruk przyciskiem „Nowy wydruk”.</div>';
 }
@@ -2102,13 +2215,14 @@ function filteredPrints(){
 function renderPrints(){
   fillMonthSelect($('#pMonth'), 'Wszystkie miesiące');
   $$('#pViewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === pView));
-  const rows = filteredPrints().map(p => ({ p, c: calc(p) }));
+  galBar();
+  const rows = filteredPrints().filter(p => pView !== 'grid' || ((!gF.photo || p.photo) && (!gF.star || p.pf))).map(p => ({ p, c: calc(p) }));
   const val = ({p, c}) => ({ date: (p.date || '') + (p.created || ''), client: (p.client || '').toLowerCase(), name: (p.name || '').toLowerCase(), weight: num(p.weight), minutesTotal: c.minutesTotal, cost: c.cost, price: c.price, profit: c.profit })[sortKey];
   rows.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
   $$('th[data-sort]').forEach(th => th.textContent = th.dataset.label + (th.dataset.sort === sortKey ? (sortDir > 0 ? ' ↑' : ' ↓') : ''));
 
   const empty = !rows.length;
-  $('#pEmpty').classList.toggle('hidden', !empty);
+  $('#pEmpty').classList.toggle('hidden', !empty); $('#pEmpty .t').textContent = db.prints.length ? 'Nic nie pasuje do filtrów' : 'Dodaj pierwszy wydruk'; $('#pEmpty p').textContent = db.prints.length ? (gF.star && pView === 'grid' ? 'Kliknij gwiazdkę na zdjęciu wydruku, a trafi do portfolio.' : 'Zmień albo wyczyść filtry nad listą.') : 'Wpisz go ręcznie albo wczytaj plik ze slicera, a program policzy koszt i zysk.';
   $('#pTableWrap').classList.toggle('hidden', empty || pView !== 'table');
   $('#pGallery').classList.toggle('hidden', empty || pView !== 'grid');
   const mi = (act, ic, label, p, c = '') => `<button type="button" class="${c}" data-act="${act}" data-id="${p.id}">${I(ic)}${label}</button>`;
@@ -2131,7 +2245,7 @@ function renderPrints(){
     $('#pFoot').innerHTML = rows.length ? `<tr><th colspan="4">Razem: ${rows.length} ${rows.length === 1 ? 'wydruk' : 'wydruków'}</th><th class="num c-hide">${grams(t.g)}</th><th class="num c-hide">${dur(t.mins)}</th><th class="num c-hide2">${zl(t.cost)}</th><th class="num">${zl(t.rev)}</th><th class="num ${cls(t.profit)}">${zl(t.profit)}</th><th colspan="2"></th></tr>` : '';
   } else {
     $('#pGallery').innerHTML = rows.map(({p, c}) => `<div class="pcard" data-act="edit" data-id="${p.id}">
-      <div class="img">${p.photo ? `<img src="${p.photo}" alt="">` : `<div class="big" style="background:${swatchBg(p)};color:${printColor(p)}"></div>`}</div>
+      <div class="img">${p.photo ? `<img src="${p.photo}" alt="">` : `<div class="big" style="background:${swatchBg(p)};color:${printColor(p)}"></div>`}${p.photo && !isHelper() ? `<button class="star ${p.pf ? 'on' : ''}" type="button" data-act="star" data-id="${p.id}" aria-pressed="${!!p.pf}" title="${p.pf ? 'Usuń z portfolio' : 'Dodaj do portfolio'}" aria-label="${p.pf ? 'Usuń z portfolio' : 'Dodaj do portfolio'}">${p.pf ? '★' : '☆'}</button>` : ''}</div>
       <div class="body"><div class="meta"><span>${fmtDate(p.date)}</span>${stageChip(p)}</div>
         <b>${esc(p.name)}${p.qty > 1 ? ` <span class="muted">×${p.qty}</span>` : ''}</b>
         <div class="muted" style="font-size:12px">${esc(p.client || '—')} · ${grams(num(p.weight))} · ${dur(c.minutesTotal)}</div>
@@ -2188,7 +2302,7 @@ function renderClients(){
       <div style="min-width:0;flex:1"><b style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</b><span class="muted" style="font-size:12px">${esc(info.phone || info.email || (c.last ? 'ostatnio ' + fmtDate(c.last) : 'brak zamówień'))}</span></div>
       ${c.unpaid > 0 ? '<span class="chip c-unpaid">dłużnik</span>' : ''}</div>
       <div class="stats"><div><span>Zamówienia</span><b>${c.n}</b></div><div><span>Przychód</span><b>${zl0(c.rev)}</b></div><div><span>${c.unpaid > 0 ? 'Do zapłaty' : 'Zysk'}</span><b class="${c.unpaid > 0 ? 'warn' : cls(c.profit)}">${zl0(c.unpaid > 0 ? c.unpaid : c.profit)}</b></div></div></div>`; }).join('') ||
-    '<div class="empty" style="grid-column:1/-1"><div class="em"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></div>Klienci pojawią się tu automatycznie, gdy wpiszesz ich przy wydruku.</div>';
+    (q ? emptyHTML('users', 'Nie ma takiego klienta', 'Sprawdź pisownię albo wyczyść wyszukiwanie.') : emptyHTML('users', 'Tu pojawią się Twoi klienci', 'Dodają się sami, gdy wpiszesz nazwę klienta przy wydruku. Zobaczysz ich zamówienia, przychód i zaległe płatności.', '<button class="btn primary" type="button" data-act="new">Dodaj wydruk</button>'));
 }
 let editingClient = null;
 function openClient(name){
@@ -2224,7 +2338,7 @@ const F_SORT = { no: (a, b) => a.i - b.i, least: (a, b) => a.free - b.free, most
 // dane i przyciski jednej szpuli (karta pojedyncza i rozwinięcie w grupie)
 function spoolBody({ f, free, q, on, sw }){
   return `<div class="kv">${q > 0 ? `<span>W kolejce</span><b>${grams(q)}</b><span>Wolne</span><b class="${free < 0 ? 'neg' : ''}">${free < 0 ? 'brakuje ' : ''}${grams(Math.abs(free))}</b>` : ''}<span>Cena / kg</span><b>${zl(filPPK(f))}</b><span>Szpula</span><b>${zl(num(f.spoolPrice))} / ${grams(sw)}</b><span>Zużyto łącznie</span><b>${grams(filUsed(f.id) - q)}</b><span>Wydruki</span><b>${db.prints.filter(p => matsOf(p).some(m => m.filamentId === f.id)).length}</b>${f.weighedAt ? `<span>Zważono</span><b>${fmtDate(f.weighedAt)}</b>` : ''}</div>
-    <div class="row">${f.archived ? `<button class="btn sm" data-act="unarchFil" data-id="${f.id}">Przywróć</button>` : `${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}" title="Dodaj nową szpulę tego samego filamentu, z własnym numerem">+ szpula</button><button class="btn sm" data-act="weigh" data-id="${f.id}" title="Zważ szpulę i popraw stan">${I('scale')}Zważ</button>`}<button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button>${!f.archived && on > sw * 1.05 ? `<button class="btn sm" data-act="splitSpool" data-id="${f.id}" title="Każda szpula dostanie własny numer i stan">Rozdziel na szpule</button>` : ''}<button class="btn sm icon" data-act="thermalFil" data-id="${f.id}" title="Etykieta na szpulę (MX06)" aria-label="Etykieta na szpulę">${I('tag')}</button><span class="spacer"></span>${f.archived ? '' : `<button class="btn sm" data-act="archFil" data-id="${f.id}" title="Schowaj szpulę – historia wydruków zostaje">Archiwizuj</button>`}<button class="btn sm icon danger" data-act="delFil" data-id="${f.id}" title="Usuń" aria-label="Usuń szpulę">${I('x')}</button></div>`;
+    <div class="row">${f.archived ? `<button class="btn sm" data-act="unarchFil" data-id="${f.id}">Przywróć</button>` : `${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}" title="Dodaj nową szpulę tego samego filamentu, z własnym numerem">+ szpula</button><button class="btn sm" data-act="weigh" data-id="${f.id}" title="Zważ szpulę i popraw stan">${I('scale')}Zważ</button>`}<button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button><span class="spacer"></span><span class="menu-w"><button class="btn sm icon" type="button" data-act="menu" aria-label="Więcej działań" title="Więcej działań">${I('more')}</button><div class="menu" popover="auto" data-act="noop">${qm('thermalFil', 'tag', 'Etykieta na szpulę', f)}${!f.archived && on > sw * 1.05 ? qm('splitSpool', 'copy', 'Rozdziel na szpule', f) : ''}${f.archived ? '' : qm('archFil', 'folder', 'Przenieś do archiwum', f)}<hr>${qm('delFil', 'trash', 'Usuń', f, 'danger')}</div></span></div>`;
 }
 function renderFilaments(){
   renderParts();
@@ -2243,7 +2357,7 @@ function renderFilaments(){
       <div style="min-width:0;flex:1"><b style="display:block">${one && spNo(f) ? `<span class="sp-no">${spNo(f)}</span> ` : ''}${esc(f.name)}</b><span class="muted" style="font-size:12px">${esc([f.type, f.color].filter(Boolean).join(' · '))}</span>
       <div style="margin-top:6px;font-size:13px" class="${g.free < low && !f.archived ? (g.free <= 0 ? 'neg' : 'warn') : ''}">${one && g.n < 2 ? '' : `${f.archived ? g.L.length : g.n} ${szpul(f.archived ? g.L.length : g.n)}, `}<b>${grams(g.on)}</b>${one && g.n < 2 ? ' na szpuli' : ' razem'}</div>${!one && g.queued > 0 ? `<div class="muted" style="font-size:12px">w kolejce ${grams(g.queued)}, ${g.free < 0 ? 'brakuje' : 'wolne'} ${grams(Math.abs(g.free))}</div>` : ''}</div></div>
       ${one ? spoolBody(x) : `<div class="g-spools">${g.L.map(y => `<details data-g="${esc(y.f.id)}" ${fOpen.has(y.f.id) ? 'open' : ''}><summary><span class="sp-no">${spNo(y.f) || '–'}</span>${spBar(y.f, y.on)}<b>${grams(y.on)}</b>${I('chev')}</summary><div class="g-in">${spoolBody(y)}</div></details>`).join('')}</div>`}
-    </div>`; }).join('') || (db.filaments.length ? '<div class="empty" style="grid-column:1/-1">Nie ma szpul pasujących do wyszukiwania.</div>' : '<div class="empty" style="grid-column:1/-1"><div class="em"><svg class="i" aria-hidden="true"><use href="#i-spool"/></svg></div>Dodaj swoje szpule – aplikacja sama policzy cenę za kg i będzie pilnować, ile zostało.</div>');
+    </div>`; }).join('') || (db.filaments.length ? '<div class="empty" style="grid-column:1/-1">Nie ma szpul pasujących do wyszukiwania.</div>' : emptyHTML('spool', 'Dodaj pierwszą szpulę', 'Program policzy cenę za kilogram i będzie pilnować, ile filamentu zostało.', isHelper() ? '' : '<button class="btn primary" type="button" data-act="catFil">Dodaj filament</button>'));
 }
 $('#fGrid').addEventListener('toggle', e => { const id = e.target.dataset?.g; if (!id || !e.target.isConnected) return; if (e.target.open) fOpen.add(id); else fOpen.delete(id); }, true);
 $('#fSearch').addEventListener('input', e => { fSt.q = e.target.value; renderFilaments(); });
@@ -2388,7 +2502,7 @@ $('#photoFile').addEventListener('change', async e => { const f = e.target.files
 $('#photoDrop').addEventListener('dragover', e => e.preventDefault());
 $('#photoDrop').addEventListener('drop', async e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) setPhoto(await resizeImage(f)); });
 $('#printDlg').addEventListener('paste', async e => { const it = [...e.clipboardData.items].find(i => i.type.startsWith('image/')); if (it){ e.preventDefault(); setPhoto(await resizeImage(it.getAsFile())); toast('Wklejono zdjęcie'); } });
-function resizeImage(file, max = 360, bg = null){
+function resizeImage(file, max = 480, bg = null){
   return new Promise((res, rej) => { const img = new Image();
     img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
       c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); const cx = c.getContext('2d'); if (bg){ cx.fillStyle = bg; cx.fillRect(0, 0, c.width, c.height); } cx.drawImage(img, 0, 0, c.width, c.height);
@@ -2986,9 +3100,10 @@ $('#qCopy').addEventListener('click', () => copyText(quoteText({ ...qData(), pri
 
 /* ======================= WYCENY (zapisane) ======================= */
 let editingQuote = null, qPhoto = '', qFilter = 'open';
-function setQPhoto(d){ qPhoto = d || ''; const el = $('#qPhoto'); el.classList.toggle('hidden', !qPhoto);
-  el.innerHTML = qPhoto ? `<div class="row" style="align-items:center"><img src="${qPhoto}" style="width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)"><span class="muted" style="font-size:12px">Podgląd ze slicera – trafi do wyceny PDF</span><button type="button" class="btn sm ghost" id="qPhotoRm">usuń</button></div>` : ''; }
-$('#qPhoto').addEventListener('click', e => { if (e.target.id === 'qPhotoRm') setQPhoto(''); });
+function setQPhoto(d){ qPhoto = d || '';
+  $('#qPhoto').innerHTML = qPhoto ? `<div class="row" style="align-items:center"><img src="${qPhoto}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)"><span class="muted" style="font-size:13px">To zdjęcie trafi do wyceny dla klienta</span><button type="button" class="btn sm" data-qp="add">Zmień</button><button type="button" class="btn sm ghost" data-qp="rm">Usuń</button></div>` : `<button type="button" class="btn sm" data-qp="add">${I('camera')}Dodaj zdjęcie modelu</button>`; }
+$('#qPhoto').addEventListener('click', e => { const a = e.target.closest('[data-qp]')?.dataset.qp; if (a === 'rm') setQPhoto(''); else if (a) $('#qPhotoFile').click(); });
+setQPhoto('');
 function quoteState(q){ if (q.status === 'accepted') return ['accepted', 'Przyjęta', 'c-paid']; if (q.status === 'rejected') return ['rejected', 'Odrzucona', 'c-failed'];
   if (q.validUntil && q.validUntil < today()) return ['expired', 'Wygasła', 'c-unpaid']; return ['open', 'Otwarta', 'c-queue']; }
 function resetQuoteForm(){
@@ -3017,20 +3132,28 @@ function editQuote(id){
   setQPhoto(q.photo); $('#qTitle').textContent = 'Edycja wyceny ' + q.no; $('#qSaveQuote').innerHTML = I('save') + 'Zapisz zmiany'; $('#qReset').classList.remove('hidden');
   renderCalc(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+function quoteToPrint(q, pid, ans){
+  const keys = ['name', 'client', 'qty', 'filamentId', 'filamentLabel', 'printerId', 'pricePerKg', 'weight', 'wastePct', 'hours', 'minutes', 'extra', 'laborMin', 'price', 'notes', 'photo'];
+  if (!db.prints.some(p => p.id === pid)){
+    const at = ans ? Date.parse(ans.at) || Date.now() : Date.now(), p = { id: pid, created: at, date: isoDate(at), stage: 'queue', status: 'unpaid', failed: false, deadline: '', quoteNo: q.no };
+    for (const k of keys) p[k] = q[k] ?? ''; if (q.mats?.length) p.mats = q.mats.map(m => ({ ...m }));
+    p.notes = [q.notes, 'Z wyceny ' + q.no, ans?.note ? 'Wiadomość od klienta: ' + String(ans.note).slice(0, 500) : ''].filter(Boolean).join('\n');
+    db.prints.push(migrateOne('print', p)); }
+  q.status = 'accepted'; q.printId = pid;
+}
 function acceptQuote(id){
   const q = db.quotes.find(x => x.id === id); if (!q) return;
   if (q.printId && db.prints.some(p => p.id === q.printId)){ openPrint(q.printId); return; }
-  const pid = uid(), keys = ['name', 'client', 'qty', 'filamentId', 'filamentLabel', 'printerId', 'pricePerKg', 'weight', 'wastePct', 'hours', 'minutes', 'extra', 'laborMin', 'price', 'notes', 'photo'];
-  const p = { id: pid, created: Date.now(), date: today(), stage: 'queue', status: 'unpaid', failed: false, deadline: '', quoteNo: q.no };
-  for (const k of keys) p[k] = q[k] ?? ''; if (q.mats?.length) p.mats = q.mats.map(m => ({ ...m })); p.notes = [q.notes, 'Z wyceny ' + q.no].filter(Boolean).join('\n');
-  db.prints.push(migrateOne('print', p)); q.status = 'accepted'; q.printId = pid;
+  const pid = uid(); quoteToPrint(q, pid);
   save(); renderAll(); toast(`Wycena ${q.no} przyjęta – dodano zlecenie „${q.name}”`, { label: 'Otwórz zlecenie', fn: () => openPrint(pid) });
 }
-function setQuoteStatus(id, st){ const q = db.quotes.find(x => x.id === id); if (!q) return; const old = q.status; q.status = st; save(); renderQuotes(); renderBadges();
-  toast(st === 'rejected' ? 'Oznaczono jako odrzuconą' : 'Przywrócono wycenę', { label: 'Cofnij', fn: () => { q.status = old; save(); renderQuotes(); renderBadges(); } }); }
+function extendQuote(id){ const q = db.quotes.find(x => x.id === id); if (!q) return; const old = q.validUntil; q.validUntil = isoDate(Date.now() + num(db.settings.quoteValidDays || 14) * 864e5); save(); renderQuotes(); toast('Wycena ważna do ' + fmtDate(q.validUntil), { label: 'Cofnij', fn: () => { q.validUntil = old; save(); renderQuotes(); } }); }
+function setQuoteStatus(id, st){ const q = db.quotes.find(x => x.id === id); if (!q) return; const old = q.status, ans = q.ans; q.status = st; if (st === 'open') delete q.ans; save(); renderQuotes(); renderBadges();
+  toast(st === 'rejected' ? 'Oznaczono jako odrzuconą' : 'Przywrócono wycenę', { label: 'Cofnij', fn: () => { q.status = old; if (ans) q.ans = ans; save(); renderQuotes(); renderBadges(); } }); }
 function delQuote(id){ const i = db.quotes.findIndex(x => x.id === id); if (i < 0) return; const [q] = db.quotes.splice(i, 1); save(); renderQuotes(); renderBadges();
   toast(`Usunięto wycenę ${q.no}`, { label: 'Cofnij', fn: () => { db.quotes.splice(i, 0, q); save(); renderQuotes(); renderBadges(); } }); }
 $('#qFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ qFilter = b.dataset.f; renderQuotes(); } });
+const qm = (act, ic, label, q, c = '') => `<button type="button" class="${c}" data-act="${act}" data-id="${q.id}">${I(ic)}${label}</button>`;
 function renderQuotes(){
   $$('#qFilter button').forEach(b => b.classList.toggle('on', b.dataset.f === qFilter));
   const list = db.quotes.filter(q => { const st = quoteState(q)[0]; return qFilter === 'all' || (qFilter === 'open' ? st === 'open' || st === 'expired' : st === qFilter); })
@@ -3039,35 +3162,15 @@ function renderQuotes(){
     list.map(q => { const [st, lbl, chip] = quoteState(q);
       return `<tr data-act="editQuote" data-id="${q.id}" style="cursor:pointer"><td class="c-l3"><b>${esc(q.no)}</b></td><td class="m-hide">${fmtDate(q.date)}${st === 'open' && q.validUntil ? `<div class="t-sub">ważna do ${fmtDate(q.validUntil)}</div>` : ''}</td>
         <td class="c-main"><div class="cell">${q.photo ? `<img class="thumb" src="${q.photo}" alt="">` : ''}<div><div class="t-name">${esc(q.name)}${q.qty > 1 ? ` <span class="muted">×${q.qty}</span>` : ''}</div><div class="t-sub">${grams(num(q.weight))} · ${dur(calc(q).minutesTotal)}</div></div></div></td>
-        <td class="c-l2">${esc(q.client || '—')}</td><td class="num c-money"><b>${zl(q.price)}</b></td><td class="c-r2"><span class="chip ${chip}">${lbl}</span></td>
-        <td class="c-acts"><div class="acts">${st !== 'accepted' ? `<button class="btn sm" data-act="acceptQuote" data-id="${q.id}" title="Klient przyjął – utwórz zlecenie">✓ Przyjęta</button>` : `<button class="btn sm" data-act="acceptQuote" data-id="${q.id}">Zlecenie →</button>`}
-          <button class="btn sm icon" data-act="quotePdf" data-id="${q.id}" title="Wycena PDF dla klienta"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></button>
-          <button class="btn sm icon" data-act="quoteCopy" data-id="${q.id}" title="Kopiuj tekst (np. na Messengera)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button>
-          ${st === 'open' || st === 'expired' ? `<button class="btn sm icon" data-act="rejectQuote" data-id="${q.id}" title="Klient odrzucił"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>` : st === 'rejected' ? `<button class="btn sm icon" data-act="reopenQuote" data-id="${q.id}" title="Przywróć">↺</button>` : ''}
-          <button class="btn sm icon danger" data-act="delQuote" data-id="${q.id}" title="Usuń"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button></div></td></tr>`; }).join('') + '</tbody>'
-    : `<tbody><tr><td class="muted" style="padding:18px">${qFilter === 'open' ? 'Brak otwartych wycen. Policz wydruk powyżej i kliknij „Zapisz wycenę”.' : 'Brak wycen.'}</td></tr></tbody>`;
+        <td class="c-l2">${esc(q.client || '—')}</td><td class="num c-money"><b>${zl(q.price)}</b></td><td class="c-r2"><span class="chip ${chip}">${lbl}</span>${q.ans ? `<span class="q-ans">${q.ans.ok ? 'Zaakceptowano' : 'Odrzucono'}${q.ans.name || q.ans.note ? ': ' : ''}${esc([String(q.ans.name || '').slice(0, 80), q.ans.note ? '„' + String(q.ans.note).slice(0, 160) + '”' : ''].filter(Boolean).join(', '))}</span>` : q.link && st === 'open' ? '<span class="q-ans">Link dla klienta włączony</span>' : ''}</td>
+        <td class="c-acts"><div class="acts"><button class="btn sm" data-act="acceptQuote" data-id="${q.id}">${st === 'accepted' ? 'Zlecenie' : I('check') + 'Przyjęta'}</button><button class="btn sm icon" data-act="quotePdf" data-id="${q.id}" title="Wycena dla klienta" aria-label="Wycena dla klienta">${I('doc')}</button><button class="btn sm icon" data-act="quoteLink" data-id="${q.id}" title="Link dla klienta" aria-label="Link dla klienta">${I('link')}</button><button class="btn sm icon" type="button" data-act="menu" aria-label="Więcej działań" title="Więcej działań">${I('more')}</button>
+          <div class="menu" popover="auto" data-act="noop">${qm('editQuote', 'doc', 'Edytuj', q)}${qm('quoteCopy', 'copy', 'Kopiuj tekst dla klienta', q)}${st === 'expired' ? qm('extendQuote', 'cal', 'Przedłuż ważność', q) : ''}${st === 'open' || st === 'expired' ? qm('rejectQuote', 'x', 'Klient odrzucił', q) : st === 'rejected' ? qm('reopenQuote', 'check', 'Przywróć', q) : ''}<hr>${qm('delQuote', 'trash', 'Usuń', q, 'danger')}</div></div></td></tr>`; }).join('') + '</tbody>'
+    : `<tbody><tr><td>${emptyHTML('calc', qFilter === 'accepted' ? 'Nie ma przyjętych wycen' : 'Nie ma otwartych wycen', 'Policz wydruk powyżej i zapisz wycenę. Potem wyślesz ją klientowi jako PDF albo link do potwierdzenia.')}</td></tr></tbody>`;
 }
-function quotePdf(id){
-  const q = db.quotes.find(x => x.id === id); if (!q) return; const s = db.settings, c = calc(q), qty = Math.max(1, num(q.qty) || 1);
-  $('#printArea').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:12px">
-      <div><h1 style="margin:0;font-size:24px">${esc(s.shopName || 'Druk 3D')}</h1><div>${esc(s.shopContact)}</div></div>
-      <div style="text-align:right"><b style="font-size:18px">WYCENA nr ${esc(q.no)}</b><br>Data: ${fmtDate(q.date)}${q.validUntil ? '<br>Ważna do: <b>' + fmtDate(q.validUntil) + '</b>' : ''}</div></div>
-    ${q.client ? `<p style="margin-top:20px">Dla: <b>${esc(q.client)}</b></p>` : ''}
-    <div style="display:flex;gap:24px;align-items:flex-start;margin-top:10px">
-      ${q.photo ? `<img src="${q.photo}" style="width:170px;height:170px;object-fit:cover;border-radius:10px;border:1px solid #ddd">` : ''}
-      <table style="flex:1;margin-top:0"><thead><tr><th>Pozycja</th><th class="num">Ilość</th><th class="num">Cena jedn.</th><th class="num">Wartość</th></tr></thead>
-        <tbody><tr><td><b>${esc(q.name)}</b><br><small style="color:#555">wydruk 3D${q.filamentLabel ? ' – ' + esc(q.filamentLabel) : ''} · czas druku ok. ${dur(c.minutesTotal)}</small></td>
-          <td class="num">${qty}</td><td class="num">${zl(q.price / qty)}</td><td class="num">${zl(q.price)}</td></tr></tbody>
-        <tfoot><tr><th colspan="3" class="num">Razem</th><th class="num" style="font-size:16px">${zl(q.price)}</th></tr></tfoot></table></div>
-    ${q.notes ? `<p><b>Uwagi:</b> ${esc(q.notes)}</p>` : ''}
-    <p style="margin-top:30px;color:#555;font-size:12px">Wycena ma charakter informacyjny${q.validUntil ? ' i jest ważna do ' + fmtDate(q.validUntil) : ''}. Aby złożyć zamówienie, odpowiedz na tę wiadomość lub skontaktuj się: ${esc(s.shopContact || s.shopName || '')}.</p>`;
-  window.print();
-}
-
 /* ======================= USTAWIENIA / KOPIE ======================= */
 const SF = $('#setForm');
 function renderSettings(){
-  renderPrinters(); renderPlats(); renderBizFields(); setTimeout(setNav, 0);
+  renderPrinters(); renderPlats(); renderBizFields(); logoBox(); setTimeout(setNav, 0);
   for (const k in DEF) if (SF[k] && document.activeElement !== SF[k]) SF[k].value = db.settings[k];
   const kb = (JSON.stringify(db).length / 1024);
   const box = $('#fsBox');
@@ -3188,6 +3291,13 @@ document.addEventListener('click', e => {
     case 'editQuote': editQuote(id); break;
     case 'acceptQuote': acceptQuote(id); break;
     case 'quotePdf': quotePdf(id); break;
+    case 'quoteLink': openQuoteLink(id); break;
+    case 'extendQuote': extendQuote(id); break;
+    case 'dash': openDash(); break;
+    case 'earnAll': openEarn(); break;
+    case 'star': starPrint(id); break;
+    case 'logoPick': $('#logoFile').click(); break;
+    case 'logoDel': db.settings.logo = ''; save(); logoBox(); toast('Usunięto logo'); break;
     case 'quoteCopy': { const q = db.quotes.find(x => x.id === id); if (q) copyText(quoteText(q), 'Skopiowano wycenę ' + q.no); break; }
     case 'rejectQuote': setQuoteStatus(id, 'rejected'); break;
     case 'reopenQuote': setQuoteStatus(id, 'open'); break;
@@ -4182,6 +4292,7 @@ async function cloudSync(){
     profSync();                // nowe urządzenie / pracownia: najpierw pobierz z chmury
     await cPush();
     got += await cPull(false);
+    quoteAnswers();
     profSync(); renderMembers(); markOrigin();
     cStatus('ok');
     if (first && got) toast('Pobrano dane z chmury ✓');
@@ -4437,7 +4548,7 @@ var hist = { rows: [], end: false, loading: false, err: '', item: null, user: ''
 const H_KIND = { print: 'Zlecenie', filament: 'Filament', client: 'Klient', quote: 'Wycena', printer: 'Drukarka', part: 'Dodatek', settings: 'Ustawienia' };
 const H_LABEL = { name: 'nazwa', client: 'klient', date: 'data', qty: 'ilość', deadline: 'termin', stage: 'etap', filamentId: 'filament', mats: 'filamenty', printerId: 'drukarka', est: 'szacunek', kwh: 'zmierzony prąd', liveAuto: 'automatyczne etapy', liveNotify: 'powiadomienia', laborMin: 'praca ręczna', channel: 'platforma', fee: 'prowizja', ship: 'wysyłka', failReason: 'powód', tare: 'pusta szpula', weighedAt: 'zważono', hoursBase: 'godziny sprzed programu', tasks: 'przeglądy', log: 'historia serwisu', handRate: 'stawka za pracę ręczną', platforms: 'platformy sprzedaży', parts: 'dodatki', unit: 'jednostka', pack: 'w opakowaniu', low: 'ostrzeżenie', planGap: 'przerwa między wydrukami', planHours: 'godziny pracy', planFrom: 'od', planTo: 'do', weight: 'waga', wastePct: 'odpad', hours: 'godziny', minutes: 'minuty',
   pricePerKg: 'cena filamentu', extra: 'inne koszty', price: 'cena', status: 'płatność', failed: 'nieudany', notes: 'notatki', photo: 'zdjęcie', billNo: 'nr rachunku', billDate: 'data rachunku', receiptNo: 'nr paragonu', track: 'link dla klienta', quoteNo: 'wycena',
-  type: 'typ', color: 'kolor', colorHex: 'próbka koloru', spoolPrice: 'cena szpuli', spoolWeight: 'waga szpuli', bought: 'kupiono', no: 'numer szpuli', archived: 'archiwum', shopUrl: 'link do sklepu', phone: 'telefon', email: 'e-mail', address: 'adres', note: 'notatka', watts: 'pobór mocy', wearPerHour: 'zużycie',
+  type: 'typ', color: 'kolor', colorHex: 'próbka koloru', spoolPrice: 'cena szpuli', spoolWeight: 'waga szpuli', bought: 'kupiono', no: 'numer szpuli', archived: 'archiwum', pf: 'portfolio', link: 'link do wyceny', ans: 'odpowiedź klienta', logo: 'logo', brandColor: 'kolor firmy', quoteTerms: 'warunki wyceny', shopUrl: 'link do sklepu', phone: 'telefon', email: 'e-mail', address: 'adres', note: 'notatka', watts: 'pobór mocy', wearPerHour: 'zużycie',
   validUntil: 'ważna do', shopName: 'nazwa firmy', shopContact: 'kontakt', monthlyGoal: 'cel miesięczny', kwhPrice: 'cena prądu', targetMargin: 'marża', laborPerHour: 'stawka', defaultPricePerKg: 'domyślna cena filamentu', bizMode: 'forma sprzedaży' };
 const H_SKIP = new Set(['id', 'filamentLabel', 'created', 'printId', 'at', 'failOf', 'startedAt', 'qOrder', 'doneAt', 'eStart']);
 function hVal(k, v, kind){
@@ -4447,7 +4558,7 @@ function hVal(k, v, kind){
   if (k === 'kwh') return String(num(v)).replace('.', ',') + ' kWh';
   if (k === 'parts') return Array.isArray(v) && v.length ? v.map(x => `${(x && x.name) || 'dodatek'} ×${num(x && x.q)}`).join(', ').slice(0, 80) : '—';
   if (k === 'tasks' || k === 'platforms') return Array.isArray(v) && v.length ? v.map(x => (x && x.name) || '?').join(', ').slice(0, 80) : '—'; if (k === 'log') return Array.isArray(v) ? v.length + ' wpisów' : '—';
-  if (k === 'photo') return 'zdjęcie'; if (k === 'track') return 'włączony'; if (k === 'failed' || k === 'archived') return v ? 'tak' : 'nie'; if (k === 'stage') return STAGE[v] || v;
+  if (k === 'photo') return 'zdjęcie'; if (k === 'track' || k === 'link') return 'włączony'; if (k === 'logo') return v ? 'ustawione' : 'brak'; if (k === 'ans') return v?.ok ? 'zaakceptowano' : 'odrzucono'; if (k === 'pf') return v ? 'tak' : 'nie'; if (k === 'failed' || k === 'archived') return v ? 'tak' : 'nie'; if (k === 'stage') return STAGE[v] || v;
   if (k === 'status') return kind === 'quote' ? ({ open: 'otwarta', accepted: 'przyjęta', rejected: 'odrzucona' }[v] || v) : STATUS[v] || v;
   if (k === 'filamentId'){ const f = filById(v); return f ? filLabel(f) : 'inny'; } if (k === 'printerId'){ const p = printerById(v); return p ? prLabel(p) : 'inna'; }
   if (['price', 'extra', 'spoolPrice', 'pricePerKg', 'fee', 'ship'].includes(k)) return zl(num(v)); if (['weight', 'spoolWeight', 'bought', 'tare'].includes(k)) return grams(num(v)); if (['date', 'deadline', 'validUntil', 'billDate', 'weighedAt'].includes(k)) return fmtDate(v);
@@ -5409,6 +5520,186 @@ $('#lockUpd').addEventListener('click', () => { $('#lockDlg').close(); updManual
 appApply(); setTimeout(() => { appCheck(); tkBadges(); tkRefresh(); }, 1200);
 setInterval(() => { if (!document.hidden){ appCheck(); tkRefresh(); } }, 5 * 60e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ((appSt && appSt.fetched) || 0) > 60e3) appCheck(); });
+
+/* =====================================================================
+   PULPIT DO UŁOŻENIA – kolejność, szerokość i widoczność kafelków
+   (każde urządzenie ma swój układ)
+   ===================================================================== */
+var DASH_KEY = 'wydrukowo-pulpit', dashL = null;
+var DASH_DEF = [['chart', 'l'], ['recent', 's'], ['earn', 'm'], ['donut', 's'], ['clients', 's'], ['limit', 's'], ['fail', 'm'], ['printers', 'm'], ['ach', 'x']];
+var DASH_NAME = { goal: 'Cel miesięczny', chart: 'Wykres przychodu i zysku', recent: 'Ostatnie wydruki', earn: 'Co się opłaca', donut: 'Filament wg typu', clients: 'Najlepsi klienci', limit: 'Limit sprzedaży', fail: 'Nieudane wydruki', printers: 'Drukarki', ach: 'Odznaki' };
+var DASH_W = [['s', 'Wąski'], ['m', 'Średni'], ['l', 'Szeroki'], ['x', 'Cały wiersz']];
+function dashLoad(){
+  let s = null; try { s = JSON.parse(localStorage.getItem(DASH_KEY)); } catch {}
+  const L = (Array.isArray(s?.list) ? s.list : []).filter(x => x && DASH_DEF.some(d => d[0] === x.id)).map(x => ({ id: x.id, w: DASH_W.some(w => w[0] === x.w) ? x.w : 'm', off: !!x.off }));
+  DASH_DEF.forEach(([id, w], i) => { if (!L.some(x => x.id === id)) L.splice(Math.min(i, L.length), 0, { id, w, off: false }); });   // nowe kafelki trafiają na swoje domyślne miejsce
+  return { list: L.filter((x, i) => L.findIndex(y => y.id === x.id) === i), goal: s?.goal !== false };
+}
+function dashApply(){
+  dashL = dashL || dashLoad(); const box = $('#dash');
+  dashL.list.forEach((x, i) => { const el = box.querySelector(`[data-w="${x.id}"]`); if (!el) return; el.className = `dw ${x.w}${x.off ? ' off' : ''}`; if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null); });
+  $('.hero').classList.toggle('nogoal', !dashL.goal);
+}
+function dashSave(){ try { localStorage.setItem(DASH_KEY, JSON.stringify(dashL)); } catch {} dashEdit(); renderDashboard(); }
+function dashEdit(){
+  $('#dlList').innerHTML = `<div class="dl-row ${dashL.goal ? '' : 'off'}"><input type="checkbox" id="dlGoal" ${dashL.goal ? 'checked' : ''}><label class="nm" for="dlGoal">${DASH_NAME.goal}</label></div>` +
+    dashL.list.map((x, i) => `<div class="dl-row ${x.off ? 'off' : ''}" data-i="${i}" draggable="true"><span class="grip" aria-hidden="true">⠿</span><input type="checkbox" id="dl-${x.id}" ${x.off ? '' : 'checked'}><label class="nm" for="dl-${x.id}">${DASH_NAME[x.id]}</label>
+      <select aria-label="Szerokość: ${DASH_NAME[x.id]}">${DASH_W.map(([k, n]) => `<option value="${k}" ${k === x.w ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <button class="btn sm icon" type="button" data-mv="-1" aria-label="Wyżej: ${DASH_NAME[x.id]}" ${i ? '' : 'disabled'}>↑</button><button class="btn sm icon" type="button" data-mv="1" aria-label="Niżej: ${DASH_NAME[x.id]}" ${i < dashL.list.length - 1 ? '' : 'disabled'}>↓</button></div>`).join('');
+}
+function openDash(){ dashL = dashL || dashLoad(); dashEdit(); $('#dashDlg').showModal(); }
+function dashMove(a, b){ const L = dashL.list; if (b < 0 || b >= L.length || a === b) return; L.splice(b, 0, ...L.splice(a, 1)); dashSave(); }
+{ const box = $('#dlList'), at = e => e.target.closest?.('.dl-row[data-i]'); let from = null;
+  box.addEventListener('change', e => { if (e.target.id === 'dlGoal') dashL.goal = e.target.checked; else { const r = at(e); if (!r) return; const x = dashL.list[r.dataset.i]; if (e.target.type === 'checkbox') x.off = !e.target.checked; else x.w = e.target.value; } dashSave(); });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-mv]'); if (!b) return; const i = +at(e).dataset.i, to = i + +b.dataset.mv; dashMove(i, to); const n = box.querySelector(`[data-i="${to}"] [data-mv="${b.dataset.mv}"]`); (n && !n.disabled ? n : box.querySelector(`[data-i="${to}"] [data-mv]:not([disabled])`))?.focus(); });
+  box.addEventListener('dragstart', e => { const r = at(e); if (!r) return; from = +r.dataset.i; r.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); });
+  box.addEventListener('dragover', e => { if (from == null) return; e.preventDefault(); const r = at(e); box.querySelectorAll('.over').forEach(x => x.classList.remove('over')); r?.classList.add('over'); });
+  box.addEventListener('drop', e => { e.preventDefault(); const r = at(e); if (r && from != null) dashMove(from, +r.dataset.i); from = null; });
+  box.addEventListener('dragend', () => { from = null; box.querySelectorAll('.drag,.over').forEach(x => x.classList.remove('drag', 'over')); });
+  $('#dlReset').addEventListener('click', () => { dashL = null; try { localStorage.removeItem(DASH_KEY); } catch {} dashL = dashLoad(); dashSave(); toast('Przywrócono domyślny układ'); }); }
+
+/* =====================================================================
+   CO SIĘ OPŁACA – zysk na godzinę druku wg modeli, klientów, filamentów
+   Bez gratisów i wystawowych; nieudane próby obciążają swój model.
+   ===================================================================== */
+var earnBy = 'model', earnSort = 'h'; try { const v = (localStorage.getItem('wydrukowo-oplaca') || '').split('|'); if (['model', 'client', 'filament', 'printer'].includes(v[0])) earnBy = v[0]; if (['h', 'sum'].includes(v[1])) earnSort = v[1]; } catch {}
+const EARN = [['model', 'Modele'], ['client', 'Klienci'], ['filament', 'Filamenty'], ['printer', 'Drukarki']];
+function earnRows(by, r){
+  const m = new Map(), add = (k, name, p, c, part) => { const e = m.get(k) || { name, n: 0, fails: 0, rev: 0, profit: 0, mins: 0 }; if (p.failed) e.fails++; else e.n++; e.rev += c.price * part; e.profit += c.profit * part; e.mins += c.minutesTotal * part; m.set(k, e); };
+  let skipped = 0;
+  for (const p of db.prints){ if (!isDone(p) || !inR(p, r.from, r.to) || noSale(p)) continue; if (!p.failed && !(num(p.price) > 0)){ skipped++; continue; }
+    const c = calc(p);
+    if (by === 'model') add(cNorm(p.name), p.name || 'Bez nazwy', p, c, 1);
+    else if (by === 'client') add(p.client || '', p.client || 'Bez klienta', p, c, 1);
+    else if (by === 'printer'){ const pr = printerById(p.printerId); add(pr?.id || '', pr ? prLabel(pr) : 'Bez drukarki', p, c, 1); }
+    else { const M = matsOf(p), g = M.reduce((a, x) => a + num(x.g), 0), S = new Map(); for (const x of M){ const f = filById(x.filamentId), k = f ? filKey(f) : ''; const o = S.get(k) || { name: f ? filLabel(f) : 'Bez szpuli', g: 0 }; o.g += num(x.g); S.set(k, o); }
+      if (!S.size) S.set('', { name: 'Bez szpuli', g: 0 }); for (const [k, o] of S) add(k, o.name, p, c, g > 0 ? o.g / g : 1 / S.size); }
+  }
+  const L = [...m.values()].map(e => ({ ...e, h: e.mins > 0 ? e.profit / (e.mins / 60) : null, margin: e.rev > 0 ? e.profit / e.rev * 100 : null })); L.skipped = skipped; return L;
+}
+const earnOrder = (L, s) => [...L].sort((a, b) => s === 'h' ? (b.h ?? -1e9) - (a.h ?? -1e9) || b.profit - a.profit : b.profit - a.profit);
+const razy = n => `${n} ${n === 1 ? 'wydruk' : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'wydruki' : 'wydruków'}`;
+const nieud = n => `${n} ${n === 1 ? 'nieudany' : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'nieudane' : 'nieudanych'}`;
+const earnSeg = () => `<div class="earn-h"><div class="seg" data-earn="by">${EARN.map(([k, n]) => `<button type="button" data-v="${k}" class="${k === earnBy ? 'on' : ''}">${n}</button>`).join('')}</div><div class="seg" data-earn="sort"><button type="button" data-v="h" class="${earnSort === 'h' ? 'on' : ''}">Na godzinę</button><button type="button" data-v="sum" class="${earnSort === 'sum' ? 'on' : ''}">Łącznie</button></div></div>`;
+function earnTip(L){
+  const T = L.filter(e => e.h != null && e.n > 0); if (T.length < 2) return ''; const s = earnOrder(T, 'h'), a = s[0], b = s[s.length - 1];
+  if (b.profit < 0) return `<b>${esc(b.name)}</b> przynosi stratę ${zl(-b.profit)}. Sprawdź cenę albo koszt.`;
+  if (b.h > 0 && a.h / b.h >= 1.5) return `Godzina druku „<b>${esc(a.name)}</b>” zarabia ${(a.h / b.h).toLocaleString('pl-PL', { maximumFractionDigits: 1 })} raza więcej niż „${esc(b.name)}”.`;
+  return '';
+}
+const earnHtml = L => { const val = e => earnSort === 'h' ? e.h : e.profit, mx = Math.max(.01, ...L.map(e => Math.abs(val(e) || 0)));
+  return `<div class="earn">${L.map(e => { const v = val(e), T = earnBy === 'model' || earnBy === 'client' ? 'button' : 'div'; return `<${T} ${T === 'button' ? `type="button" data-earn-go="${esc(e.name)}"` : ''} class="earn-r"><span class="nm">${esc(e.name)}</span><b class="${cls(v || 0)}">${v == null ? 'brak czasu' : zl(v) + (earnSort === 'h' ? '/h' : '')}</b><span class="mini-bar ${v < 0 ? 'neg' : ''}"><i style="width:${Math.abs(v || 0) / mx * 100}%"></i></span><small>${razy(e.n)}${e.fails ? `, ${nieud(e.fails)}` : ''}, ${earnSort === 'h' ? 'zysk ' + zl(e.profit) : e.h == null ? 'bez czasu druku' : zl(e.h) + '/h'}${e.margin != null ? `, marża ${Math.round(e.margin)}%` : ''}</small></${T}>`; }).join('')}</div>`; };
+function renderEarn(r){
+  const L = earnRows(earnBy, r), S = earnOrder(L, earnSort), tip = earnTip(L);
+  $('#earnCard').innerHTML = `<h3>Co się opłaca <span class="spacer"></span>${S.length > 5 ? '<button class="btn sm ghost" type="button" data-act="earnAll">Wszystko</button>' : ''}</h3>${earnSeg()}` +
+    (S.length ? earnHtml(S.slice(0, 5)) + (tip ? `<div class="earn-tip">${tip}</div>` : '') + (L.skipped ? `<p class="hint">Pominięto wydruki bez ceny: ${L.skipped}.</p>` : '') : '<div class="muted" style="font-size:13.5px">W tym okresie nie ma jeszcze sprzedanych wydruków. Wpisz przy wydruku cenę i czas druku, a zobaczysz tu, co zarabia najwięcej.</div>');
+  if ($('#earnDlg').open) $('#earnBody').innerHTML = earnSeg() + earnHtml(S);
+}
+function openEarn(){ $('#earnDlg').showModal(); renderEarn(ranges(period)); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-earn] button'), g = e.target.closest('[data-earn-go]');
+  if (b){ if (b.parentElement.dataset.earn === 'by') earnBy = b.dataset.v; else earnSort = b.dataset.v; try { localStorage.setItem('wydrukowo-oplaca', earnBy + '|' + earnSort); } catch {} renderEarn(ranges(period)); }
+  else if (g){ $('#earnDlg').close(); if (earnBy === 'client' && g.dataset.earnGo === 'Bez klienta') return; ['#pMonth', '#pStatus', '#pStage', '#pPrinter'].forEach(s => $(s).value = ''); $('#pSearch').value = g.dataset.earnGo; go('prints'); }
+});
+
+/* =====================================================================
+   GALERIA I PORTFOLIO – zdjęcia do pokazania klientowi, bez cen i nazwisk
+   ===================================================================== */
+var gF = { photo: false, star: false }, foL = [], foI = -1;
+function galBar(){
+  const n = db.prints.filter(p => p.pf && p.photo).length;
+  $('#galBar').classList.toggle('hidden', pView !== 'grid' || isHelper());
+  $('#galBar').innerHTML = `<button class="btn sm tg ${gF.photo ? 'on' : ''}" type="button" data-gal="photo" aria-pressed="${gF.photo}">Tylko ze zdjęciem</button><button class="btn sm tg ${gF.star ? 'on' : ''}" type="button" data-gal="star" aria-pressed="${gF.star}">★ W portfolio (${n})</button><span class="muted" style="font-size:13px">${n ? '' : 'Gwiazdka na zdjęciu dodaje wydruk do portfolio.'}</span><span class="spacer"></span><button class="btn sm" type="button" data-gal="pdf">${I('doc')}Portfolio PDF</button><button class="btn sm primary" type="button" data-gal="show">${I('camera')}Pokaż klientowi</button>`;
+}
+$('#galBar').addEventListener('click', e => { const a = e.target.closest('[data-gal]')?.dataset.gal; if (!a) return; if (a === 'photo' || a === 'star'){ gF[a] = !gF[a]; renderPrints(); } else if (a === 'show') openFolio(); else folioPdf(); });
+function starPrint(id){ const p = db.prints.find(x => x.id === id); if (!p || isHelper()) return; if (!p.photo){ toast('Najpierw dodaj zdjęcie do tego wydruku', { label: 'Otwórz', fn: () => openPrint(id) }); return; } if (p.pf) delete p.pf; else p.pf = true; save(); renderPrints(); }
+function folioList(){ const L = db.prints.filter(p => p.pf && okPhoto(p.photo) && !p.failed).sort((a, b) => (b.date || '').localeCompare(a.date || '')); if (!L.length) toast('Portfolio jest puste. W galerii kliknij gwiazdkę na zdjęciach, które chcesz pokazać.'); return L; }
+const folioMat = p => [...new Set(matsOf(p).map(m => { const f = filById(m.filamentId); return f ? [f.type, f.color].filter(Boolean).join(' ') : ''; }).filter(Boolean))].join(', ');
+function openFolio(){
+  foL = folioList(); if (!foL.length) return; const s = db.settings;
+  $('#folioBox').innerHTML = `<div class="fo"><div class="fo-h">${okPhoto(s.logo) ? `<img src="${s.logo}" alt="">` : ''}<div style="flex:1;min-width:200px"><h2>${esc(s.shopName || 'Moje wydruki')}</h2>${s.shopContact ? `<p>${esc(s.shopContact)}</p>` : ''}</div><button class="btn" type="button" data-fclose>${I('x')}Zamknij</button></div>
+    <div class="fo-g">${foL.map((p, i) => `<button type="button" data-fo="${i}"><img src="${p.photo}" alt="${esc(p.name)}"><span>${esc(p.name)}<small>${esc(folioMat(p))}</small></span></button>`).join('')}</div></div>`;
+  folioShow(-1); $('#folioDlg').showModal(); $('#folioDlg').scrollTop = 0;
+}
+function folioShow(i){
+  foI = i; const el = $('#folioBig'); el.classList.toggle('hidden', i < 0); if (i < 0){ el.innerHTML = ''; return; } const p = foL[i];
+  el.innerHTML = `<img src="${p.photo}" alt="${esc(p.name)}"><div class="cap"><button class="btn icon" type="button" data-fm="-1" aria-label="Poprzednie">←</button><div><b>${esc(p.name)}</b><small>${esc(folioMat(p))}</small></div><button class="btn icon" type="button" data-fm="1" aria-label="Następne">→</button><button class="btn icon" type="button" data-fm="0" aria-label="Zamknij zdjęcie">${I('x')}</button></div>`; el.querySelector('[data-fm="1"]').focus();
+}
+$('#folioDlg').addEventListener('click', e => { if (e.target.closest('[data-fclose]')){ $('#folioDlg').close(); return; } const f = e.target.closest('[data-fo]'), m = e.target.closest('[data-fm]'); if (f) folioShow(+f.dataset.fo); else if (m) folioShow(+m.dataset.fm ? (foI + +m.dataset.fm + foL.length) % foL.length : -1); else if (e.target.id === 'folioBig') folioShow(-1); });
+$('#folioDlg').addEventListener('keydown', e => { if (foI < 0) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); folioShow((foI + (e.key === 'ArrowRight' ? 1 : -1) + foL.length) % foL.length); } });
+$('#folioDlg').addEventListener('cancel', e => { if (foI >= 0){ e.preventDefault(); folioShow(-1); } });
+
+/* =====================================================================
+   DOKUMENTY DLA KLIENTA – wycena i portfolio z logo i kolorem firmy
+   ===================================================================== */
+const brand = () => { const c = okColor(db.settings.brandColor) || '#5b43d6', [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return `--b:${c};--bt:${(r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#16181d' : '#fff'}`; };
+const docHead = right => { const s = db.settings, lg = okPhoto(s.logo); return `<div class="qd-h"><div>${lg ? `<img src="${lg}" alt="">` : ''}<div class="shop" style="${lg ? 'margin-top:2mm;font-size:16px' : ''}">${esc(s.shopName || (lg ? '' : 'Druk 3D'))}</div><div class="ct">${esc(s.shopContact)}</div></div><div class="no">${right}</div></div>`; };
+var docCur = null;
+function openDoc(d){ docCur = d; $('#docTitle').textContent = d.title; $('#docPrev').innerHTML = d.html; $('#docLink').classList.toggle('hidden', !d.quote); $('#docPdf').classList.toggle('hidden', !NATIVE?.savePdf); $('#docHint').textContent = NATIVE?.savePdf ? '' : 'PDF: „Drukuj”, a potem „Zapisz jako PDF”.'; if (!$('#docDlg').open) $('#docDlg').showModal(); docFit(); }
+function docFit(){ const p = $('#docPrev'), b = p.parentElement; p.style.transform = ''; p.style.margin = ''; p.style.marginBottom = ''; const k = Math.min(1, (b.clientWidth - 40) / p.offsetWidth); if (k < 1){ p.style.margin = '0'; p.style.transform = `scale(${k})`; p.style.marginBottom = `${-(1 - k) * p.offsetHeight}px`; p.style.marginRight = `${-(1 - k) * p.offsetWidth}px`; } }
+addEventListener('resize', () => { if ($('#docDlg').open) docFit(); });
+$('#docDlg').addEventListener('click', async e => { const a = e.target.closest('[data-doc]')?.dataset.doc; if (!a || !docCur) return; const d = docCur;
+  if (a === 'link'){ $('#docDlg').close(); openQuoteLink(d.quote); return; }
+  $('#printArea').innerHTML = d.html; await Promise.all([...$('#printArea').querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  if (a === 'print'){ window.print(); return; }
+  toast('Zapisuję PDF…'); try { if (await NATIVE.savePdf(d.file)) toast('Zapisano PDF'); } catch (x){ console.error(x); toast('⚠ Nie udało się zapisać PDF'); } });
+function quoteDoc(q){
+  const s = db.settings, c = calc(q), qty = Math.max(1, num(q.qty) || 1), mat = folioMat(q) || q.filamentLabel || '', row = (a, b) => b ? `<dt>${a}</dt><dd>${b}</dd>` : '', ans = q.ans?.ok;
+  const how = q.link && !ans && quoteState(q)[0] === 'open' ? `<div class="qd-a">${qrSvg(quoteUrl(q), 3)}<div><b>Zaakceptuj wycenę telefonem</b><br>Zeskanuj kod aparatem, sprawdź szczegóły i potwierdź zamówienie. Nie trzeba zakładać konta.</div></div>` : ans ? `<p class="qd-n"><b>Zaakceptowano ${esc(fmtDate(String(q.ans.at || '').slice(0, 10)))}</b>${esc(q.ans.name || '')}</p>` : '';
+  return `<div class="qd" style="${brand()}">${docHead(`<b>Wycena ${esc(q.no)}</b><span>Data: ${fmtDate(q.date)}</span>${q.validUntil ? `<span>Ważna do: ${fmtDate(q.validUntil)}</span>` : ''}`)}
+    ${q.client ? `<p class="qd-to">Dla: <b>${esc(q.client)}</b></p>` : ''}
+    <div class="qd-p">${okPhoto(q.photo) ? `<img src="${q.photo}" alt="">` : ''}<div><h2>${esc(q.name)}</h2><dl>${row('Usługa', 'Wydruk 3D')}${row('Materiał', esc(mat))}${row('Ilość', qty + ' szt.')}${row('Cena za sztukę', qty > 1 ? zl(q.price / qty) : '')}${row('Czas druku', c.minutesTotal ? 'ok. ' + dur(c.minutesTotal) : '')}</dl></div></div>
+    ${q.notes ? `<p class="qd-n"><b>Uwagi</b>${esc(q.notes)}</p>` : ''}
+    <div class="qd-t"><span>Do zapłaty</span><b>${zl(q.price)}</b></div>${how}
+    <div class="qd-f">${s.quoteTerms ? esc(s.quoteTerms) + '\n' : ''}${s.shopContact ? 'Pytania i zamówienia: ' + esc(s.shopContact) : ''}</div></div>`;
+}
+function quotePdf(id){ const q = db.quotes.find(x => x.id === id); if (q) openDoc({ title: 'Wycena ' + q.no, html: quoteDoc(q), file: `wycena-${String(q.no).replace(/[^\w]+/g, '-')}.pdf`, quote: q.id }); }
+function folioPdf(){ const L = folioList(); if (!L.length) return; openDoc({ title: 'Portfolio', file: 'portfolio.pdf', html: `<div class="qd" style="${brand()}">${docHead('<b>Portfolio</b><span>Wydruki 3D</span>')}<div class="qd-g">${L.map(p => `<div><img src="${p.photo}" alt=""><b>${esc(p.name)}</b><small>${esc(folioMat(p))}</small></div>`).join('')}</div></div>` }); }
+// logo: małe, z przezroczystością (idzie do każdej kopii danych i na stronę wyceny)
+async function setLogo(file){
+  if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)){ toast('Wybierz obraz PNG, JPG albo WebP'); return; }
+  try { const img = new Image(), u = URL.createObjectURL(file); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = u; }); let k = Math.min(1, 420 / img.width, 200 / img.height), url = '';
+    for (let i = 0; i < 5; i++, k *= .75){ const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); url = c.toDataURL('image/webp', .9); if (url.length < 45000) break; }
+    URL.revokeObjectURL(u); db.settings.logo = url; save(); logoBox(); toast('Zapisano logo'); } catch { toast('Nie udało się wczytać tego obrazu'); }
+}
+function logoBox(){ const l = okPhoto(db.settings.logo); $('#logoBox').innerHTML = `<div class="pv">${l ? `<img src="${l}" alt="Twoje logo">` : 'Brak logo'}</div><button class="btn sm" type="button" data-act="logoPick">${l ? 'Zmień logo' : 'Dodaj logo'}</button>${l ? '<button class="btn sm ghost" type="button" data-act="logoDel">Usuń logo</button>' : ''}`; }
+$('#logoFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) setLogo(f); });
+$('#qPhotoFile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f) try { setQPhoto(await resizeImage(f)); } catch { toast('Nie udało się wczytać zdjęcia'); } });
+
+/* =====================================================================
+   LINK DO WYCENY – klient ogląda i akceptuje bez logowania.
+   Odpowiedź trafia do pola „ans” wyceny; program zamienia ją na zlecenie.
+   ===================================================================== */
+var qlId = null; const quoteUrl = q => SITE_URL + 'wycena/#' + q.link;
+async function openQuoteLink(id){
+  const q0 = db.quotes.find(x => x.id === id); if (!q0 || isHelper()) return;
+  if (!cloudOn()){ toast('Link dla klienta wymaga konta – zaloguj się w Profilu', { label: 'Profil', fn: () => go('profile') }); return; }
+  if (!(num(q0.price) > 0)){ toast('Najpierw ustaw cenę wyceny'); return; }
+  const fresh = !q0.link; if (fresh){ q0.link = [...crypto.getRandomValues(new Uint8Array(20))].map(x => x.toString(16).padStart(2, '0')).join(''); save(); } const token = q0.link;
+  toast('Przygotowuję link…');
+  try { while (cloudBusy) await sleep(200); await cloudSync(); if (cloudStatus.t === 'err') throw new Error(cloudStatus.msg);
+    if (!await cFetch('/rest/v1/rpc/quote_view', { method: 'POST', auth: false, body: { p_token: token } })) throw new Error('Wycena nie dotarła jeszcze do chmury – spróbuj ponownie');
+  } catch (e){ const n = db.quotes.find(x => x.id === id); if (fresh && n){ delete n.link; save(); } toast('⚠ ' + (e.status === 404 ? 'Linki do wycen będą dostępne po aktualizacji bazy' : e.message)); return; }
+  const q = db.quotes.find(x => x.id === id); if (!q) return; qlId = id; $('#qlName').textContent = q.name; $('#qlUrl').value = quoteUrl(q); $('#qlOpen').href = quoteUrl(q); $('#toast').classList.remove('show'); renderQuotes(); $('#qlDlg').showModal();
+}
+$('#qlDlg').addEventListener('click', async e => {
+  const a = e.target.closest('[data-q]')?.dataset.q, q = db.quotes.find(x => x.id === qlId); if (!a || !q) return;
+  if (a === 'copy') copyText(quoteUrl(q), 'Skopiowano link');
+  else if (a === 'msg') copyText(`Cześć! Wycena „${q.name}” jest gotowa: ${zl(q.price)}.\nSzczegóły i potwierdzenie zamówienia:\n${quoteUrl(q)}`, 'Skopiowano wiadomość – wklej klientowi');
+  else if (a === 'off' && confirm('Wyłączyć ten link? Klient nie otworzy już wyceny.\nNowy link będzie miał inny adres.')){ delete q.link; save(); $('#qlDlg').close(); await cloudSync(); renderAll(); toast(cloudStatus.t === 'err' ? '⚠ Link przestanie działać po synchronizacji' : 'Link wyłączony'); }
+});
+// po synchronizacji: odpowiedzi klientów → zlecenia. Stały identyfikator zlecenia, żeby dwa urządzenia nie dodały go dwa razy.
+function quoteAnswers(){
+  if (isHelper()) return; const yes = [], no = [];
+  for (const q of db.quotes){ const a = q.ans; if (!a || typeof a !== 'object' || (q.status || 'open') !== 'open') continue;
+    if (a.ok){ if (!q.client && a.name) q.client = String(a.name).slice(0, 80); quoteToPrint(q, 'q' + q.id, a); yes.push(q); } else { q.status = 'rejected'; no.push(q); } }
+  if (!yes.length && !no.length) return; save(); renderAll();
+  const t = yes.length ? (yes.length === 1 ? `Wycena „${yes[0].name}” zaakceptowana. Zlecenie czeka w kolejce.` : `Zaakceptowane wyceny: ${yes.length}. Zlecenia czekają w kolejce.`) : `Klient odrzucił wycenę „${no[0].name}”`;
+  toast(t, { label: 'Pokaż', fn: () => { if (yes.length) openPrint(yes[0].printId); else { qFilter = 'all'; go('calc'); } } }); notify(yes.length ? 'Nowe zlecenie z wyceny' : 'Odpowiedź na wycenę', t);
+}
+
+// jednakowe puste ekrany: co tu będzie i jeden przycisk
+const emptyHTML = (ic, title, txt, btn = '') => `<div class="empty" style="grid-column:1/-1"><div class="em">${I(ic)}</div><b class="t">${title}</b><p>${txt}</p>${btn}</div>`;
 
 csLoad();
 if (!cloudOn() && spoolNos()) persist();

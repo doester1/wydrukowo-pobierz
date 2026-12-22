@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Wycena</title>
+<link rel="icon" href="../img/icon.png">
+<style>
+:root{--b:#5b43d6;--bt:#fff;--bg:#eceef2;--card:#fff;--ink:#16181d;--muted:#5a606c;--line:#e1e4ea}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:clamp(0px,4vw,48px) clamp(0px,3vw,24px);background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;background:var(--card);border-top:6px solid var(--b)}
+header,.p,.x{padding:clamp(20px,4vw,40px)}
+header{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:24px}
+header img{max-height:60px;max-width:200px;object-fit:contain;display:block}
+.shop{font-size:20px;font-weight:700}.no{color:var(--muted);font-size:15px}
+.p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.p.nophoto{grid-template-columns:1fr}
+.p>img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--bg)}
+h1{margin:0 0 6px;font-size:clamp(27px,4vw,38px);line-height:1.12;overflow-wrap:anywhere}
+.price{font-size:clamp(30px,4.4vw,42px);font-weight:700;line-height:1.15;margin:0 0 20px;font-variant-numeric:tabular-nums}
+.price small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0}dt,dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}dt{color:var(--muted);padding-right:24px}dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.n{white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0 0}.n b{display:block}
+.x{background:color-mix(in srgb,var(--b) 7%,var(--card));border-top:1px solid var(--line)}
+.x h2{margin:0 0 6px;font-size:22px;line-height:1.25}.x p{margin:0 0 16px;max-width:62ch}
+label{display:block;font-size:14px;margin-bottom:14px;max-width:440px}
+input,textarea{display:block;width:100%;margin-top:5px;padding:12px 13px;border:1px solid #9aa1ae;border-radius:9px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--b) 35%,transparent);border-color:var(--b)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{min-height:50px;padding:12px 22px;border-radius:10px;border:1px solid #9aa1ae;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button.main{background:var(--b);border-color:var(--b);color:var(--bt)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}button:disabled{opacity:.6;cursor:default}
+.bad{color:#b42318;font-weight:600;margin:12px 0 0!important}.bad:empty{display:none}
+.t{white-space:pre-wrap;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+footer{max-width:960px;margin:0 auto;padding:18px;text-align:center;font-size:13px;color:var(--muted)}footer a{color:inherit}
+.err{padding:70px 24px;text-align:center;color:var(--muted)}
+@media (max-width:700px){.p{grid-template-columns:1fr}.btns button{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f14;--card:#171a21;--ink:#eef0f4;--muted:#a3aab8;--line:#2a2f3a}.bad{color:#ff9c92}.logo{background:#fff;padding:8px 12px;border-radius:10px}}
+</style>
+</head>
+<body>
+<main id="m"><div class="err">Wczytuję wycenę…</div></main>
+<footer>Działa na <a href="../">wydrukowo.pl</a></footer>
+<script>
+const URL_ = 'https://bgljqqypotonizvljtxj.supabase.co', KEY = 'sb_publishable_tzy6EREp7KSTz6ENySU_bw_VAN2SJbI';
+const m = document.getElementById('m'), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const img = s => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s || '') ? s : '';
+const zl = n => (+n || 0).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+const date = s => s ? new Date(s.length === 10 ? s + 'T12:00' : s).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const dur = x => { const h = Math.floor(x / 60), n = Math.round(x % 60); return h ? h + ' h' + (n ? ' ' + n + ' min' : '') : n + ' min'; };
+let q = null, token = '';
+async function rpc(fn, body){
+  let r; try { r = await fetch(URL_ + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch { throw new Error('Brak połączenia z internetem. Spróbuj ponownie.'); }
+  const j = await r.json().catch(() => null); if (!r.ok) throw new Error(j?.code === 'P0001' && j.message ? j.message + '.' : 'Nie udało się połączyć. Spróbuj ponownie za chwilę.'); return j;
+}
+function colors(c){ if (!/^#[0-9a-f]{6}$/i.test(c || '')) return; const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); document.documentElement.style.setProperty('--b', c); document.documentElement.style.setProperty('--bt', (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#16181d' : '#fff'); }
+function box(){
+  const ct = q.contact ? `<p>Pytania? <b>${esc(q.contact)}</b></p>` : '';
+  if (q.state === 'accepted') return `<h2>Zamówienie potwierdzone</h2><p>${q.answeredAt ? `Zapisano ${esc(date(q.answeredAt))}${q.answeredBy ? `, ${esc(q.answeredBy)}` : ''}. ` : ''}${esc(q.shop || 'Wykonawca')} ma już Twoje zamówienie.</p>${ct}`;
+  if (q.state === 'rejected') return `<h2>Wycena odrzucona</h2><p>Jeśli chcesz coś zmienić w zamówieniu, napisz do wykonawcy.</p>${ct}`;
+  if (q.state === 'expired') return `<h2>Ta wycena straciła ważność</h2><p>Była ważna do ${esc(date(q.validUntil))}. Poproś wykonawcę o jej przedłużenie.</p>${ct}`;
+  return `<h2>Czy zamawiasz ten wydruk?</h2><p>Po potwierdzeniu zlecenie od razu trafi do kolejki. Sposób zapłaty i odbioru ustalisz z wykonawcą.</p>
+    <form id="f"><label>Imię i nazwisko<input id="who" maxlength="80" autocomplete="name"></label><label>Wiadomość (opcjonalnie)<textarea id="note" rows="2" maxlength="500"></textarea></label>
+    <div class="btns"><button class="main" type="submit">Zamawiam z obowiązkiem zapłaty ${zl(q.price)}</button><button type="button" id="no">Rezygnuję</button></div><p class="bad" id="bad" role="alert"></p></form>${ct ? `<div style="margin-top:18px">${ct}</div>` : ''}`;
+}
+function draw(){
+  const qty = Math.max(1, +q.qty || 1), ph = img(q.photo), lg = img(q.logo), row = (a, b) => b ? `<dt>${a}</dt><dd>${b}</dd>` : ''; colors(q.color); document.title = 'Wycena: ' + (q.name || '');
+  m.innerHTML = `<header><div>${lg ? `<img class="logo" src="${lg}" alt="">` : ''}<div class="shop">${esc(q.shop || (lg ? '' : 'Druk 3D'))}</div></div><div class="no">Wycena ${esc(q.no)}<br>${esc(date(q.date))}</div></header>
+    <div class="p ${ph ? '' : 'nophoto'}">${ph ? `<img src="${ph}" alt="${esc(q.name)}">` : ''}<div><h1>${esc(q.name)}</h1><div class="price">${zl(q.price)}${qty > 1 ? `<small>${zl(q.price / qty)} za sztukę</small>` : ''}</div>
+      <dl>${row('Ilość', esc(qty) + ' szt.')}${row('Materiał', esc(q.material))}${row('Czas druku', q.minutes > 0 ? 'ok. ' + esc(dur(+q.minutes)) : '')}${row('Ważna do', esc(date(q.validUntil)))}</dl>
+      ${q.notes ? `<p class="n"><b>Uwagi</b>${esc(q.notes)}</p>` : ''}${q.terms ? `<p class="n t">${esc(q.terms)}</p>` : ''}</div></div><div class="x" id="x">${box()}</div>`;
+  const f = document.getElementById('f'); if (!f) return;
+  f.addEventListener('submit', e => { e.preventDefault(); answer(true); }); document.getElementById('no').addEventListener('click', () => { if (confirm('Na pewno rezygnujesz z tej wyceny? Tej odpowiedzi nie zmienisz samodzielnie.')) answer(false); });
+}
+async function answer(ok){
+  const who = document.getElementById('who'), bad = document.getElementById('bad'), bt = [...document.querySelectorAll('.btns button')]; bad.textContent = '';
+  if (ok && who.value.trim().length < 2){ bad.textContent = 'Wpisz imię i nazwisko, żeby wykonawca wiedział, od kogo jest zamówienie.'; who.focus(); return; }
+  bt.forEach(b => b.disabled = true);
+  try { q = await rpc('quote_answer', { p_token: token, p_ok: ok, p_name: who.value, p_note: document.getElementById('note').value, p_price: q.price, p_qty: +q.qty || 1 }); draw(); document.getElementById('x').scrollIntoView({ block: 'center' }); }
+  catch (e){ bad.textContent = e.message; bt.forEach(b => b.disabled = false); }
+}
+async function load(){
+  token = location.hash.slice(1).trim();
+  if (!/^[0-9a-f]{24,80}$/i.test(token)){ m.innerHTML = '<div class="err">Ten link jest niepełny. Poproś o niego jeszcze raz.</div>'; return; }
+  try { q = await rpc('quote_view', { p_token: token }); if (q) draw(); else m.innerHTML = '<div class="err">Nie ma takiej wyceny albo link został wyłączony.</div>'; }
+  catch (e){ m.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+load(); addEventListener('hashchange', load);
+</script>
+</body>
+</html>
