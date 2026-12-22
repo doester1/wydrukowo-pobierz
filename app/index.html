@@ -902,10 +902,60 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 #achName{margin:6px 0 4px;font-family:var(--disp);font-size:30px}#achDesc{margin:0 0 4px;color:var(--muted)}#achDate{margin:0 0 18px;font-size:13px}
 .ach-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media (prefers-reduced-motion:reduce){#achDlg.go .ach-big .medal{animation:none}}
+/* szpule: wybór, grupy, archiwum */
+.sp-native{display:none!important}
+.sp-btn{display:flex;align-items:center;gap:9px;width:100%;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:.15s}
+[data-theme=light] .sp-btn{background:#fff}
+.sp-btn:hover{border-color:color-mix(in srgb,var(--ink) 20%,var(--line))}
+.sp-btn:focus-visible,.sp-btn[aria-expanded=true]{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 26%,transparent)}
+.sp-btn>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-btn>b{flex:none;font-size:13px;font-variant-numeric:tabular-nums}
+.sp-btn>.i{flex:none;width:14px;height:14px;color:var(--muted)}
+.sp-dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 28%,transparent)}
+.sp-dot::after{content:"";display:block;width:6px;height:6px;margin:6px;border-radius:50%;background:var(--card)}
+.sp-dot.none{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}.sp-dot.none::after{display:none}
+.sp-no{flex:none;display:inline-block;padding:1px 7px;border-radius:7px;background:var(--card2);color:var(--ink);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+#spPop{position:fixed;inset:auto;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);overflow:hidden}
+#spPop:popover-open{display:flex;flex-direction:column}
+#spPop input{margin:8px 8px 0;width:calc(100% - 16px)}
+.sp-list{overflow-y:auto;padding:6px;overscroll-behavior:contain}
+.sp-h{padding:10px 10px 4px;font-size:12px;font-weight:600;color:var(--muted)}
+.sp-row{display:grid;grid-template-columns:18px auto minmax(0,1fr) auto;align-items:center;gap:3px 10px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sp-row:hover,.sp-row:focus{outline:none;background:var(--card2)}
+.sp-row[aria-selected=true]{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sp-row .sp-no{background:var(--bg2)}
+.sp-row .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.sp-row .am{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-row .sub{grid-column:2/-1;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.sp-bar{flex:1;height:5px;min-width:40px;border-radius:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.sp-bar i{display:block;height:100%;border-radius:3px;background:var(--good)}
+.sp-bar.low i{background:var(--warn)}.sp-bar.out i{background:var(--bad)}
+.sp-hint{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
+.sp-hint:empty{display:none}
+.sp-hint>div{padding:10px 12px;border-radius:12px;font-size:13px;border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.sp-hint .row{margin-top:8px;gap:8px}
+.sp-hint .btn{white-space:normal;text-align:left;height:auto}
+.g-spools{display:flex;flex-direction:column;gap:6px}
+.g-spools details{border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.g-spools summary{display:flex;align-items:center;gap:10px;padding:9px 11px;cursor:pointer;list-style:none;font-size:13px;border-radius:12px}
+.g-spools summary::-webkit-details-marker{display:none}
+.g-spools summary:focus-visible{outline:2px solid var(--accent)}
+.g-spools summary>.i{width:13px;height:13px;color:var(--muted);transition:transform .15s}
+.g-spools details[open] summary>.i{transform:rotate(180deg)}
+.g-spools summary b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-in{padding:2px 11px 11px;display:flex;flex-direction:column;gap:10px}
+.fgrid{align-items:start}
+.sh-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sh-row:first-child{border-top:0}
+.sh-row>div{flex:1;min-width:0}
+.sh-row small{display:block;color:var(--muted);font-size:12px}
+.sh-row .q{font-weight:700;white-space:nowrap}
+.arch-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13.5px}
+@media (max-width:820px){.filters.f-find{flex-wrap:wrap;overflow:visible}.filters.f-find input{flex:1 1 100%;min-width:0}.filters.f-find select{flex:1 1 130px;min-width:0;max-width:none}.g-spools summary{min-height:44px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.2C1.8 7 4.2 4.5 7.2 4.5c2 0 3.6 1 4.8 2.8 1.2-1.8 2.8-2.8 4.8-2.8 3 0 5.4 2.5 4.2 6.3C19.500 15.400 12 20 12 20z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 10.500 3.800 3.800 0 0 1 17.500 18z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 11h9.800l2-8H6.500"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 20h16l-2.2-11H6.2z"/><path d="M9 9a3 3 0 0 1 6 0M12 13.5v3"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 3.5a5 5 0 0 0-4.6 6.9L3.5 17.3l3.2 3.2 6.9-6.9A5 5 0 0 0 20.5 9l-3.2 3.2-3-1-1-3z"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h7V3M8 21v-7h9v7"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14h.01"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h14v17H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M4 4h16v13H4zM9 4v4h6V4M12 8v3M8 14h8M3 20h18"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.500-5-4-5.600"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.500"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 12L20 4M16 8l3 3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-spool" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M5 16.500l7 4 7-4v-9l-7-4-7 4z"/><path d="M5 7.500l7 4 7-4M12 11.500v9"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.500"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.500 6h.01M3.500 12h.01M3.500 18h.01"/></symbol><symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1.500"/><rect x="10" y="3" width="5" height="12" rx="1.500"/><rect x="17" y="3" width="4" height="8" rx="1.500"/></symbol><symbol id="i-hands" viewBox="0 0 24 24"><path d="M2 8l5-3 5 3 5-3 5 3v8l-5 3-5-4-5 4-5-3z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.2C1.8 7 4.2 4.5 7.2 4.5c2 0 3.6 1 4.8 2.8 1.2-1.8 2.8-2.8 4.8-2.8 3 0 5.4 2.5 4.2 6.3C19.500 15.400 12 20 12 20z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 10.500 3.800 3.800 0 0 1 17.500 18z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 11h9.800l2-8H6.500"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 20h16l-2.2-11H6.2z"/><path d="M9 9a3 3 0 0 1 6 0M12 13.5v3"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 3.5a5 5 0 0 0-4.6 6.9L3.5 17.3l3.2 3.2 6.9-6.9A5 5 0 0 0 20.5 9l-3.2 3.2-3-1-1-3z"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h7V3M8 21v-7h9v7"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14h.01"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h14v17H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M4 4h16v13H4zM9 4v4h6V4M12 8v3M8 14h8M3 20h18"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.500-5-4-5.600"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.500"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 12L20 4M16 8l3 3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-spool" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M5 16.500l7 4 7-4v-9l-7-4-7 4z"/><path d="M5 7.500l7 4 7-4M12 11.500v9"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.500"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.500 6h.01M3.500 12h.01M3.500 18h.01"/></symbol><symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1.500"/><rect x="10" y="3" width="5" height="12" rx="1.500"/><rect x="17" y="3" width="4" height="8" rx="1.500"/></symbol><symbol id="i-hands" viewBox="0 0 24 24"><path d="M2 8l5-3 5 3 5-3 5 3v8l-5 3-5-4-5 4-5-3z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></symbol></defs></svg>
 
 <aside>
   <div class="brand">
@@ -1021,7 +1071,9 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
 
   <!-- ============ FILAMENTY ============ -->
   <section id="view-filaments" class="hidden">
-    <div class="filters"><span class="muted">Stan magazynu liczy się sam: każdy zapisany wydruk zdejmuje gramy z wybranej szpuli.</span><div class="spacer"></div><button class="btn" data-act="qrSheet" title="Etykiety z kodami QR na zwykłą drukarkę (A4)">Etykiety QR</button><button class="btn primary" data-act="catFil">+ Filament</button></div>
+    <div class="filters"><span class="muted">Stan magazynu liczy się sam: wydruk zdejmuje gramy z wybranej szpuli, a zlecenie w kolejce je rezerwuje.</span><div class="spacer"></div><button class="btn" type="button" id="fShop"></button><button class="btn" data-act="qrSheet" title="Etykiety z kodami QR na zwykłą drukarkę (A4)">Etykiety QR</button><button class="btn primary" data-act="catFil">+ Filament</button></div>
+    <div class="filters f-find"><input id="fSearch" type="search" placeholder="Szukaj: numer, nazwa, kolor…" aria-label="Szukaj szpuli"><select id="fType" aria-label="Typ filamentu"></select><select id="fSort" aria-label="Kolejność"><option value="no">Kolejność dodania</option><option value="least">Najmniej zostało</option><option value="most">Najwięcej zostało</option><option value="name">Nazwa A–Z</option><option value="type">Typ</option><option value="color">Kolor</option></select><div class="spacer"></div><button class="btn ghost hidden" type="button" id="fArch"></button></div>
+    <div class="arch-bar hidden" id="fEmpty"></div>
     <div class="fgrid" id="fGrid"></div>
     <div class="card money" id="partsCard" style="margin-top:18px"><h3><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg> Magazyn dodatków <span class="spacer"></span><button class="btn sm" data-act="newPart">+ Dodatek</button></h3><div class="tw"><table id="partsTbl" class="parts-t"></table></div></div>
   </section>
@@ -1041,6 +1093,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
           <label class="f">Waga (łącznie)<div class="input-suffix"><input type="number" name="weight" step="0.1" min="0" value="100"><b>g</b></div></label>
           <label class="f">Odpad / podpory<div class="input-suffix"><input type="number" name="wastePct" step="1" min="0"><b>%</b></div></label>
           <div class="mats" id="qMats" style="grid-column:1/-1"></div>
+          <div class="sp-hint" id="qSpool" role="status"></div>
           <label class="f">Czas – godziny<input type="number" name="hours" min="0" value="4"></label>
           <label class="f">Czas – minuty<input type="number" name="minutes" min="0" max="59" value="0"></label>
           <label class="f">Ilość sztuk<input type="number" name="qty" min="1" value="1"></label>
@@ -1113,7 +1166,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
           <label class="f">Docelowa marża<div class="input-suffix"><input type="number" name="targetMargin" min="0" step="1"><b>%</b></div></label>
           <label class="f">Twoja stawka za godzinę druku<div class="input-suffix"><input type="number" name="laborPerHour" min="0" step="0.01"><b>zł/h</b></div></label>
           <label class="f">Miesięczny cel zysku<div class="input-suffix"><input type="number" name="monthlyGoal" min="0" step="10"><b>zł</b></div></label>
-          <label class="f">Ostrzegaj, gdy na szpuli zostaje mniej niż<div class="input-suffix"><input type="number" name="lowStockG" min="0" step="10"><b>g</b></div></label>
+          <label class="f">Ostrzegaj, gdy filamentu zostaje mniej niż<div class="input-suffix"><input type="number" name="lowStockG" min="0" step="10"><b>g</b></div></label>
         </div>
         <p class="hint">Sugerowana cena = (koszt całkowity + stawka × czas druku) × (1 + marża). Zmiany zapisują się od razu.</p>
       </div>
@@ -1210,6 +1263,7 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
           <label class="f">Waga (łącznie)<div class="input-suffix"><input type="number" name="weight" min="0" step="0.1" required><b>g</b></div></label>
           <label class="f">Odpad / podpory<div class="input-suffix"><input type="number" name="wastePct" min="0" step="1"><b>%</b></div></label>
           <div class="mats money" id="pfMats" style="grid-column:1/-1"></div>
+          <div class="sp-hint" id="pfSpool" role="status"></div>
           <label class="f">Czas – godziny<input type="number" name="hours" min="0" step="1"></label>
           <label class="f">Czas – minuty<input type="number" name="minutes" min="0" max="59" step="1"></label>
         </div>
@@ -1260,7 +1314,8 @@ dialog[open]{animation:pop .26s var(--spring)}dialog[open]::backdrop{animation:f
       <label class="f">Kolor (próbka)<input type="color" name="colorHex"></label>
       <label class="f">Cena szpuli<div class="input-suffix"><input type="number" name="spoolPrice" min="0" step="0.01" required><b>zł</b></div></label>
       <label class="f">Waga szpuli<div class="input-suffix"><input type="number" name="spoolWeight" min="1" step="1" required><b>g</b></div></label>
-      <label class="f">Zostało na stanie<div class="input-suffix"><input type="number" name="remaining" step="1"><b>g</b></div></label>
+      <label class="f">Zostało na szpuli<div class="input-suffix"><input type="number" name="remaining" step="1"><b>g</b></div></label>
+      <label class="f">Numer szpuli<input type="number" name="no" min="1" step="1"></label>
       <label class="f" style="grid-column:1/-1">Gdzie kupujesz (link, opcjonalnie)<input name="shopUrl" type="url" pattern="https://.*" title="Adres zaczynający się od https://" placeholder="https://… – przycisk „Kup” otworzy tę stronę"></label>
     </div>
     <p class="hint hidden" id="ffHint" style="margin:-8px 22px 14px"></p>
@@ -1505,7 +1560,7 @@ function persist(){   // zapis tylko na tym urządzeniu
   catch(e){ toast('⚠ Brak miejsca w pamięci przeglądarki – usuń część zdjęć albo zrób kopię'); }
   scheduleFileSave();
 }
-function save(){ persist(); cloudKick(); }
+function save(){ if (!cloudOn() && db.filaments.some(f => !(num(f.no) > 0))) spoolNos(); persist(); cloudKick(); }
 NATIVE?.onError?.(m => toast('⚠ Nie udało się zapisać danych do pliku: ' + m));
 
 /* ======================= OBLICZENIA ======================= */
@@ -1677,9 +1732,121 @@ function applyTheme(){
 function toggleTheme(){ db.settings.theme = db.settings.theme === 'light' ? 'dark' : 'light'; save(); applyTheme(); }
 $('#themeBtn').addEventListener('click', toggleTheme);
 
+/* ---- szpule: numery, rezerwacje, grupy ----
+   filRemaining = ile jest WOLNE (każdy zapisany wydruk zdejmuje gramy, także ten w kolejce),
+   filOnSpool   = ile fizycznie leży na szpuli (kolejka jeszcze się nie wydrukowała). */
+const spNo = f => num(f?.no) > 0 ? '#' + num(f.no) : '';
+const filQueued = id => db.prints.reduce((a, p) => a + (p.stage === 'queue' && !p.failed ? usedOf(p, id) : 0), 0);
+const filOnSpool = f => filRemaining(f) + filQueued(f.id);
+const filLive = () => db.filaments.filter(f => !f.archived);
+const filKey = f => [cNorm(f.name), cNorm(f.type), cNorm(f.color) || String(f.colorHex || '').toLowerCase()].join('|');
+const spColor = f => okColor(f?.colorHex) || '#8a8f98';
+const spDot = f => `<i class="sp-dot" style="--c:${spColor(f)}"></i>`;
+const spBar = (f, g) => { const pct = Math.max(0, Math.min(100, g / (num(f.spoolWeight) || 1000) * 100)); return `<span class="sp-bar ${g <= 0 ? 'out' : g < num(db.settings.lowStockG) ? 'low' : ''}"><i style="width:${pct.toFixed(1)}%"></i></span>`; };
+const szpul = n => n === 1 ? 'szpula' : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'szpule' : 'szpul';
+function nextSpoolNo(){ const n = db.filaments.reduce((a, f) => Math.max(a, num(f.no)), num(db.seq.SZP)) + 1; db.seq.SZP = n; return n; }
+// każda szpula dostaje swój numer; kolejność wg id (czas dodania), żeby różne urządzenia nadały te same numery
+function spoolNos(){
+  if (isHelper()) return false; const seen = new Set(), todo = [];
+  for (const f of [...db.filaments].sort((a, b) => String(a.id) < String(b.id) ? -1 : 1)){ const n = num(f.no); if (n > 0 && !seen.has(n)) seen.add(n); else todo.push(f); }
+  for (const f of todo) f.no = nextSpoolNo();
+  return todo.length > 0;
+}
+// takie same szpule (nazwa, typ, kolor) razem; brak pokrywa tylko kolejka, a nie dawne niedokładności
+function filGroups(list){
+  const m = new Map();
+  for (const f of list){ const k = filKey(f), q = filQueued(f.id), free = Math.max(filRemaining(f), -q), on = Math.max(0, free + q), sw = num(f.spoolWeight) || 1000;
+    if (!m.has(k)) m.set(k, { key: k, L: [], free: 0, queued: 0, on: 0, sw: 0, n: 0 });
+    const g = m.get(k); g.L.push({ f, free, q, on, sw }); g.free += free; g.queued += q; g.on += on; g.sw += sw; g.n += on > 0 ? Math.max(1, Math.ceil(on / sw - .05)) : 0; }
+  for (const g of m.values()) g.L.sort((a, b) => a.free - b.free || num(a.f.no) - num(b.f.no));
+  return [...m.values()];
+}
+const lowGroups = () => filGroups(filLive()).filter(g => g.free < num(db.settings.lowStockG));
+const toBuy = g => { const f = g.L[g.L.length - 1].f, sw = num(f.spoolWeight) || 1000; return { f, sw, n: Math.max(1, Math.ceil((num(db.settings.lowStockG) - g.free) / sw)) }; };
+
+// zwykła lista (dane dla ładnej listy niżej): od najmniejszej ilości do największej, puste i archiwum na końcu
+function filOptions(price){
+  const L = db.filaments.map(f => ({ f, rem: filRemaining(f) })).sort((a, b) => a.rem - b.rem || num(a.f.no) - num(b.f.no));
+  const opt = ({ f, rem }) => `<option value="${f.id}">${grams(Math.max(0, rem))} · ${spNo(f) ? spNo(f) + ' ' : ''}${esc(filLabel(f))}${price ? ' · ' + zl(filPPK(f)) + '/kg' : ''}</option>`;
+  const act = L.filter(x => !x.f.archived), grp = (n, l) => l.length ? `<optgroup label="${n}">${l.map(opt).join('')}</optgroup>` : '';
+  return act.filter(x => Math.round(x.rem) > 0).map(opt).join('') + grp('Bez wolnego filamentu', act.filter(x => Math.round(x.rem) <= 0)) + grp('Archiwum', L.filter(x => x.f.archived));
+}
+
+/* ---- ładna lista szpul zamiast systemowej (wartość dalej trzyma <select>) ---- */
+function spoolSel(s){
+  if (s._b || !HTMLElement.prototype.showPopover) return;   // starsza przeglądarka: zostaje zwykła lista
+  const b = document.createElement('button'), d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  b.type = 'button'; b.className = 'sp-btn'; b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false');
+  s._b = b; s.classList.add('sp-native'); s.after(b); s.focus = () => b.focus();
+  Object.defineProperty(s, 'value', { configurable: true, get(){ return d.get.call(this); }, set(v){ d.set.call(this, v); spoolBtn(this); } });
+  b.addEventListener('click', e => { e.preventDefault(); if (Date.now() - (s._closed || 0) < 250) return; spoolOpen(s); });
+  b.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); spoolOpen(s); } });
+  spoolBtn(s);
+}
+function spoolBtn(s){ const b = s._b; if (!b) return; const f = filById(s.value);
+  b.innerHTML = f ? `${spDot(f)}${spNo(f) ? `<i class="sp-no" style="font-style:normal">${spNo(f)}</i>` : ''}<span>${esc(filLabel(f))}</span><b>${grams(Math.max(0, filRemaining(f)))}</b>${I('chev')}` : `<i class="sp-dot none"></i><span>${esc(s.options[0]?.text || '')}</span>${I('chev')}`;
+  b.setAttribute('aria-label', 'Filament: ' + (f ? `${spNo(f)} ${filLabel(f)}, wolne ${grams(Math.max(0, filRemaining(f)))}` : s.options[0]?.text || '')); }
+function spoolOpen(s){
+  $('#spPop')?.remove(); const pop = document.createElement('div'); pop.id = 'spPop'; pop.popover = 'auto';
+  const F = s.closest('form') === QF ? QF : PF, ctx = spoolCtx(F), i = s.closest('[data-i]') ? num(s.closest('[data-i]').dataset.i) + 1 : 0, need = num(ctx.rows[i]?.g) * ctx.k;
+  const left = f => ctx.avail(f) - ctx.rows.reduce((a, r, j) => a + (j !== i && r.id === f.id ? r.g * ctx.k : 0), 0);   // bez innych wierszy tego samego wydruku
+  const all = db.filaments.map(f => ({ f, g: left(f), q: filQueued(f.id) })).sort((a, b) => a.g - b.g || num(a.f.no) - num(b.f.no));
+  const row = ({ f, g, q }) => { const few = need > 0 && g < need - .5, pr = isHelper() ? '' : zl(filPPK(f)) + '/kg';
+    return `<button type="button" class="sp-row" role="option" data-v="${esc(f.id)}" aria-selected="${s.value === f.id}">${spDot(f)}<span class="sp-no">${spNo(f) || '–'}</span><span class="nm">${esc(filLabel(f))}</span><span class="am ${few ? 'warn' : ''}">${few ? '⚠ ' : ''}${grams(Math.max(0, g))}</span><span class="sub">${spBar(f, g)}${few ? `<span class="warn">brakuje ${grams(need - Math.max(0, g))}</span>` : ''}${q > 0 ? `<span>w kolejce ${grams(q)}</span>` : ''}${pr ? `<span>${pr}</span>` : ''}</span></button>`; };
+  pop.innerHTML = `${all.length > 7 ? '<input type="search" placeholder="Szukaj: numer, nazwa, kolor…" aria-label="Szukaj szpuli">' : ''}<div class="sp-list" role="listbox" aria-label="Szpule"></div>`;
+  const box = pop.querySelector('.sp-list'), inp = pop.querySelector('input');
+  const draw = () => { const t = cNorm(inp?.value).split(' ').filter(Boolean), hit = all.filter(x => { const h = cNorm(filLabel(x.f) + ' ' + num(x.f.no)); return t.every(w => h.includes(w)); }), act = hit.filter(x => !x.f.archived), arch = hit.filter(x => x.f.archived && (t.length || x.f.id === s.value));
+    const part = (n, l) => l.length ? `<div class="sp-h">${n}</div>${l.map(row).join('')}` : '';
+    box.innerHTML = (t.length ? '' : `<button type="button" class="sp-row" role="option" data-v="" aria-selected="${!s.value}"><i class="sp-dot none"></i><span class="nm" style="grid-column:2/-1">${esc(s.options[0]?.text || '')}</span></button>`) + act.filter(x => Math.round(x.g) > 0).map(row).join('') + part('Bez wolnego filamentu', act.filter(x => Math.round(x.g) <= 0)) + part('Archiwum', arch) || '<div class="sp-h">Nic nie pasuje</div>'; };
+  draw(); inp?.addEventListener('input', e => { e.stopPropagation(); draw(); });
+  (s.closest('dialog') || document.body).append(pop);
+  const r = s._b.getBoundingClientRect(), W = innerWidth, H = innerHeight, w = Math.min(W - 16, Math.max(r.width, 400)), below = H - r.bottom - 14, above = r.top - 14, down = below >= 260 || below >= above;
+  Object.assign(pop.style, { width: w + 'px', left: Math.max(8, Math.min(r.left, W - w - 8)) + 'px', maxHeight: Math.min(440, down ? below : above) + 'px', ...(down ? { top: r.bottom + 6 + 'px' } : { bottom: H - r.top + 6 + 'px' }) });
+  const off = e => { if (!pop.contains(e.target)) pop.hidePopover(); };
+  pop.addEventListener('toggle', e => { if (e.newState === 'open') return; s._closed = Date.now(); s._b.setAttribute('aria-expanded', 'false'); removeEventListener('scroll', off, true); removeEventListener('resize', off); pop.remove(); });
+  pop.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; s.value = b.dataset.v; pop.hidePopover(); s._b.focus(); for (const t of ['input', 'change']) s.dispatchEvent(new Event(t, { bubbles: true })); });
+  pop.addEventListener('keydown', e => { const L = [...box.querySelectorAll('.sp-row')], n = L.indexOf(document.activeElement); let to = null;
+    if (e.key === 'ArrowDown') to = L[Math.min(L.length - 1, n + 1)]; else if (e.key === 'ArrowUp') to = n <= 0 ? inp || L[0] : L[n - 1]; else if (e.key === 'Home' && n >= 0) to = L[0]; else if (e.key === 'End' && n >= 0) to = L[L.length - 1];
+    else if (e.key === 'Enter' && e.target === inp){ e.preventDefault(); L[0]?.click(); return; } else if (e.key === 'Tab'){ pop.hidePopover(); s._b.focus(); return; }
+    if (to){ e.preventDefault(); to.focus(); } });
+  pop.showPopover(); s._b.setAttribute('aria-expanded', 'true'); addEventListener('scroll', off, true); addEventListener('resize', off);
+  const sel = box.querySelector('[aria-selected=true]') || box.querySelector('.sp-row'); if (sel) box.scrollTop = Math.max(0, sel.offsetTop - 60); if (inp && !phone()) inp.focus(); else sel?.focus({ preventScroll: true });
+}
+
+/* ---- czy starczy filamentu: podpowiedź innej szpuli albo podział na dwie ---- */
+function spoolCtx(F){
+  const old = F === PF && editingId ? db.prints.find(x => x.id === editingId) : null, k = 1 + num(F.wastePct.value) / 100;
+  const rows = [{ id: F.filamentId.value, g: num(F.weight.value) }, ...(matBox(F)._m || []).map(m => ({ id: m.filamentId, g: num(m.g) }))];
+  return { k, rows, avail: f => filRemaining(f) + (old ? usedOf(old, f.id) : 0) };
+}
+function spoolPlans(F){
+  const { k, rows, avail } = spoolCtx(F), out = [], done = new Set();
+  rows.forEach((r, i) => { const f = filById(r.id); if (!f || !(r.g > 0) || done.has(f.id)) return; done.add(f.id);
+    const want = rows.reduce((a, x) => a + (x.id === f.id ? x.g * k : 0), 0), other = want - r.g * k, have = avail(f), lack = want - have; if (lack <= .5) return;
+    const used = new Set(rows.map(x => x.id)), same = filLive().filter(x => !used.has(x.id) && filKey(x) === filKey(f)).map(x => ({ f: x, g: avail(x) })).filter(x => x.g > .5).sort((a, b) => a.g - b.g);
+    const swap = same.find(x => x.g >= r.g * k) || null;   // najmniejsza, która wystarczy
+    // podział: najpierw to, co jest na wybranej szpuli, reszta z kolejnych
+    const parts = [], floor = g => Math.floor(g / k * 10 + 1e-6) / 10; let rest = Math.round(r.g * 10) / 10; const take = (x, g) => { const n = Math.min(rest, floor(g)); if (n > 0){ parts.push({ f: x, g: n }); rest = Math.round((rest - n) * 10) / 10; } };
+    take(f, have - other); const pool = [...same]; while (rest > 0 && pool.length){ let j = pool.findIndex(x => floor(x.g) >= rest); if (j < 0) j = pool.length - 1; const [x] = pool.splice(j, 1); take(x.f, x.g); }
+    out.push({ i, f, lack, swap, split: rest <= 0 && parts.length > 1 ? parts : null }); });
+  return out;
+}
+const spoolHintBox = F => F === QF ? $('#qSpool') : $('#pfSpool');
+function spoolHint(F){
+  const el = spoolHintBox(F); if (isHelper()){ el.innerHTML = ''; return; } const P = spoolPlans(F), nm = f => spNo(f) || esc(f.name);
+  el._p = P; const html = P.map((p, n) => `<div>⚠ Na szpuli <b>${nm(p.f)}</b> zabraknie <b>${grams(p.lack)}</b>.${p.swap || p.split ? `<div class="row">${p.swap ? `<button type="button" class="btn sm" data-sp="swap" data-n="${n}">Weź ${nm(p.swap.f)} – zostało ${grams(p.swap.g)}</button>` : ''}${p.split ? `<button type="button" class="btn sm" data-sp="split" data-n="${n}">Podziel: ${p.split.map(x => `${grams(x.g)} z ${nm(x.f)}`).join(' + ')}</button>` : ''}</div>` : ' Nie masz drugiej takiej szpuli z wystarczającą ilością.'}</div>`).join('');
+  if (el._h !== html){ el._h = html; el.innerHTML = html; }
+}
+function spoolApply(F, p, how){
+  const first = { filamentId: F.filamentId.value, label: '', g: num(F.weight.value), ppk: num(F.pricePerKg.value) }, L = [first, ...(matBox(F)._m || [])], ppk = f => Math.round(filPPK(f) * 100) / 100;
+  if (how === 'swap') L[p.i] = { ...L[p.i], filamentId: p.swap.f.id, label: filLabel(p.swap.f), ppk: ppk(p.swap.f) };
+  else L.splice(p.i, 1, ...p.split.map(x => ({ filamentId: x.f.id, label: filLabel(x.f), g: x.g, ppk: ppk(x.f) })));
+  F.filamentId.value = L[0].filamentId; F.weight.value = L[0].g; F.pricePerKg.value = num(L[0].ppk).toFixed(2); matsDraw(F, L.slice(1)); if (F === PF) updateLive(); else renderCalc();
+}
+
 function fillFilSelects(){
-  const opts = `<option value="">${isHelper() ? '— nie wybrano —' : '— własna cena —'}</option>` + db.filaments.map(f => `<option value="${f.id}">${esc(filLabel(f))}${isHelper() ? '' : ' · ' + zl(filPPK(f)) + '/kg'}</option>`).join('');
-  $$('.filSelect').forEach(s => { const v = s.value; s.innerHTML = opts; s.value = filById(v) ? v : ''; });
+  const opts = `<option value="">${isHelper() ? '— nie wybrano —' : '— własna cena —'}</option>` + filOptions(!isHelper());
+  $$('.filSelect').forEach(s => { const v = s.value; s.innerHTML = opts; spoolSel(s); s.value = filById(v) ? v : ''; });
   fillPrSelects();
 }
 const prLabel = p => p.name || 'Drukarka';
@@ -1786,7 +1953,7 @@ function renderDashboard(){
   for (const p of due.slice(0, 3)) al.push([p.deadline < t ? 'bad' : 'warn', `${p.deadline < t ? 'Po terminie' : 'Termin ' + fmtDate(p.deadline)}: <b>${esc(p.name)}</b>${p.client ? ' dla ' + esc(p.client) : ''}`, `<button class="btn sm" data-act="edit" data-id="${p.id}">Otwórz</button>`]);
   for (const pt of db.parts || []){ const left = partLeft(pt); if (num(pt.low) > 0 && left < num(pt.low)) al.push([left <= 0 ? 'bad' : 'warn', `Kończy się dodatek <b>${esc(pt.name || '')}</b> – zostało ${fmtQ(Math.max(0, left))} ${esc(unitL(pt))}`, `<button class="btn sm" data-act="addPack" data-id="${esc(pt.id)}">+ opakowanie</button>`]); }
   for (const pr of db.printers) for (const x of srvDue(pr)) if (x.pct >= .9) al.push([x.pct >= 1 ? 'warn' : 'info', `Serwis ${esc(prLabel(pr))}: <b>${esc(x.t.name || 'przegląd')}</b> – ${x.pct >= 1 ? 'pora go zrobić' : 'za ' + Math.max(0, Math.round(x.left)) + ' h pracy'}`, `<button class="btn sm" data-act="srv" data-id="${pr.id}">Serwis</button>`]);
-  for (const f of db.filaments){ const rem = filRemaining(f); if (rem < num(db.settings.lowStockG)) al.push([rem <= 0 ? 'bad' : 'warn', `Kończy się filament <b>${esc(filLabel(f))}</b> – zostało ${grams(Math.max(0, rem))}`, `${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button>`]); }
+  for (const g of lowGroups()){ const f = toBuy(g).f; al.push([g.free <= 0 ? 'bad' : 'warn', `${g.free < 0 ? 'Na zlecenia w kolejce brakuje' : 'Kończy się'} ${g.free < 0 ? grams(-g.free) + ' filamentu' : 'filament'} <b>${esc(filLabel(f))}</b>${g.free < 0 ? '' : ` – zostało ${grams(g.on)}${g.queued > 0 ? `, w kolejce ${grams(g.queued)}` : ''}`}`, `${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button>`]); }
   if (fsHandle && !fsReady) al.push(['info', 'Autozapis do pliku jest wstrzymany (przeglądarka wymaga potwierdzenia po ponownym otwarciu).', `<button class="btn sm" data-act="resumeFs">Wznów</button>`]);
   else if (NATIVE && !db.prints.length && !db.filaments.length)
     al.push(['info', '<b>Witaj w wydrukowo.pl!</b> Masz już wpisy w wersji przeglądarkowej? Tam: Ustawienia → „Pobierz kopię”, a tutaj wczytaj ten plik.', `<button class="btn sm primary" data-act="importNow">Wczytaj kopię</button>`]);
@@ -2051,18 +2218,57 @@ $('#cForm').addEventListener('submit', e => {
 $('#cfNewPrint').addEventListener('click', () => { const n = editingClient; $('#cliDlg').close(); openPrint(null, { client: n }); });
 
 /* ======================= FILAMENTY ======================= */
+let fSt = { q: '', type: '', sort: 'no', arch: false }; const fOpen = new Set(); try { fSt.sort = localStorage.getItem('druk3d-fsort') || 'no'; } catch {}
+const colorOrder = f => { const [r, g, b] = [1, 3, 5].map(i => parseInt(spColor(f).slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), d = mx - Math.min(r, g, b); if (d < .12) return 1000 - mx * 100; const h = mx === r ? (g - b) / d % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (h * 60 + 360) % 360; };
+const F_SORT = { no: (a, b) => a.i - b.i, least: (a, b) => a.free - b.free, most: (a, b) => b.free - a.free, name: (a, b) => a.nm.localeCompare(b.nm, 'pl'), type: (a, b) => String(a.L[0].f.type || '').localeCompare(String(b.L[0].f.type || ''), 'pl') || a.nm.localeCompare(b.nm, 'pl'), color: (a, b) => colorOrder(a.L[0].f) - colorOrder(b.L[0].f) };
+// dane i przyciski jednej szpuli (karta pojedyncza i rozwinięcie w grupie)
+function spoolBody({ f, free, q, on, sw }){
+  return `<div class="kv">${q > 0 ? `<span>W kolejce</span><b>${grams(q)}</b><span>Wolne</span><b class="${free < 0 ? 'neg' : ''}">${free < 0 ? 'brakuje ' : ''}${grams(Math.abs(free))}</b>` : ''}<span>Cena / kg</span><b>${zl(filPPK(f))}</b><span>Szpula</span><b>${zl(num(f.spoolPrice))} / ${grams(sw)}</b><span>Zużyto łącznie</span><b>${grams(filUsed(f.id) - q)}</b><span>Wydruki</span><b>${db.prints.filter(p => matsOf(p).some(m => m.filamentId === f.id)).length}</b>${f.weighedAt ? `<span>Zważono</span><b>${fmtDate(f.weighedAt)}</b>` : ''}</div>
+    <div class="row">${f.archived ? `<button class="btn sm" data-act="unarchFil" data-id="${f.id}">Przywróć</button>` : `${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}" title="Dodaj nową szpulę tego samego filamentu, z własnym numerem">+ szpula</button><button class="btn sm" data-act="weigh" data-id="${f.id}" title="Zważ szpulę i popraw stan">${I('scale')}Zważ</button>`}<button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button>${!f.archived && on > sw * 1.05 ? `<button class="btn sm" data-act="splitSpool" data-id="${f.id}" title="Każda szpula dostanie własny numer i stan">Rozdziel na szpule</button>` : ''}<button class="btn sm icon" data-act="thermalFil" data-id="${f.id}" title="Etykieta na szpulę (MX06)" aria-label="Etykieta na szpulę">${I('tag')}</button><span class="spacer"></span>${f.archived ? '' : `<button class="btn sm" data-act="archFil" data-id="${f.id}" title="Schowaj szpulę – historia wydruków zostaje">Archiwizuj</button>`}<button class="btn sm icon danger" data-act="delFil" data-id="${f.id}" title="Usuń" aria-label="Usuń szpulę">${I('x')}</button></div>`;
+}
 function renderFilaments(){
   renderParts();
-  const low = num(db.settings.lowStockG);
-  $('#fGrid').innerHTML = db.filaments.map(f => { const used = filUsed(f.id), rem = filRemaining(f), sw = num(f.spoolWeight) || 1000;
-    const pct = Math.max(0, Math.min(100, rem / sw * 100)), spools = rem / sw;
+  const low = num(db.settings.lowStockG), live = filLive(), arch = db.filaments.filter(f => f.archived); if (!arch.length) fSt.arch = false;
+  const base = fSt.arch ? arch : live, types = [...new Set(base.map(f => f.type || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pl')); if (!types.includes(fSt.type)) fSt.type = '';
+  $('#fType').innerHTML = '<option value="">Wszystkie typy</option>' + types.map(t => `<option>${esc(t)}</option>`).join(''); $('#fType').value = fSt.type; $('#fSort').value = fSt.sort in F_SORT ? fSt.sort : 'no';
+  $('#fArch').classList.toggle('hidden', !arch.length); $('#fArch').textContent = fSt.arch ? '← Wróć do szpul' : `Archiwum (${arch.length})`;
+  const buy = lowGroups().length; $('#fShop').innerHTML = `${I('cart')}Lista zakupów${buy ? ` (${buy})` : ''}`; $('#fShop').classList.toggle('hidden', isHelper() || !live.length);
+  const empty = fSt.arch ? [] : live.filter(f => Math.round(filOnSpool(f)) <= 0), eb = $('#fEmpty'); eb.classList.toggle('hidden', !empty.length || isHelper());
+  eb.innerHTML = `<span>Puste szpule: <b>${empty.map(f => spNo(f) || esc(f.name)).slice(0, 8).join(', ')}${empty.length > 8 ? '…' : ''}</b></span><span class="spacer"></span><button class="btn sm" data-act="archEmpty">Przenieś do archiwum</button>`;
+  const t = cNorm(fSt.q).split(' ').filter(Boolean), L = base.filter(f => { const h = cNorm(filLabel(f) + ' ' + num(f.no)); return (!fSt.type || f.type === fSt.type) && t.every(w => h.includes(w)); });
+  const G = filGroups(L); G.forEach((g, i) => { g.i = i; g.nm = filLabel(g.L[0].f); }); G.sort(F_SORT[$('#fSort').value]);
+  $('#fGrid').innerHTML = G.map(g => { const one = g.L.length === 1, x = g.L[0], f = x.f, pct = Math.max(0, Math.min(100, g.on / g.sw * 100));
     return `<div class="fcard">
       <div class="row" style="flex-wrap:nowrap;gap:14px">${reel(f, pct)}
-      <div style="min-width:0;flex:1"><b style="display:block">${esc(f.name)}</b><span class="muted" style="font-size:12px">${esc([f.type, f.color].filter(Boolean).join(' · '))}</span>
-      <div style="margin-top:6px;font-size:13px" class="${rem < low ? (rem <= 0 ? 'neg' : 'warn') : ''}"><b>${grams(Math.max(0, rem))}</b> na stanie${spools > 1.05 ? ` <span class="muted">(${spools.toLocaleString('pl-PL', { maximumFractionDigits: 1 })} szpuli)</span>` : ''}</div></div></div>
-      <div class="kv"><span>Cena / kg</span><b>${zl(filPPK(f))}</b><span>Szpula</span><b>${zl(num(f.spoolPrice))} / ${grams(sw)}</b><span>Zużyto łącznie</span><b>${grams(used)}</b><span>Wydruki</span><b>${db.prints.filter(p => matsOf(p).some(m => m.filamentId === f.id)).length}</b>${f.weighedAt ? `<span>Zważono</span><b>${fmtDate(f.weighedAt)}</b>` : ''}</div>
-      <div class="row">${buyBtn(f)}<button class="btn sm" data-act="addSpool" data-id="${f.id}">+ szpula</button><button class="btn sm" data-act="weigh" data-id="${f.id}" title="Zważ szpulę i popraw stan">${I('scale')}Zważ</button><button class="btn sm" data-act="editFil" data-id="${f.id}">Edytuj</button><button class="btn sm icon" data-act="thermalFil" data-id="${f.id}" title="Etykieta na szpulę (MX06)"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></button><span class="spacer"></span><button class="btn sm icon danger" data-act="delFil" data-id="${f.id}" title="Usuń"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    </div>`; }).join('') || '<div class="empty" style="grid-column:1/-1"><div class="em"><svg class="i" aria-hidden="true"><use href="#i-spool"/></svg></div>Dodaj swoje szpule – aplikacja sama policzy cenę za kg i będzie pilnować, ile zostało.</div>';
+      <div style="min-width:0;flex:1"><b style="display:block">${one && spNo(f) ? `<span class="sp-no">${spNo(f)}</span> ` : ''}${esc(f.name)}</b><span class="muted" style="font-size:12px">${esc([f.type, f.color].filter(Boolean).join(' · '))}</span>
+      <div style="margin-top:6px;font-size:13px" class="${g.free < low && !f.archived ? (g.free <= 0 ? 'neg' : 'warn') : ''}">${one && g.n < 2 ? '' : `${f.archived ? g.L.length : g.n} ${szpul(f.archived ? g.L.length : g.n)}, `}<b>${grams(g.on)}</b>${one && g.n < 2 ? ' na szpuli' : ' razem'}</div>${!one && g.queued > 0 ? `<div class="muted" style="font-size:12px">w kolejce ${grams(g.queued)}, ${g.free < 0 ? 'brakuje' : 'wolne'} ${grams(Math.abs(g.free))}</div>` : ''}</div></div>
+      ${one ? spoolBody(x) : `<div class="g-spools">${g.L.map(y => `<details data-g="${esc(y.f.id)}" ${fOpen.has(y.f.id) ? 'open' : ''}><summary><span class="sp-no">${spNo(y.f) || '–'}</span>${spBar(y.f, y.on)}<b>${grams(y.on)}</b>${I('chev')}</summary><div class="g-in">${spoolBody(y)}</div></details>`).join('')}</div>`}
+    </div>`; }).join('') || (db.filaments.length ? '<div class="empty" style="grid-column:1/-1">Nie ma szpul pasujących do wyszukiwania.</div>' : '<div class="empty" style="grid-column:1/-1"><div class="em"><svg class="i" aria-hidden="true"><use href="#i-spool"/></svg></div>Dodaj swoje szpule – aplikacja sama policzy cenę za kg i będzie pilnować, ile zostało.</div>');
+}
+$('#fGrid').addEventListener('toggle', e => { const id = e.target.dataset?.g; if (!id || !e.target.isConnected) return; if (e.target.open) fOpen.add(id); else fOpen.delete(id); }, true);
+$('#fSearch').addEventListener('input', e => { fSt.q = e.target.value; renderFilaments(); });
+$('#fType').addEventListener('change', e => { fSt.type = e.target.value; renderFilaments(); });
+$('#fSort').addEventListener('change', e => { fSt.sort = e.target.value; try { localStorage.setItem('druk3d-fsort', fSt.sort); } catch {} renderFilaments(); });
+$('#fArch').addEventListener('click', () => { fSt.arch = !fSt.arch; renderFilaments(); });
+$('#fShop').addEventListener('click', shopList);
+function archFil(ids, on){
+  if (isHelper()) return; const L = ids.map(filById).filter(f => f && !!f.archived !== on); if (!L.length) return;
+  const set = (id, v) => { const f = filById(id); if (!f) return; if (v) f.archived = true; else delete f.archived; };
+  L.forEach(f => set(f.id, on)); save(); renderAll(); const who = L.length === 1 ? `szpulę ${spNo(L[0]) || L[0].name}` : `${L.length} ${szpul(L.length)}`;
+  toast(on ? `Schowano ${who} w archiwum` : `Przywrócono ${who}`, { label: 'Cofnij', fn: () => { L.forEach(f => set(f.id, !on)); save(); renderAll(); } });
+}
+// jeden wpis „2,5 kg” → osobne szpule: otwarta zostaje, pełne dostają własne numery
+function splitSpool(id){
+  const f = filById(id); if (!f || isHelper()) return; const sw = num(f.spoolWeight) || 1000, n = Math.ceil(filOnSpool(f) / sw - .05) - 1; if (n < 1) return;
+  const add = Array.from({ length: Math.min(n, 50) }, () => newSpool(f)), was = f.bought, w = f.weighedAt; f.bought = num(f.bought) - add.length * sw; db.filaments.push(...add); save(); renderAll();
+  toast(`Rozdzielono na ${add.length + 1} ${szpul(add.length + 1)}`, { label: 'Cofnij', fn: () => { const o = filById(id), ids = new Set(add.map(x => x.id)); if (db.prints.some(p => matsOf(p).some(m => ids.has(m.filamentId)))){ toast('Nie można cofnąć – te szpule są już użyte w wydrukach'); return; } db.filaments = db.filaments.filter(x => !ids.has(x.id)); if (o) o.bought = num(o.bought) + add.length * sw; save(); renderAll(); } });
+}
+function newSpool(f){ const n = { ...f, id: uid(), no: nextSpoolNo(), bought: num(f.spoolWeight) || 1000 }; delete n.weighedAt; delete n.archived; return n; }
+async function shopList(){
+  const G = lowGroups().map(g => ({ g, ...toBuy(g) })), sum = G.reduce((a, x) => a + x.n * num(x.f.spoolPrice), 0);
+  const v = await ask('Lista zakupów', G.length ? `<p class="hint" style="margin-top:0">Liczone tak, żeby po wydrukowaniu kolejki zostało co najmniej ${grams(num(db.settings.lowStockG))} każdego filamentu. Ten próg zmienisz w Ustawieniach.</p>${G.map(({ g, f, n, sw }) => `<div class="sh-row">${spDot(f)}<div><b>${esc(filLabel(f))}</b><small>masz ${grams(g.on)}${g.queued > 0 ? `, w kolejce ${grams(g.queued)}` : ''}${g.free < 0 ? ` – <span class="neg">brakuje ${grams(-g.free)}</span>` : ''}</small></div><span class="q">${n} × ${grams(sw)}</span>${buyBtn(f)}</div>`).join('')}<p style="margin:14px 0 0">Razem ok. <b>${zl(sum)}</b> <span class="muted">według cen Twoich ostatnich szpul</span></p>` : `<p style="margin:0">Niczego nie brakuje. Każdego filamentu masz co najmniej ${grams(num(db.settings.lowStockG))}, także po wydrukowaniu kolejki.</p>`,
+    [{ v: '', label: 'Zamknij' }, ...(G.length ? [{ v: 'copy', label: 'Kopiuj listę', cls: 'primary' }] : [])]);
+  if (v === 'copy') copyText('Filamenty do kupienia:\n' + G.map(({ f, n, sw }) => `- ${n} × ${filLabel(f)} (${grams(sw)})`).join('\n'), 'Skopiowano listę');
 }
 let editingFil = null;
 let filPreset = null;
@@ -2071,24 +2277,25 @@ function openFil(id, pre = null){
   const F = $('#fForm');
   F.name.value = f?.name || ''; F.type.value = f?.type || ''; F.color.value = f?.color || ''; F.colorHex.value = f?.colorHex || '#7c5cff';
   F.spoolPrice.value = f ? f.spoolPrice ?? '' : ''; F.spoolWeight.value = f?.spoolWeight || 1000;
-  F.remaining.value = id ? Math.round(filRemaining(f)) : f?.spoolWeight || 1000; $('#ffHint').textContent = pre?.hint || ''; $('#ffHint').classList.toggle('hidden', !pre?.hint); F.shopUrl.value = f?.shopUrl || '';
+  F.no.value = id ? num(f.no) || '' : ''; F.no.placeholder = id ? '' : 'nada się sam'; F.remaining.value = id ? Math.round(filOnSpool(f)) : f?.spoolWeight || 1000; $('#ffHint').textContent = pre?.hint || ''; $('#ffHint').classList.toggle('hidden', !pre?.hint); F.shopUrl.value = f?.shopUrl || '';
   $('#ffTitle').textContent = id ? 'Edycja filamentu' : 'Nowy filament'; $('#ffCat').classList.toggle('hidden', !!id);
   $('#filDlg').showModal();
 }
 $('#fForm').color.addEventListener('input', e => { const g = guessColor(e.target.value); if (g !== '#8a8f98') $('#fForm').colorHex.value = g; });
 $('#fForm').spoolWeight.addEventListener('input', e => { if (!editingFil) $('#fForm').remaining.value = e.target.value; });
 $('#fForm').addEventListener('submit', () => {
-  const F = $('#fForm');
+  const F = $('#fForm'), no = Math.round(num(F.no.value)), taken = no > 0 && db.filaments.some(x => x.id !== editingFil && num(x.no) === no);
   const data = { name: F.name.value.trim(), type: F.type.value.trim(), color: F.color.value.trim(), colorHex: F.colorHex.value, spoolPrice: num(F.spoolPrice.value), spoolWeight: num(F.spoolWeight.value) || 1000, shopUrl: httpsUrl(F.shopUrl.value.trim()) };
   if (!data.shopUrl) delete data.shopUrl;
+  if (no > 0 && !taken) data.no = no;
   if (editingFil){ const of = filById(editingFil); if (of && !data.shopUrl) delete of.shopUrl; }
-  if (editingFil){ const f = filById(editingFil); Object.assign(f, data); f.bought = filUsed(f.id) + num(F.remaining.value);
+  if (editingFil){ const f = filById(editingFil); Object.assign(f, data); f.bought = filUsed(f.id) - filQueued(f.id) + num(F.remaining.value);
     for (const p of [...db.prints, ...db.quotes]){ const multi = Array.isArray(p.mats) && p.mats.length > 1; if (multi ? p.mats.some(m => m.filamentId === f.id) : p.filamentId === f.id && db.prints.includes(p)){ if (multi){ p.mats = p.mats.map(m => m.filamentId === f.id ? { ...m, label: filLabel(f) } : m); p.filamentLabel = [...new Set(p.mats.map(m => m.label).filter(Boolean))].join(' + '); } else p.filamentLabel = filLabel(f); } } }
-  else { const id = uid(); db.filaments.push({ id, ...data, ...(num(filPreset?.tare) > 0 ? { tare: num(filPreset.tare) } : {}), bought: num(F.remaining.value) }); }
-  save(); renderAll(); toast(editingFil ? 'Zapisano filament' : 'Dodano filament');
+  else { const id = uid(); db.filaments.push({ id, no: data.no || nextSpoolNo(), ...data, ...(num(filPreset?.tare) > 0 ? { tare: num(filPreset.tare) } : {}), bought: num(F.remaining.value) }); }
+  save(); renderAll(); toast(taken ? `Zapisano, ale numer ${no} ma już inna szpula` : editingFil ? 'Zapisano filament' : `Dodano szpulę ${spNo(db.filaments[db.filaments.length - 1])}`);
 });
-function addSpool(id){ const f = filById(id); if (!f) return; f.bought = num(f.bought) + num(f.spoolWeight); save(); renderAll();
-  toast(`+1 szpula: ${filLabel(f)}`, { label: 'Cofnij', fn: () => { f.bought -= num(f.spoolWeight); save(); renderAll(); } }); }
+function addSpool(id){ const f = filById(id); if (!f || isHelper()) return; const n = newSpool(f); db.filaments.push(n); save(); renderAll();
+  toast(`Dodano szpulę ${spNo(n)}: ${filLabel(n)}`, { label: 'Cofnij', fn: () => { const i = db.filaments.findIndex(x => x.id === n.id); if (i >= 0) db.filaments.splice(i, 1); save(); renderAll(); } }); }
 function delFil(id){ const i = db.filaments.findIndex(f => f.id === id); if (i < 0) return; const [f] = db.filaments.splice(i, 1); save(); renderAll();
   toast(`Usunięto ${f.name}`, { label: 'Cofnij', fn: () => { db.filaments.splice(i, 0, f); save(); renderAll(); } }); }
 
@@ -2140,6 +2347,7 @@ function updateLive(){
   const seg = [[c.filament, '#7c5cff', 'Filament'], [c.electricity, '#22d3ee', num(p.kwh) > 0 ? 'Prąd (zmierzony)' : 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne']].concat([[c.labor, '#a3e635', 'Praca ręczna'], [c.fee, '#fb923c', 'Prowizja'], [c.ship, '#94a3b8', 'Wysyłka'], [c.parts, '#e879f9', 'Dodatki']].filter(x => x[0] > 0));
   const old = editingId ? db.prints.find(x => x.id === editingId) : null;
   const rems = [...new Set(matsOf(p).map(m => m.filamentId))].map(filById).filter(Boolean).map(f => ({ f, rem: filRemaining(f) + (old ? usedOf(old, f.id) : 0) - usedOf(p, f.id) }));
+  spoolHint(PF);
   $('#pfMini').innerHTML = `<span>Zysk <b class="${cls(c.profit)}">${zl(c.profit)}</b></span><span>sugerowana ${zl(c.suggest)}</span>`;
   $('#pfLive').innerHTML = `<div class="muted" style="font-size:12px">Zysk</div><div class="big-number" style="${c.profit < 0 ? 'background:none;color:var(--bad)' : ''}">${zl(c.profit)}</div>
     <div class="muted" style="font-size:12px;margin-bottom:6px">${c.margin == null ? (p.failed ? 'nieudany wydruk – koszt to strata' : p.status === 'gift' ? 'gratis – bez przychodu' : p.status === 'display' ? 'wystawowy – koszt próbki, bez przychodu' : 'wpisz cenę dla klienta') : 'marża ' + c.margin.toFixed(0) + '%'}${p.qty > 1 && c.price ? ' · ' + zl(c.price / p.qty) + '/szt.' : ''}</div>
@@ -2149,7 +2357,7 @@ function updateLive(){
     <hr><div class="r"><span>Koszt całkowity</span><b>${zl(c.cost)}</b></div>
     <div class="r"><span>Cena</span><b>${zl(c.price)}</b></div>
     ${c.usedG ? `<div class="r"><span>Zużyje</span><b>${grams(c.usedG)}</b></div>` : ''}
-    ${rems.map(({ f, rem }) => `<div class="r"><span>${rems.length > 1 ? 'Zostanie: ' + esc([f.name, f.color].filter(Boolean).join(' ')) : 'Zostanie na szpuli'}</span><b class="${rem < 0 ? 'neg' : rem < num(db.settings.lowStockG) ? 'warn' : ''}">${grams(rem)}</b></div>`).join('')}
+    ${rems.map(({ f, rem }) => `<div class="r"><span>${rems.length > 1 ? 'Zostanie: ' + esc([spNo(f), f.name, f.color].filter(Boolean).join(' ')) : 'Zostanie na szpuli ' + spNo(f)}</span><b class="${rem < 0 ? 'neg' : rem < num(db.settings.lowStockG) ? 'warn' : ''}">${grams(rem)}</b></div>`).join('')}
     ${partRems(p)}${estBlock(p, c)}
     <hr><div class="r"><span>Sugerowana cena</span><b>${zl(c.suggest)}</b></div>
     <button class="btn sm" type="button" id="useSuggest" style="margin-top:4px">Wstaw sugerowaną cenę</button>
@@ -2379,12 +2587,14 @@ async function estimate3mf(z, td){
 function slicerInfo(target, kind, html){ const el = $(target === 'calc' ? '#qSlicer' : '#pfSlicer'); el.className = 'sl-info ' + (kind || ''); el.innerHTML = html || '';
   if (!kind) (target === 'calc' ? $('#qForm') : $('#pForm')).querySelectorAll('.need').forEach(i => i.classList.remove('need')); }
 document.addEventListener('input', e => { if (e.target.classList?.contains('need')) e.target.closest('form').querySelectorAll(e.target.name === 'weight' ? '[name=weight]' : '[name=hours],[name=minutes]').forEach(i => i.classList.remove('need')); });
-function matchFilament(type, color, skip){
+function matchFilament(type, color, skip, need = 0){
+  // z takich samych szpul: najmniejsza, na której starczy; gdy żadna nie wystarczy – ta z największą ilością
+  const best = L => { const R = L.map(f => ({ f, g: filRemaining(f) })).sort((a, b) => a.g - b.g); return (R.find(x => x.g > 0 && x.g >= need) || R[R.length - 1]).f; };
   if (!type) return null; const T = String(type).toUpperCase().replace(/[^A-Z]/g, '');
-  const same0 = db.filaments.filter(f => String(f.type || '').toUpperCase().replace(/[^A-Z]/g, '') === T), same = skip && same0.some(f => !skip.has(f.id)) ? same0.filter(f => !skip.has(f.id)) : same0;
-  if (!same.length) return null; if (same.length === 1 || !color) return same.find(f => filRemaining(f) > 0) || same[0];
+  const same0 = filLive().filter(f => String(f.type || '').toUpperCase().replace(/[^A-Z]/g, '') === T), same = skip && same0.some(f => !skip.has(f.id)) ? same0.filter(f => !skip.has(f.id)) : same0;
+  if (!same.length) return null; if (same.length === 1) return same[0]; if (!color){ const a = same.find(f => filRemaining(f) > 0) || same[0]; return best(same.filter(f => filKey(f) === filKey(a))); }
   const rgb = h => [1, 3, 5].map(i => parseInt(String(h).slice(i, i + 2), 16) || 0), c = rgb(color);
-  return same.map(f => ({ f, d: rgb(f.colorHex || '#888888').reduce((a, v, i) => a + (v - c[i]) ** 2, 0) })).sort((a, b) => a.d - b.d)[0].f;
+  const D = same.map(f => ({ f, d: rgb(f.colorHex || '#888888').reduce((a, v, i) => a + (v - c[i]) ** 2, 0) })).sort((a, b) => a.d - b.d); return best(D.filter(x => x.d === D[0].d || filKey(x.f) === filKey(D[0].f)).map(x => x.f));
 }
 async function importSlicer(file, target){
   if (!file || isHelper()) return;
@@ -2398,7 +2608,7 @@ async function importSlicer(file, target){
     if (target === 'print' || target === 'calc') slicerInfo(target, 'err', esc(msg)); toast(msg); return; }
   let photo = ''; if (r.thumbBlob) try { photo = await resizeImage(r.thumbBlob, 360, '#ffffff'); } catch {}
   const name = file.name.replace(/(\.gcode)?\.3mf$|\.(gcode|gco|g|bgcode)$/i, '').replace(/^plate_\d+[_ -]?/i, '').replace(/_+/g, ' ').trim();
-  const fil = matchFilament(r.type, r.color), mins = r.minutes != null ? Math.round(r.minutes) : null;
+  const wk = 1 + num((target === 'calc' ? QF : PF).wastePct.value || db.settings.wastePct) / 100, fil = matchFilament(r.type, r.color, null, num(r.weight) * wk), mins = r.minutes != null ? Math.round(r.minutes) : null;
   if (target === 'new'){ openPrint(null, { name, stage: 'queue', status: 'unpaid' }); target = 'print'; }
   const F = target === 'calc' ? QF : PF, set = (k, v) => { F[k].value = v; };
   slicerInfo(target);
@@ -2624,8 +2834,8 @@ async function drawJob(){
   }
   if (j.type === 'spool'){
     const f = filById(j.id); if (!f) return;
-    renderPaper(L => { L.text(f.name, { size: 36, bold: true, align: 'center', gap: 0 }); L.text([f.type, f.color].filter(Boolean).join(' · '), { size: 28, align: 'center' }); L.rule();
-      L.lr('Cena', zl(filPPK(f)) + '/kg', { size: 24 }); L.lr('Na stanie', grams(Math.max(0, filRemaining(f))), { size: 24 }); L.lr('Otwarto', fmtDate(today()), { size: 24 });
+    renderPaper(L => { if (spNo(f)) L.inverse('SZPULA ' + spNo(f), 40); L.text(f.name, { size: 36, bold: true, align: 'center', gap: 0 }); L.text([f.type, f.color].filter(Boolean).join(' · '), { size: 28, align: 'center' }); L.rule();
+      L.lr('Cena', zl(filPPK(f)) + '/kg', { size: 24 }); L.lr('Na stanie', grams(Math.max(0, filOnSpool(f))), { size: 24 }); L.lr('Otwarto', fmtDate(today()), { size: 24 });
       if (o.note) L.text('Suszyć / uwagi: ________________', { size: 20 }); if (o.qr){ L.qr(spoolUrl(f)); L.text('Zeskanuj, żeby zważyć szpulę', { size: 18, align: 'center' }); } });
     return;
   }
@@ -2747,6 +2957,7 @@ function renderCalc(){
   if (!QF.pricePerKg.value) QF.pricePerKg.value = num(db.settings.defaultPricePerKg).toFixed(2);
   if (QF.wastePct.value === '') QF.wastePct.value = num(db.settings.wastePct);
   const d = qData(), c = calc(d);
+  spoolHint(QF);
   $('#qCost').textContent = zl(c.cost);
   const seg = [[c.filament, '#7c5cff', 'Filament (' + grams(c.usedG) + ')'], [c.electricity, '#22d3ee', 'Prąd'], [c.wear, '#fbbf24', 'Zużycie drukarki'], [c.extra, '#f472b6', 'Inne koszty']].concat(c.labor > 0 ? [[c.labor, '#a3e635', 'Praca ręczna']] : []);
   $('#qBar').innerHTML = seg.map(([v, col]) => `<i style="width:${c.cost ? v / c.cost * 100 : 0}%;background:${col}"></i>`).join('');
@@ -3024,6 +3235,10 @@ document.addEventListener('click', e => {
     case 'editFil': openFil(id); break;
     case 'delFil': delFil(id); break;
     case 'addSpool': addSpool(id); break;
+    case 'archFil': archFil([id], true); break;
+    case 'unarchFil': archFil([id], false); break;
+    case 'archEmpty': archFil(filLive().filter(f => Math.round(filOnSpool(f)) <= 0).map(f => f.id), true); break;
+    case 'splitSpool': splitSpool(id); break;
     case 'showUnpaid': go('prints'); $('#pStatus').value = 'unpaid'; renderPrints(); break;
     case 'backup': backup(); break;
     case 'connectFs': connectFs(); break;
@@ -3553,7 +3768,7 @@ document.addEventListener('keydown', e => {
 function renderBadges(){
   const q = db.prints.filter(p => p.stage === 'queue' || p.stage === 'printing').length;
   const debtors = new Set(db.prints.filter(p => p.status === 'unpaid' && !p.failed && num(p.price) > 0 && p.client).map(p => p.client)).size;
-  const low = db.filaments.filter(f => filRemaining(f) < num(db.settings.lowStockG)).length;
+  const low = lowGroups().length;
   const set = (id, n) => { const b = $(id); if (b.textContent !== String(n) && b.textContent){ b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } b.textContent = n; b.classList.toggle('hidden', !n); };
   set('#bdgBoard', q); set('#bdgClients', debtors); set('#bdgFil', low);
   const oq = db.quotes.filter(x => quoteState(x)[0] === 'open').length; set('#bdgQuotes', oq);
@@ -3962,6 +4177,8 @@ async function cloudSync(){
     const first = !cs.cursor;
     let got = 0;
     if (first){ got += await cPull(!cs.resume); delete cs.resume; }
+    if (!first && !isHelper() && db.filaments.some(f => !(num(f.no) > 0))) got += await cPull(false);
+    if (spoolNos()){ persist(); renderAll(); }
     profSync();                // nowe urządzenie / pracownia: najpierw pobierz z chmury
     await cPush();
     got += await cPull(false);
@@ -4220,7 +4437,7 @@ var hist = { rows: [], end: false, loading: false, err: '', item: null, user: ''
 const H_KIND = { print: 'Zlecenie', filament: 'Filament', client: 'Klient', quote: 'Wycena', printer: 'Drukarka', part: 'Dodatek', settings: 'Ustawienia' };
 const H_LABEL = { name: 'nazwa', client: 'klient', date: 'data', qty: 'ilość', deadline: 'termin', stage: 'etap', filamentId: 'filament', mats: 'filamenty', printerId: 'drukarka', est: 'szacunek', kwh: 'zmierzony prąd', liveAuto: 'automatyczne etapy', liveNotify: 'powiadomienia', laborMin: 'praca ręczna', channel: 'platforma', fee: 'prowizja', ship: 'wysyłka', failReason: 'powód', tare: 'pusta szpula', weighedAt: 'zważono', hoursBase: 'godziny sprzed programu', tasks: 'przeglądy', log: 'historia serwisu', handRate: 'stawka za pracę ręczną', platforms: 'platformy sprzedaży', parts: 'dodatki', unit: 'jednostka', pack: 'w opakowaniu', low: 'ostrzeżenie', planGap: 'przerwa między wydrukami', planHours: 'godziny pracy', planFrom: 'od', planTo: 'do', weight: 'waga', wastePct: 'odpad', hours: 'godziny', minutes: 'minuty',
   pricePerKg: 'cena filamentu', extra: 'inne koszty', price: 'cena', status: 'płatność', failed: 'nieudany', notes: 'notatki', photo: 'zdjęcie', billNo: 'nr rachunku', billDate: 'data rachunku', receiptNo: 'nr paragonu', track: 'link dla klienta', quoteNo: 'wycena',
-  type: 'typ', color: 'kolor', colorHex: 'próbka koloru', spoolPrice: 'cena szpuli', spoolWeight: 'waga szpuli', bought: 'kupiono', shopUrl: 'link do sklepu', phone: 'telefon', email: 'e-mail', address: 'adres', note: 'notatka', watts: 'pobór mocy', wearPerHour: 'zużycie',
+  type: 'typ', color: 'kolor', colorHex: 'próbka koloru', spoolPrice: 'cena szpuli', spoolWeight: 'waga szpuli', bought: 'kupiono', no: 'numer szpuli', archived: 'archiwum', shopUrl: 'link do sklepu', phone: 'telefon', email: 'e-mail', address: 'adres', note: 'notatka', watts: 'pobór mocy', wearPerHour: 'zużycie',
   validUntil: 'ważna do', shopName: 'nazwa firmy', shopContact: 'kontakt', monthlyGoal: 'cel miesięczny', kwhPrice: 'cena prądu', targetMargin: 'marża', laborPerHour: 'stawka', defaultPricePerKg: 'domyślna cena filamentu', bizMode: 'forma sprzedaży' };
 const H_SKIP = new Set(['id', 'filamentLabel', 'created', 'printId', 'at', 'failOf', 'startedAt', 'qOrder', 'doneAt', 'eStart']);
 function hVal(k, v, kind){
@@ -4230,7 +4447,7 @@ function hVal(k, v, kind){
   if (k === 'kwh') return String(num(v)).replace('.', ',') + ' kWh';
   if (k === 'parts') return Array.isArray(v) && v.length ? v.map(x => `${(x && x.name) || 'dodatek'} ×${num(x && x.q)}`).join(', ').slice(0, 80) : '—';
   if (k === 'tasks' || k === 'platforms') return Array.isArray(v) && v.length ? v.map(x => (x && x.name) || '?').join(', ').slice(0, 80) : '—'; if (k === 'log') return Array.isArray(v) ? v.length + ' wpisów' : '—';
-  if (k === 'photo') return 'zdjęcie'; if (k === 'track') return 'włączony'; if (k === 'failed') return v ? 'tak' : 'nie'; if (k === 'stage') return STAGE[v] || v;
+  if (k === 'photo') return 'zdjęcie'; if (k === 'track') return 'włączony'; if (k === 'failed' || k === 'archived') return v ? 'tak' : 'nie'; if (k === 'stage') return STAGE[v] || v;
   if (k === 'status') return kind === 'quote' ? ({ open: 'otwarta', accepted: 'przyjęta', rejected: 'odrzucona' }[v] || v) : STATUS[v] || v;
   if (k === 'filamentId'){ const f = filById(v); return f ? filLabel(f) : 'inny'; } if (k === 'printerId'){ const p = printerById(v); return p ? prLabel(p) : 'inna'; }
   if (['price', 'extra', 'spoolPrice', 'pricePerKg', 'fee', 'ship'].includes(k)) return zl(num(v)); if (['weight', 'spoolWeight', 'bought', 'tare'].includes(k)) return grams(num(v)); if (['date', 'deadline', 'validUntil', 'billDate', 'weighedAt'].includes(k)) return fmtDate(v);
@@ -4453,10 +4670,10 @@ function swatchBg(p){ const c = printColors(p); return c.length < 2 ? c[0] : `co
 const matBox = F => F === QF ? $('#qMats') : $('#pfMats');
 function matsDraw(F, list){
   const box = matBox(F), lab = F.weight.closest('label'); box._m = list;
-  const opts = '<option value="">— własna cena —</option>' + db.filaments.map(f => `<option value="${f.id}">${esc(filLabel(f))}</option>`).join('');
+  const opts = '<option value="">— własna cena —</option>' + filOptions(false);
   box.innerHTML = list.map((m, i) => `<div class="mat-row" data-i="${i}"><label class="f">Filament ${i + 2}<select data-m="filamentId">${opts}</select></label><label class="f">Waga<div class="input-suffix"><input type="number" min="0" step="0.1" data-m="g" value="${m.g || ''}"><b>g</b></div></label><label class="f">Cena<div class="input-suffix"><input type="number" min="0" step="0.01" data-m="ppk" value="${m.ppk || ''}"><b>zł/kg</b></div></label><button type="button" class="btn sm icon" data-md="${i}" title="Usuń ten filament" aria-label="Usuń ten filament">${I('x')}</button></div>`).join('') +
     `<div class="row"><button type="button" class="btn sm" data-md="add">${I('plus')}Kolejny filament</button><span class="muted mat-sum" style="font-size:13px"></span></div>`;
-  box.querySelectorAll('select').forEach((s, i) => s.value = filById(list[i].filamentId) ? list[i].filamentId : '');
+  box.querySelectorAll('select').forEach((s, i) => { spoolSel(s); s.value = filById(list[i].filamentId) ? list[i].filamentId : ''; });
   const t = [...lab.childNodes].find(n => n.nodeType === 3); if (t) t.data = list.length ? 'Waga (filament 1)' : 'Waga (łącznie)'; matsSum(F);
 }
 function matsSum(F){ const box = matBox(F), l = box._m || []; const s = box.querySelector('.mat-sum'); if (s) s.textContent = l.length ? 'Razem ' + grams(num(F.weight.value) + l.reduce((a, m) => a + num(m.g), 0)) : ''; }
@@ -4477,12 +4694,13 @@ function matsBind(F, redraw){
 }
 // filamenty odczytane ze slicera → wiersze formularza
 function matsImport(F, list){
-  const used = new Set(), pick = m => { const c = matchFilament(m.type, m.color, used); if (c) used.add(c.id); return c; };
+  const used = new Set(), pick = m => { const c = matchFilament(m.type, m.color, used, num(m.g) * (1 + num(F.wastePct.value) / 100)); if (c) used.add(c.id); return c; };
   const rows = list.map(m => { const f = pick(m); return { filamentId: f ? f.id : '', label: f ? filLabel(f) : m.type || '', g: m.g, ppk: f ? Math.round(filPPK(f) * 100) / 100 : num(db.settings.defaultPricePerKg) }; });
   F.filamentId.value = rows[0].filamentId; F.weight.value = rows[0].g; F.pricePerKg.value = rows[0].ppk.toFixed(2); matsDraw(F, rows.slice(1)); return rows;
 }
 
-matsBind(PF, updateLive); matsBind(QF, renderCalc); $('#ffCat').addEventListener('click', () => { $('#filDlg').close(); openCat('fil'); });
+matsBind(PF, updateLive); matsBind(QF, renderCalc);
+for (const F of [PF, QF]) spoolHintBox(F).addEventListener('click', e => { const b = e.target.closest('[data-sp]'), p = b && spoolHintBox(F)._p?.[b.dataset.n]; if (p) spoolApply(F, p, b.dataset.sp); }); $('#ffCat').addEventListener('click', () => { $('#filDlg').close(); openCat('fil'); });
 
 /* =====================================================================
    PRACA RĘCZNA, PLATFORMY SPRZEDAŻY, NIEUDANE WYDRUKI, WAŻENIE SZPUL, SERWIS DRUKAREK, RAPORT
@@ -4556,9 +4774,9 @@ function renderFails(r){
 
 // ważenie szpuli
 async function weighFil(id){
-  const f = filById(id); if (!f) return; const sw = num(f.spoolWeight) || 1000, rem = Math.max(0, filRemaining(f));
+  const f = filById(id); if (!f) return; const sw = num(f.spoolWeight) || 1000, rem = Math.max(0, filOnSpool(f));
   const same = db.filaments.find(x => x !== f && num(x.tare) > 0 && cNorm(x.name) === cNorm(f.name)), tare = num(f.tare) || num(same?.tare) || '', full = rem > sw ? Math.ceil(rem / sw) - 1 : 0;
-  const pr = ask('Zważ szpulę', `<p style="margin-top:0"><b>${esc(filLabel(f))}</b><br>Połóż otwartą szpulę na wadze kuchennej i wpisz wynik.</p><div class="fg" style="grid-template-columns:1fr 1fr"><label class="f">Szpula na wadze<div class="input-suffix"><input id="wsG" type="number" min="0" step="1" inputmode="numeric"><b>g</b></div></label><label class="f">Pusta szpula<div class="input-suffix"><input id="wsT" type="number" min="0" step="1" value="${tare}"><b>g</b></div></label><label class="f">Do tego pełne, zamknięte szpule<input id="wsN" type="number" min="0" step="1" value="${full}"></label><div class="f ws-out" style="align-self:end" id="wsOut"></div></div><p class="hint">${num(f.tare) ? 'Waga pustej szpuli jest zapamiętana przy tym filamencie.' : tare ? 'Waga pustej szpuli z innej szpuli tej serii – sprawdź, jeśli możesz.' : 'Nie znasz wagi pustej szpuli? Zważ pustą szpulę tej samej firmy – program ją zapamięta.'}</p>`,
+  const pr = ask('Zważ szpulę', `<p style="margin-top:0"><b>${spNo(f)} ${esc(filLabel(f))}</b><br>Połóż otwartą szpulę na wadze kuchennej i wpisz wynik.</p><div class="fg" style="grid-template-columns:1fr 1fr"><label class="f">Szpula na wadze<div class="input-suffix"><input id="wsG" type="number" min="0" step="1" inputmode="numeric"><b>g</b></div></label><label class="f">Pusta szpula<div class="input-suffix"><input id="wsT" type="number" min="0" step="1" value="${tare}"><b>g</b></div></label><label class="f">Do tego pełne, zamknięte szpule<input id="wsN" type="number" min="0" step="1" value="${full}"></label><div class="f ws-out" style="align-self:end" id="wsOut"></div></div><p class="hint">${num(f.tare) ? 'Waga pustej szpuli jest zapamiętana przy tym filamencie.' : tare ? 'Waga pustej szpuli z innej szpuli tej serii – sprawdź, jeśli możesz.' : 'Nie znasz wagi pustej szpuli? Zważ pustą szpulę tej samej firmy – program ją zapamięta.'}</p>`,
     [{ v: '', label: 'Anuluj' }, { v: 'ok', label: 'Popraw stan', cls: 'primary' }]);
   const now = () => Math.max(0, num($('#wsG').value) - num($('#wsT').value)) + Math.max(0, Math.round(num($('#wsN').value))) * sw;
   const upd = () => { const n = now(), d = n - rem; $('#wsOut').innerHTML = num($('#wsG').value) ? `<span class="muted">Program liczył ${grams(rem)}</span><br>Będzie <b>${grams(n)}</b> <span class="${Math.abs(d) < 1 ? 'muted' : d > 0 ? 'pos' : 'neg'}">(${d >= 0 ? '+' : '−'}${grams(Math.abs(d))})</span>` : `<span class="muted">Program liczy teraz ${grams(rem)}</span>`; };
@@ -4566,7 +4784,7 @@ async function weighFil(id){
   if (await pr !== 'ok') return; const g = num($('#wsG').value), t = num($('#wsT').value);
   if (!(g > 0)){ toast('Wpisz wagę szpuli'); return; } if (t >= g && t > 0 && !(num($('#wsN').value) > 0)){ toast('Szpula na wadze musi ważyć więcej niż pusta'); return; }
   const before = { bought: f.bought, tare: f.tare, weighedAt: f.weighedAt }, n = now();
-  f.bought = Math.round((filUsed(f.id) + n) * 10) / 10; if (t > 0) f.tare = t; f.weighedAt = today(); save(); renderAll();
+  f.bought = Math.round((filUsed(f.id) - filQueued(f.id) + n) * 10) / 10; if (t > 0) f.tare = t; f.weighedAt = today(); save(); renderAll();
   toast(`Stan ${f.name}: ${grams(n)}`, { label: 'Cofnij', fn: () => { for (const k in before){ if (before[k] === undefined) delete f[k]; else f[k] = before[k]; } save(); renderAll(); } });
 }
 
@@ -4786,8 +5004,8 @@ function qrSvg(text, px = 4){ const M = QR(text), N = M.length, q = 4; let d = '
 const spoolUrl = f => SITE_URL + 'app/#s=' + encodeURIComponent(f.id);
 
 function qrSheet(){
-  const L = db.filaments; if (!L.length){ toast('Najpierw dodaj filamenty'); return; }
-  $('#printArea').innerHTML = `<h2 style="margin:0 0 4mm;font-size:15px">Etykiety na szpule – ${esc(db.settings.shopName || 'wydrukowo.pl')}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm">${L.map(f => `<div style="border:1px dashed #999;border-radius:3mm;padding:3mm;display:flex;gap:3mm;align-items:center;page-break-inside:avoid">${qrSvg(spoolUrl(f), 2).replace(/width="\d+" height="\d+"/, 'style="width:24mm;height:24mm;flex:none"')}<div style="min-width:0;font-size:11px;line-height:1.3;overflow-wrap:anywhere"><b style="font-size:13px">${esc(f.name)}</b><br>${esc([f.type, f.color].filter(Boolean).join(' · '))}<br>${zl(filPPK(f))}/kg</div></div>`).join('')}</div>
+  const L = filLive(); if (!L.length){ toast('Najpierw dodaj filamenty'); return; }
+  $('#printArea').innerHTML = `<h2 style="margin:0 0 4mm;font-size:15px">Etykiety na szpule – ${esc(db.settings.shopName || 'wydrukowo.pl')}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm">${L.map(f => `<div style="border:1px dashed #999;border-radius:3mm;padding:3mm;display:flex;gap:3mm;align-items:center;page-break-inside:avoid">${qrSvg(spoolUrl(f), 2).replace(/width="\d+" height="\d+"/, 'style="width:24mm;height:24mm;flex:none"')}<div style="min-width:0;font-size:11px;line-height:1.3;overflow-wrap:anywhere">${spNo(f) ? `<b style="font-size:22px;line-height:1.1">${spNo(f)}</b><br>` : ''}<b style="font-size:13px">${esc(f.name)}</b><br>${esc([f.type, f.color].filter(Boolean).join(' · '))}<br>${zl(filPPK(f))}/kg</div></div>`).join('')}</div>
     <p style="font-size:10px;color:#555;margin-top:6mm">Wytnij etykiety i naklej na szpule. Zeskanuj kod aparatem telefonu, żeby zważyć szpulę albo dodać nową. Na telefonie zaloguj się na to samo konto wydrukowo.pl.</p>`;
   window.print();
 }
@@ -4798,7 +5016,7 @@ function scanTry(){ if (!scanId) return; const f = filById(scanId);
   if (Date.now() < scanUntil && cloudOn()) { setTimeout(scanTry, 1500); return; }
   scanId = null; toast(cloudOn() ? 'Nie znaleziono tej szpuli w Twojej pracowni' : 'Tej szpuli nie ma na tym urządzeniu. Zaloguj się na to samo konto, żeby skanować telefonem'); }
 async function scanMenu(f){
-  const h = isHelper(), v = await ask(f.name, `<div class="row" style="gap:14px;flex-wrap:nowrap;align-items:center"><i class="cat-sw" style="background:${okColor(f.colorHex) || '#888'}"></i><div><div class="muted">${esc([f.type, f.color].filter(Boolean).join(' · '))}</div>Na stanie: <b>${grams(Math.max(0, filRemaining(f)))}</b>${f.weighedAt ? `<div class="muted" style="font-size:12.5px">zważono ${fmtDate(f.weighedAt)}</div>` : ''}</div></div>`,
+  const h = isHelper(), v = await ask([spNo(f), f.name].filter(Boolean).join(' '), `<div class="row" style="gap:14px;flex-wrap:nowrap;align-items:center"><i class="cat-sw" style="background:${okColor(f.colorHex) || '#888'}"></i><div><div class="muted">${esc([f.type, f.color].filter(Boolean).join(' · '))}</div>Na szpuli: <b>${grams(Math.max(0, filOnSpool(f)))}</b>${f.weighedAt ? `<div class="muted" style="font-size:12.5px">zważono ${fmtDate(f.weighedAt)}</div>` : ''}</div></div>`,
     h ? [{ v: '', label: 'Zamknij', cls: 'primary' }] : [{ v: '', label: 'Zamknij' }, { v: 'edit', label: 'Edytuj' }, { v: 'spool', label: '+ szpula' }, { v: 'weigh', label: 'Zważ', cls: 'primary' }]);
   if (v === 'weigh') weighFil(f.id); else if (v === 'spool') addSpool(f.id); else if (v === 'edit') openFil(f.id);
 }
@@ -5193,6 +5411,7 @@ setInterval(() => { if (!document.hidden){ appCheck(); tkRefresh(); } }, 5 * 60e
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ((appSt && appSt.fetched) || 0) > 60e3) appCheck(); });
 
 csLoad();
+if (!cloudOn() && spoolNos()) persist();
 cloudKick = () => { if (cloudOn()) cloudSchedule(); };
 cStatus(cloudOn() ? 'idle' : 'off'); renderAccount(); markOrigin(); applyRole(); setTimeout(shopsLoad, 1500);
 if (cloudConfigured()){
